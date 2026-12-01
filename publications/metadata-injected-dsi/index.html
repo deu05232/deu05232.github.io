@@ -1,106 +1,826 @@
-<!DOCTYPE html> <html lang="en"> <head><meta name="robots" content="noindex"> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Metadata Injected Differentiable Search Index | Hyewon Kim </title> <meta name="author" content="Hyewon Kim"> <meta name="description" content="Personal website of Hyewon Kim. Research interests include Information Retrieval, Natural Language Processing, and Machine Learning. "> <meta name="keywords" content="information retrieval, NLP, machine learning, dense retrieval, search"> <meta property="og:site_name" content="Hyewon Kim"> <meta property="og:type" content="website"> <meta property="og:title" content="Hyewon Kim | Metadata Injected Differentiable Search Index"> <meta property="og:url" content="https://deu05232.github.io/publications/metadata-injected-dsi/"> <meta property="og:description" content="Personal website of Hyewon Kim. Research interests include Information Retrieval, Natural Language Processing, and Machine Learning. "> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Metadata Injected Differentiable Search Index"> <meta name="twitter:description" content="Personal website of Hyewon Kim. Research interests include Information Retrieval, Natural Language Processing, and Machine Learning. "> <script type="application/ld+json">
-    {
-        "author":
-        {
-            "@type": "Person",
-            "name": "Hyewon Kim"
-        },
-        "url": "https://deu05232.github.io/publications/metadata-injected-dsi/",
-        "@type": "WebSite",
-        "description": "Personal website of Hyewon Kim. Research interests include Information Retrieval, Natural Language Processing, and Machine Learning.
-",
-        "headline": "Metadata Injected Differentiable Search Index",
-        
-        "sameAs": ["https://github.com/deu05232","https://orcid.org/0009-0003-6758-9737"],
-        
-        "name": "Hyewon Kim",
-        "@context": "https://schema.org"
-    }
-  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
-  :root {
-    --max-content-width: 930px;
+<!DOCTYPE html> <html lang="en"> <head><meta name="robots" content="noindex"> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"> <title>Metadata Injected DSI</title> <meta content="Metadata Injected Differentiable Search Index. Hyewon Kim and Hyun-Je Song, Jeonbuk National University." name="description"> <link href="https://fonts.googleapis.com" rel="preconnect"> <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"> <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;display=swap" rel="stylesheet"> <style>:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --sunk:#ECEFF3; --ink:#16202C; --ink-2:#465263; --ink-3:#6F7A8B;
+  --rule:#DCE1E8; --rule-2:#ECEFF3; --shadow:rgba(20,24,32,.08);
+  --accent:#2A47C2; --accent-soft:#E6EAFA; --ours-ink:#138468; --ours-soft:#E3F3ED; --ours-line:#B5DECF;
+  --q:#B07A00; --q-ink:#835900; --q-tint:#FAF0D6; --q-soft:#F1DDA8;
+  --i:#2C64A8; --i-ink:#28589A; --i-tint:#E3EBF6;
+  --c-ours:#138468; --c-base:#2A47C2; --ref:#8B95A3;
+  --f-display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Newsreader","Iowan Old Style",Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:16px; --measure:40rem; --wide:66rem; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151B; --surface:#181D25; --sunk:#212731; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+    --rule:#2B323D; --rule-2:#212731; --shadow:rgba(0,0,0,.35);
+    --accent:#8FA3FF; --accent-soft:rgba(143,163,255,.15); --ours-ink:#45C9A2; --ours-soft:rgba(69,201,162,.12); --ours-line:#355B50;
+    --q:#E0AC3A; --q-ink:#EDC166; --q-tint:#2A2314; --q-soft:#4A3C1C;
+    --i:#7AAAE3; --i-ink:#97BDEB; --i-tint:#172130;
+    --c-ours:#45C9A2; --c-base:#8FA3FF; --ref:#8C97A6;
+    color-scheme:dark;
   }
-</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%94%8D&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://deu05232.github.io/publications/metadata-injected-dsi/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
-    initTheme();
-  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Hyewon</span> Kim </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/publications/">publications <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">Projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">Blog </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Metadata Injected Differentiable Search Index</h1> <p class="post-description"></p> </header> <article> <p><span class="publication-badge" style="display: inline-block; text-align: center; padding: .15rem .6rem; background: #dbe9f0; color: #263e4f; border-radius: .3rem; font-weight: 600;">Preprint</span></p> <p><strong><u>Hyewon Kim</u></strong> and Hyun-Je Song</p> <p><em>Preprint</em></p> <p>A differentiable search index retrieves a document by generating its identifier. This study encodes document type in the identifier and examines how giving the model access to this metadata affects retrieval.</p> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Hyewon Kim. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. </div> </footer> <script>
-  window.alFolio = {
-    compatBootstrap: false
+}
+:root[data-theme="dark"]{
+  --bg:#11151B; --surface:#181D25; --sunk:#212731; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+  --rule:#2B323D; --rule-2:#212731; --shadow:rgba(0,0,0,.35);
+    --accent:#8FA3FF; --accent-soft:rgba(143,163,255,.15); --ours-ink:#45C9A2; --ours-soft:rgba(69,201,162,.12); --ours-line:#355B50;
+  --q:#E0AC3A; --q-ink:#EDC166; --q-tint:#2A2314; --q-soft:#4A3C1C;
+  --i:#7AAAE3; --i-ink:#97BDEB; --i-tint:#172130;
+  --c-ours:#45C9A2; --c-base:#8FA3FF; --ref:#8C97A6;
+  color-scheme:dark;
+}
+
+
+:root{--muted:var(--ink-2);--faint:var(--ink-3);--soft:var(--sunk);--pos:var(--ours-ink);--neg:#B4232F;--bar-base:var(--c-base);--bar-meta:var(--c-ours);--bar-ref:var(--ref);--dot-off:var(--sunk);
+--t-wiki:#3B5BDB;--t-question:#0C8599;--t-health:#C2255C;--t-education:#E8590C;--t-news:#7048E8;--t-government:#2F9E44;--t-blog:#C98F00;--t-others:#7C8796}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--neg:#FF7B86;--t-wiki:#748FFC;--t-question:#3BC9DB;--t-health:#F06595;--t-education:#FF922B;--t-news:#9775FA;--t-government:#51CF66;--t-blog:#FCC419;--t-others:#98A2B3}}
+:root[data-theme="dark"]{--neg:#FF7B86;--t-wiki:#748FFC;--t-question:#3BC9DB;--t-health:#F06595;--t-education:#FF922B;--t-news:#9775FA;--t-government:#51CF66;--t-blog:#FCC419;--t-others:#98A2B3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,.mono,code,pre{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+p{margin:0 0 1em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.prose{max-width:68ch}
+.note{font-size:.82rem;color:var(--faint);line-height:1.5}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;align-items:center;gap:12px;height:56px}
+.brand{font-family:"IBM Plex Mono",monospace;font-size:.88rem;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--t-wiki);font-weight:600}
+.sections{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.sections::-webkit-scrollbar{display:none}
+.sections a{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.sections a:hover{color:var(--ink)}
+.sections a.active{color:var(--ink);background:var(--soft)}
+.theme-btn{font-size:.78rem;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+@media (max-width:640px){.brand{display:none}.sections{margin-left:0}}
+
+/* hero */
+.hero{padding:56px 0 64px}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.08;letter-spacing:-.015em;font-weight:600;margin:0 0 16px;max-width:19ch}
+.authors{color:var(--muted);margin:0}
+.lede{font-size:1.22rem;line-height:1.55;max-width:58ch;margin:22px 0 26px}
+.lede code{font-size:.92em;background:var(--soft);padding:1px 6px;border-radius:5px}
+.lede code b{color:var(--t-wiki);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-size:.84rem;padding:9px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;line-height:1.2}
+.btn:hover{border-color:var(--faint)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* decoder */
+.decoder{margin-top:44px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px}
+.dec-head{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.dec-head h2{font-size:1.15rem;margin:0;font-weight:600}
+.dec-label{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--faint);margin:0 0 7px}
+.dec-row{margin-bottom:20px}
+.query{font-size:1.18rem;font-style:italic;margin:0}
+.output{display:flex;flex-wrap:wrap;gap:4px;min-height:42px;align-items:center}
+.tok{font-family:"IBM Plex Mono",monospace;font-size:1.02rem;padding:7px 9px;border-radius:6px;background:var(--soft);color:var(--ink);line-height:1}
+.tok.meta{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-weight:600}
+.tok.forced{background:transparent;box-shadow:inset 0 0 0 1px var(--rule);color:var(--muted)}
+.tok.new{animation:pop .28s ease-out}
+.caret{display:inline-block;width:2px;height:24px;background:var(--ink);margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes pop{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
+.opts{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.opt{font-size:.84rem;padding:6px 9px;border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;line-height:1.1}
+.opt small{color:var(--faint);font-size:.7rem}
+.opt.meta{color:var(--c);border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.opt:hover{background:var(--soft)}
+.opt.likely{box-shadow:0 0 0 2px var(--ink);border-color:transparent}
+.caption{color:var(--muted);font-size:.98rem;line-height:1.55;min-height:4.7em;margin:0}
+.dec-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.field{display:grid;grid-template-columns:repeat(25,1fr);gap:4px}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--c);transition:background-color .4s ease,transform .4s ease}
+.dot.out{background:var(--dot-off)}
+.dot.hit{transform:scale(1.35);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--ink)}
+.counter{display:flex;gap:28px;margin-top:16px}
+.counter div{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--faint)}
+.counter b{display:block;font-size:1.55rem;font-weight:600;color:var(--ink);line-height:1.2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--muted)}
+.legend span{transition:opacity .3s}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0}
+.legend .gone{opacity:.3}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:8px;padding:2px;background:var(--bg);gap:2px}
+.seg button{font-size:.78rem;border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+
+/* sections */
+.block{padding:76px 0;border-top:1px solid var(--rule)}
+h2{font-size:clamp(1.6rem,3vw,2.05rem);line-height:1.2;margin:0 0 18px;font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.12rem;line-height:1.35;margin:0 0 8px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.findings{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.findings li{padding:18px 0;border-top:1px solid var(--rule)}
+.findings p{margin:0;color:var(--muted)}
+.findings b{color:var(--ink)}
+
+/* method */
+.eq{font-size:1.08rem;background:var(--soft);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:0 0 14px;line-height:1.9;white-space:nowrap}
+.eq i{font-style:italic}
+.eq .mid{font-family:"IBM Plex Mono",monospace;font-size:.88em;color:var(--t-wiki);font-style:normal}
+.eq-cap{font-size:.86rem;color:var(--faint);margin:-6px 0 18px}
+.pairs{display:grid;gap:8px;margin-top:14px}
+.pair{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.pair .kind{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--faint)}
+.pair .txt{font-size:.96rem;line-height:1.45}
+.docid{font-family:"IBM Plex Mono",monospace;font-size:.9rem;white-space:nowrap}
+.docid .m{color:var(--c);font-weight:600}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rank li{display:flex;gap:10px;align-items:baseline}
+.rank .r{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--faint);width:14px}
+.urlbox{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+.urlrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.urlrow input{flex:1 1 260px;min-width:0;font-size:.86rem;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink)}
+.urlres{font-family:"IBM Plex Mono",monospace;font-size:.9rem}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.examples button{font-size:.72rem;border:1px dashed var(--rule);background:transparent;color:var(--muted);border-radius:6px;padding:4px 8px;cursor:pointer}
+
+/* ablation */
+.seqbox{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px;margin-top:18px}
+.seq{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 14px}
+.seq .tok.mark{background:transparent;box-shadow:inset 0 0 0 1px var(--faint);color:var(--muted)}
+.abl-rows{display:grid;gap:4px}
+.abl-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent;background:transparent;color:inherit;text-align:left;font:inherit}
+.abl-row:hover{background:var(--soft)}
+.abl-row[aria-pressed="true"]{border-color:var(--rule);background:var(--surface)}
+.abl-name{font-family:"IBM Plex Mono",monospace;font-size:.82rem;grid-row:span 2}
+.abl-name small{display:block;color:var(--faint);font-size:.7rem}
+
+/* bars */
+.barline{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:10px}
+.track{height:13px;display:block}
+.bar{display:block;height:100%;width:0;border-radius:3px;background:var(--bar-base);transition:width .55s cubic-bezier(.2,.7,.2,1)}
+.bar.meta{background:var(--bar-meta)}
+.bar.ref{background:var(--bar-ref)}
+.bar.alt{background:var(--t-question)}
+.val{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.val sup{color:var(--accent);font-size:.75em}
+.delta{font-size:.72rem;padding:1px 6px;border-radius:4px;margin-left:6px}
+.delta.pos{color:var(--pos);background:color-mix(in srgb,var(--pos) 13%,transparent)}
+.delta.neg{color:var(--neg);background:color-mix(in srgb,var(--neg) 13%,transparent)}
+.delta.zero{color:var(--muted);background:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--muted);margin-top:18px}
+.key i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:6px;background:var(--c)}
+
+/* results */
+.summary{font-size:1.06rem;margin:22px 0 4px;max-width:68ch}
+.chart{margin-top:8px}
+.grp{display:grid;grid-template-columns:170px minmax(0,1fr);gap:5px 16px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:center}
+.grp-name{font-family:"IBM Plex Mono",monospace;font-size:.84rem;grid-row:span 2}
+.grp-name small{display:block;color:var(--faint);font-size:.7rem;line-height:1.35}
+.grp.ref{grid-template-columns:170px minmax(0,1fr);padding:7px 0}
+.grp.ref .grp-name{grid-row:auto;color:var(--muted)}
+.chart-sub{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--faint);margin:22px 0 2px}
+.why{margin-top:22px;padding:16px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;max-width:72ch}
+.why p{margin:0;font-size:.98rem}
+details.full{margin-top:30px}
+details.full summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--accent)}
+.tbl-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-variant-numeric:tabular-nums lining-nums;font-size:.9rem}
+th,td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:600;font-size:.82rem}
+th:first-child,td:first-child{text-align:left}
+tr.sub td{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--faint);background:var(--bg);padding-top:9px}
+tr.dtype td:first-child{color:var(--accent)}
+td.best{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+td sup{color:var(--accent);font-size:.72em;margin-left:1px}
+.hl{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+tbody tr:last-child td{border-bottom:0}
+
+/* data */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:20px}
+.stat-col h3{font-family:"IBM Plex Mono",monospace;font-size:.92rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:12px 0 0;font-size:.95rem}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.qlen{display:flex;gap:3px;margin:16px 0 4px;height:22px}
+.qlen span{width:30px;height:100%;border-radius:4px;background:var(--ink);opacity:.85}
+.qlen span.part{background:linear-gradient(90deg,var(--ink) var(--p),transparent var(--p));box-shadow:inset 0 0 0 1px var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.chips span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;padding:3px 7px;border-radius:5px;background:var(--soft);color:var(--muted)}
+.setup{margin-top:44px}
+.setup ul{margin:8px 0 0;padding-left:1.1em;color:var(--muted)}
+.setup li{margin-bottom:4px}
+
+/* cite */
+.bib{position:relative;margin-top:16px}
+.bib pre{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;overflow-x:auto;font-size:.82rem;line-height:1.6}
+.bib .btn{position:absolute;top:10px;right:10px;font-size:.74rem;padding:6px 10px}
+footer{padding:40px 0 60px;border-top:1px solid var(--rule);color:var(--faint);font-size:.85rem}
+
+@media (max-width:860px){
+  .decoder{grid-template-columns:minmax(0,1fr);padding:18px;gap:22px}
+  .two,.stats{grid-template-columns:minmax(0,1fr);gap:28px}
+  .findings{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  body{font-size:17px}
+  .hero{padding:36px 0 48px}
+  .field{grid-template-columns:repeat(20,1fr);gap:3px}
+  .pair{grid-template-columns:minmax(0,1fr);gap:6px}
+  .grp,.grp.ref{grid-template-columns:minmax(0,1fr)}
+  .grp-name{grid-row:auto}
+  .barline{grid-template-columns:minmax(0,1fr) 112px}
+  .abl-row{grid-template-columns:minmax(0,1fr)}
+  .abl-name{grid-row:auto}
+  .block{padding:56px 0}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Training comparison and metadata extraction */
+.training-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 34px}
+.training-panel{min-width:0;border:1px solid var(--rule);background:var(--surface);border-radius:12px;padding:18px}
+.training-panel h3{margin-bottom:14px}
+.training-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.68fr) auto minmax(0,1.15fr);align-items:center;gap:7px;font-size:.83rem}
+.training-input{display:grid;gap:5px}.training-input span,.training-model,.training-target{border:1px solid var(--rule);border-radius:6px;padding:7px 4px;text-align:center;background:var(--soft)}
+.training-target{font-size:.78rem;white-space:nowrap}.training-target b{color:var(--t-wiki);font-weight:600}.flow-arrow{color:var(--muted)}
+.training-panel .note{margin:12px 0 0}.compare-note{grid-column:1/-1;font-size:.9rem;color:var(--muted);margin:0}
+.metadata-example{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding:9px 0;font-size:.85rem}.metadata-example .mono{flex:1;overflow-wrap:anywhere}.type-chip{font-family:"IBM Plex Mono",monospace;color:var(--c);background:var(--soft);padding:3px 8px;border-radius:5px}
+@media(max-width:860px){.training-compare{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.training-panel{padding:12px}.training-flow{gap:4px;font-size:.74rem}.training-target{font-size:.7rem}}
+
+
+/* Shared research-page theme (Revisiting Promptriever). */
+html{scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.65 var(--f-body);font-optical-sizing:auto;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline-color:var(--accent)}
+.wrap{max-width:var(--wide);padding:0 1.5rem;margin:0 auto}
+.prose{max-width:var(--measure)}
+.hero{padding:4.5rem 0 3.5rem}
+.back{display:inline-block;font:500 .875rem/1 var(--f-display);color:var(--ink-2);text-decoration:none;margin:0 0 1.5rem}
+.back:hover{color:var(--ink)}
+.venue{font:500 .9375rem/1.3 var(--f-display);color:var(--ink-2);margin:0 0 1.25rem}
+h1{font-family:var(--f-body);font-weight:600;font-size:clamp(2.75rem,7vw,5rem);line-height:1;letter-spacing:-.022em;margin:0;font-variation-settings:"opsz" 72}
+.authors{font:400 1.0625rem/1.5 var(--f-display);margin:1.2rem 0 1.6rem}
+.authors .affil{display:block;color:var(--ink-3);font-size:.9375rem}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:500 .9375rem/1 var(--f-display);padding:.72rem 1.05rem;border-radius:9px;border:1px solid var(--rule);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--ink-3);text-decoration:none}
+.btn.primary{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.btn.primary:hover{opacity:.88}
+.btn.pending{border-style:dashed;color:var(--ink-3);cursor:default}
+.btn svg{width:1em;height:1em;flex:none}
+.th-lede{font:400 clamp(1.15rem,1.9vw,1.35rem)/1.55 var(--f-body);max-width:42rem;margin:2.6rem 0 0;color:var(--ink)}
+.keys{margin-top:.75rem}
+.key .v{font-size:1.75rem}
+.keys-note{max-width:72ch}
+.layout{border-top:1px solid var(--rule)}
+.content{min-width:0}
+.content > .sec:first-child{border-top:0}
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.toc-inner{display:flex;gap:1.4rem;align-items:center;height:3.1rem;overflow-x:auto;scrollbar-width:none;max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{font:500 .875rem/1 var(--f-display);color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:1rem 0 .9rem;border-bottom:2px solid transparent}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.toc .home{font-weight:600;color:var(--ink);margin-right:auto}
+@media (min-width:1024px){
+ html{scroll-padding-top:0}
+ .layout{display:grid;grid-template-columns:minmax(12.5rem,1fr) minmax(0,var(--wide)) minmax(0,1fr)}
+ .toc{grid-column:1;display:flex;justify-content:flex-end;position:static;z-index:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+ .toc-inner{position:sticky;top:0;align-self:flex-start;flex-direction:column;align-items:stretch;gap:0;width:11rem;height:auto;max-height:100vh;overflow-y:auto;margin:0;padding:4.75rem 0 2rem}
+ .toc a{white-space:normal;line-height:1.3;padding:.5rem 0 .5rem .9rem;border-bottom:0;border-left:2px solid var(--rule)}
+ .toc a.on{border-left-color:var(--accent)}
+ .toc .home{margin:0 0 .9rem;padding-left:0;border-left:0}
+ .content{grid-column:2;min-width:0}
+}
+.sec{padding:4.75rem 0;border-top:1px solid var(--rule)}
+h2{font:600 2.05rem/1.15 var(--f-body);letter-spacing:-.012em;margin:0 0 1rem;text-wrap:initial}
+h3{font:600 1.45rem/1.25 var(--f-body);margin:0 0 .8rem;text-wrap:initial}
+.eyebrow{font:500 .8125rem/1.3 var(--f-display);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase;margin:0 0 .65rem}
+.lede{font-size:1.2rem;line-height:1.55;color:var(--ink-2)}
+.card{min-width:0;border-radius:16px}
+.card-h{padding:1rem 1.25rem}
+.card-h .t{font:600 .9375rem/1.3 var(--f-display)}
+.ctl{gap:.25rem;padding:.25rem;background:var(--rule-2);border:0;border-radius:11px}
+.ctl button{font:500 .875rem/1.15 var(--f-display);padding:.5rem .8rem;border-radius:8px}
+.ctl button[aria-pressed="true"],.ctl button[aria-selected="true"]{box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(0,0,0,.06)}
+.chk input,input[type=range]{accent-color:var(--accent)}
+.small,figcaption,.keys-note{font:400 .8438rem/1.5 var(--f-display);color:var(--ink-3)}
+.bib{border-radius:12px}
+.bib pre{font:400 .8125rem/1.6 var(--f-mono);color:var(--ink-2);padding:1rem 1.2rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--rule);font:400 .8125rem/1.5 var(--f-display);color:var(--ink-3)}
+@media (max-width:1200px){.abl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+ .wrap{padding:0 1rem} body{font-size:1.0625rem} .hero{padding:3rem 0 2.5rem}
+ .sec{padding:3.5rem 0} h2{font-size:1.75rem} .toc-inner{padding:0 1rem} .toc .home{display:none}
+ .card-h{padding:.85rem .9rem} .key .v{font-size:1.5rem}
+}
+
+
+
+/* Metadata DSI components, aligned with the shared publication theme. */
+body{margin:0} [hidden]{display:none!important}
+.hero .wrap{position:relative}.hero h1{font:600 clamp(2.75rem,7vw,5rem)/1 var(--f-body);letter-spacing:-.022em;max-width:none;margin:0;font-variation-settings:"opsz" 72}
+.hero .btns{margin:1.6rem 0 0}.hero .th-lede{margin:2.6rem 0 0}.th-lede code{font:400 .9em var(--f-mono);background:var(--sunk);border-radius:4px;padding:2px 4px}.th-lede code b{color:var(--ours-ink)}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}.theme-btn{font:500 .8125rem/1 var(--f-display);padding:.45rem .65rem;border-radius:8px;background:transparent}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:12px;border-block:1px solid var(--rule)}
+.keys .key{display:grid;gap:4px;padding:16px 16px 16px 0;margin:0;font-family:var(--f-display)}.keys .key+.key{padding-left:16px;border-left:1px solid var(--rule-2)}
+.keys .v{font:600 1.75rem/1 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.keys .d{font:600 13px/1 var(--f-mono);color:var(--ours-ink);margin-left:6px}.keys .l{font:500 13px/1.35 var(--f-display);color:var(--ink-3)}.keys-note{margin:10px 0 0}
+.toc a.active{color:var(--ink);border-bottom-color:var(--accent)}
+@media(min-width:1024px){.toc a.active{border-left-color:var(--accent)}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;min-width:0}.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule-2)}.card-b{padding:18px 20px;min-width:0}
+.decoder{margin:28px 0 0;padding:0;gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);overflow:hidden}.decoder .dec-head{padding:1rem 1.25rem;border-bottom:1px solid var(--rule-2);gap:12px}.decoder .dec-head h2{font:600 .9375rem/1.3 var(--f-display);margin:0}.decoder>div:not(.dec-head){padding:18px 20px;min-width:0}.decoder>div:last-child{border-left:1px solid var(--rule-2)}
+.seg{gap:.25rem;padding:.25rem;background:var(--rule-2);border:0;border-radius:11px}.seg button{font:500 .875rem/1.15 var(--f-display);padding:.5rem .8rem;border-radius:8px}.seg button[aria-pressed="true"]{box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(0,0,0,.06)}
+.note,.dec-label,.caption,.compare-note,.eq-cap,.legend,.key,.chart-sub{font:400 .8438rem/1.5 var(--f-display);color:var(--ink-3)}.caption,.compare-note{color:var(--ink-2)}.dec-label{font-weight:500}.dec-row{margin-bottom:18px}.counter div{font:500 12px/1.35 var(--f-display);color:var(--ink-3)}.counter b{font:600 1.55rem/1.2 var(--f-mono);color:var(--ink)}
+button,input,.mono,code,pre,.tok,.docid,.val,.delta{font-family:var(--f-mono)}.opt{font-family:var(--f-mono)}.btn,.theme-btn{font-family:var(--f-display)}
+.findings h3{font:600 1.25rem/1.25 var(--f-body)}.findings p{font-size:1.0625rem}.training-panel{border-radius:16px}.training-panel h3{font:600 1.1rem/1.3 var(--f-display)}.training-flow,.training-input,.training-model{font-family:var(--f-display)}.training-target b{color:var(--ours-ink)}
+.eq{background:var(--sunk);padding:14px 16px}.eq .mid{color:var(--ours-ink)}.pair,.seqbox{border-radius:12px}.seqbox{margin:0}.pair .kind,.grp-name,.abl-name{font-family:var(--f-display);font-size:.875rem}.grp-name small,.abl-name small{font-family:var(--f-display);font-size:.78rem}.stat-col h3{font:600 1.45rem/1.25 var(--f-body)}.kv{font-family:var(--f-display);font-size:.875rem}.kv dd{font-family:var(--f-mono)}.stats{gap:24px}.stat-col{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:20px}.chips span{font-family:var(--f-display);font-size:.8rem}.qlen span{background:var(--c-base)}.qlen span.part{background:linear-gradient(90deg,var(--c-base) var(--p),transparent var(--p))}
+.result-card,.ablation-card{margin-top:28px}.result-card .controls,.ablation-card .controls{margin:0!important;padding:12px 16px;border-bottom:1px solid var(--rule-2)}.result-card .card-b,.ablation-card .card-b{padding:16px 20px}.result-card .summary{margin:0 0 12px}.result-card .key{margin-top:10px}.why{border-left:3px solid var(--accent);background:var(--sunk);max-width:none}.why p{font:400 .90625rem/1.55 var(--f-display)}.bar{height:100%;margin:0;background:var(--bar-base)}.bar.meta{background:var(--bar-meta)}.bar.ref{background:var(--bar-ref)}.bar.alt{background:var(--t-question)}
+.tbl-wrap{border-radius:10px}table{font:400 .875rem/1.5 var(--f-display)}th{font:600 .8125rem/1.5 var(--f-display)}td:not(:first-child){font-family:var(--f-mono)}tr.dtype td:first-child,td sup{color:var(--ours-ink)}tr.dtype td{background:var(--ours-soft)}tr.dtype td.hl{background:color-mix(in srgb,var(--ours-soft) 55%,var(--accent-soft))}details.full summary{font:600 .875rem/1.4 var(--f-display)}.abl-row{font-family:var(--f-display)}
+.ablation-card .two{margin-top:0!important;gap:24px}.ablation-card .seqbox{background:var(--sunk);border:0}.ablation-card .abl-row[aria-pressed="true"]{background:var(--ours-soft);border-color:var(--ours-line)}
+@media(max-width:820px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys .key:nth-child(3){padding-left:0;border-left:0}.keys .key:nth-child(n+3){border-top:1px solid var(--rule-2)}}
+@media(max-width:860px){.decoder{grid-template-columns:minmax(0,1fr)}.decoder>div:last-child{border-left:0;border-top:1px solid var(--rule-2)}}
+@media(max-width:600px){.hero h1{font-size:clamp(2.5rem,9vw,3.4rem)}.keys .v{font-size:1.5rem}.decoder>div:not(.dec-head),.result-card .card-b,.ablation-card .card-b{padding:14px}.decoder .dec-head{padding:.85rem .9rem}.toc-inner{gap:1rem}.stat-col{padding:16px}.training-flow{font-size:.76rem}.training-target{font-size:.72rem}}
+</style> </head> <body> <header class="hero" id="top"> <div class="wrap"> <div class="hero-top"> <a class="back" href="/publications/">← Publications</a><button class="theme-btn" id="themeBtn" type="button">Dark</button> </div> <h1>Metadata Injected Differentiable Search Index</h1> <p class="authors">Hyewon Kim and Hyun-Je Song<span class="affil">Division of Electronics and Information Engineering, Jeonbuk National University</span></p> <div class="btns"> <a class="btn primary" href="/assets/pdf/metadata-injected-dsi.pdf"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z" fill="none" stroke="currentColor" stroke-width="1.3"></path><path d="M9 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg> Paper</a> <a class="btn" href="https://github.com/deu05232/DSI-QG-URL" target="_blank" rel="noopener"><svg aria-hidden="true" viewbox="0 0 16 16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"></path></svg> Code</a> <a class="btn" href="#cite">Cite</a> </div> <p class="th-lede">We incorporate document metadata into generative retrieval by prepending document type to document identifiers, e.g., <code><b>wiki_</b>83977</code> instead of <code>83977</code>. This enables the model to learn query–metadata associations and guides document identifier generation during retrieval.</p> <p class="eyebrow" style="margin:30px 0 0">Key findings</p> <div class="keys"> <div class="key"> <div class="v">84.76<span class="d">+0.89</span> </div> <div class="l">MS MARCO Hits@10</div> </div> <div class="key"> <div class="v">71.63<span class="d">+1.11</span> </div> <div class="l">NAVER Hits@10</div> </div> <div class="key"> <div class="v">0.586<span class="d">+0.007</span> </div> <div class="l">NAVER MRR@10</div> </div> <div class="key"> <div class="v">57.87<span class="d">+18.19</span> </div> <div class="l">MS MARCO Hits@1 · metadata prefix</div> </div> </div> <p class="keys-note">The first three scores compare DSI-orig-QG with and without document type using naively structured identifiers (Table 2). The last compares metadata prefixing with suffixing in the configuration ablation (Table 3). Hits differences are in percentage points.</p> </div> </header><main class="layout"> <nav aria-label="Sections" class="toc"><div class="toc-inner"> <a class="home" href="#top">Metadata DSI</a><a href="#overview">Motivation</a><a href="#method">Method</a><a href="#data">Experimental Setup</a><a href="#results">Results</a><a href="#ablation">Ablation Study</a><a href="#conclusion">Conclusion</a><a href="#cite">Cite</a> </div></nav><div class="content"> <section class="sec" id="overview"> <div class="wrap"> <p class="eyebrow">Motivation</p> <h2>Why Document Metadata Matters in Generative Retrieval</h2> <div class="prose lede"> <p>Differentiable Search Index (DSI) is a generative retrieval approach that encodes a document corpus into the parameters of a text-to-text model and directly generates document identifiers for a given query.</p> <p>While existing DSI approaches primarily rely on document content and query–document associations, they do not explicitly incorporate document metadata, such as document type, which plays an important role in conventional search systems.</p> <p>We address this limitation by incorporating document metadata into document identifiers, enabling the model to learn associations between queries and metadata while introducing a metadata-guided structure for constrained decoding.</p> </div> <figure aria-label="Interactive constrained decoding demo" class="card decoder" id="decoder"> <div class="dec-head card-h"> <h2>Metadata-guided decoding</h2> <div aria-label="Identifier format" class="seg" id="decMode" role="group"> <button aria-pressed="true" data-v="meta" type="button">With metadata</button> <button aria-pressed="false" data-v="plain" type="button">Without metadata</button> </div> </div> <div> <div class="dec-row"> <p class="dec-label">Query</p> <p class="query">what was the texas insurrection</p> </div> <div class="dec-row"> <p class="dec-label">Generated identifier <span id="decProgress" aria-live="polite">(0/4)</span></p> <div aria-live="polite" class="output" id="decOut"></div> </div> <div class="dec-row"> <p class="dec-label">Valid next tokens (matching document counts; outline indicates the illustrative path)</p> <div class="opts" id="decOpts"></div> </div> <p class="caption" id="decCap"></p> <div class="dec-controls"> <button class="btn primary" id="decStep" type="button">Next token</button> <button class="btn" id="decPlay" type="button">Play</button> <button class="btn" id="decReset" type="button">Reset</button> </div> </div> <div> <p class="dec-label">Illustrative corpus of 400 documents, grouped by type</p> <div aria-hidden="true" class="field" id="decField"></div> <div class="counter"> <div> <b id="cntN">400</b>valid identifiers</div> <div> <b id="cntT">8</b>document types left</div> </div> <div class="legend" id="decLegend"></div> <p class="note" style="margin-top:12px">Conceptual simulation, not actual model inference. The corpus and decoding path are illustrative. For a four-step comparison, plain IDs use four digits and metadata-injected IDs use a type prefix followed by three type-local digits. Both formats identify the same corpus documents. Each digit is generated separately; this is not actual T5 tokenization. Each beam has its own valid continuations; different beams may generate different document types.</p> </div> </figure> <ul class="findings"> <li> <h3>Effectiveness with Naively Structured Identifiers</h3> <p>With Naively Structured String IDs, adding the document type raises <b>Hits@10 and MRR@10 for every DSI variant</b> on both datasets. On original DSI, MS MARCO Hits@10 roughly doubles (4.41 to 8.73).</p> </li> <li> <h3>Effectiveness on Short Keyword Queries</h3> <p>On NAVER 100k, where queries average 2.26 tokens, <b>DSI-orig-QG (+ dtype)</b> achieves the highest Hits@10 (71.63) and MRR@10 (0.586) among all evaluated methods.</p> </li> <li> <h3>Importance of Metadata Placement</h3> <p>In the configuration ablation, prepending metadata outperforms appending it (MS MARCO Hits@1: 57.87 vs. 39.68). Adding [meta] and [id] marker tokens reduces Hits@1 to 32.56 (Table 3).</p> </li> <li> <h3>Limited Gains with Semantically Structured Identifiers</h3> <p>Unlike naively structured identifiers, semantically structured identifiers do not consistently benefit from metadata injection, potentially because their existing hierarchical structure already guides identifier generation.</p> </li> </ul> </div> </section><section class="sec" id="method"> <div class="wrap"> <p class="eyebrow">Method</p> <h2>Metadata-Injected Document Identifiers</h2> <div aria-label="Comparison of standard DSI and metadata-injected DSI training" class="training-compare"> <div class="training-panel"> <h3>Standard DSI</h3> <div class="training-flow"> <div class="training-input"> <span>Document</span><span>Query</span> </div> <span aria-hidden="true" class="flow-arrow">→</span><div class="training-model">T5</div> <span aria-hidden="true" class="flow-arrow">→</span><div class="training-target mono">83977</div> </div> <p class="note">Predict the document identifier.</p> </div> <div class="training-panel"> <h3>Metadata-injected DSI (Ours)</h3> <div class="training-flow"> <div class="training-input"> <span>Document</span><span>Query</span> </div> <span aria-hidden="true" class="flow-arrow">→</span><div class="training-model">T5</div> <span aria-hidden="true" class="flow-arrow">→</span><div class="training-target mono"> <b>wiki_</b>83977</div> </div> <p class="note">Predict document type and identifier together.</p> </div> <p class="compare-note">Documents and queries are separate training inputs to the same model. Metadata becomes part of the target sequence, allowing the model to learn both document–metadata and query–metadata associations.</p> </div> <div class="two"> <div> <div class="prose lede"> <p>Each document <i>doc<sub>i</sub></i> has an identifier <i>id<sub>i</sub></i> and metadata <i>m<sub>i</sub></i>, both written as token sequences. Concatenating them with an underscore yields the metadata-injected identifier <i>mid<sub>i</sub></i> = <i>m<sub>i</sub></i>_<i>id<sub>i</sub></i>, which replaces the original target identifier during training and retrieval.</p> </div> <p class="dec-label">Training: maximize log-likelihood over documents and queries</p> <div class="eq"> 𝓛(𝒟, 𝒬, θ) = Σ<sub>(<i>id<sub>i</sub></i>, <i>doc<sub>i</sub></i>) ∈ 𝒟</sub> log <i>p</i><sub>θ</sub>(<span class="mid">m<sub>i</sub>_id<sub>i</sub></span> | <i>doc<sub>i</sub></i>) + Σ<sub>(<i>q<sub>i</sub></i>, <i>id<sub>i</sub></i>) ∈ 𝒬</sub> log <i>p</i><sub>θ</sub>(<span class="mid">m<sub>i</sub>_id<sub>i</sub></span> | <i>q<sub>i</sub></i>) </div> <p class="dec-label">Retrieval: autoregressive generation with constrained beam search</p> <div class="eq"> <i>p</i><sub>θ</sub>(<span class="mid">mid</span> | <i>q</i>) = Π<sub><i>m</i></sub> <i>p</i><sub>θ</sub>(<span class="mid">mid<sub>m</sub></span> | <i>q</i>, <span class="mid">mid<sub>&lt;m</sub></span>) </div> <p class="eq-cap">The proposed method retains the original DSI architecture and training objective, modifying the target identifier sequence.</p> <div class="prose"> <p>With metadata prepended, valid identifier sequences share document-type prefixes. Once a decoding path has generated a complete type prefix, subsequent tokens are constrained to valid identifiers of that type. Constrained beam search may retain multiple paths with different document types.</p> </div> </div> <div> <div class="controls"> <div aria-label="Training or retrieval" class="seg" id="figTab" role="group"> <button aria-pressed="true" data-v="index" type="button">Indexing</button> <button aria-pressed="false" data-v="retrieve" type="button">Retrieval</button> </div> </div> <div id="figBody"></div> <p class="note" style="margin-top:10px">Examples from Figure 1 of the paper. Identifiers shown in Naively Structured String form.</p> <div class="urlbox"> <h3>Document metadata extraction</h3> <p class="note" style="font-size:.92rem;color:var(--muted)">Document types are inferred from document URLs using predefined rules.</p> <div class="metadata-example"> <span class="mono">wikipedia.org</span><span aria-hidden="true">→</span><span class="type-chip" style="--c:var(--t-wiki)">wiki</span> </div> <div class="metadata-example"> <span class="mono">nytimes.com</span><span aria-hidden="true">→</span><span class="type-chip" style="--c:var(--t-news)">news</span> </div> <p class="note" style="margin-top:10px">Examples described in the paper; the complete rule set is not reported.</p> </div> </div> </div> </div> </section><section class="sec" id="data"> <div class="wrap"> <p class="eyebrow">Experimental Setup</p> <h2>Datasets and Training Configuration</h2> <p class="prose lede">Both datasets are 100k-document samples. MS MARCO 100k is drawn from the MS MARCO passage task; NAVER 100k contains query–document–URL pairs from a commercial Korean search engine, where queries are much shorter and more keyword-like.</p> <div class="stats"> <div class="stat-col"> <h3>MS MARCO 100k</h3> <div aria-label="Average 6.02 tokens per query" class="qlen" id="qlenMs"></div> <p class="note">6.02 tokens per query on average</p> <dl class="kv"> <dt>Documents</dt> <dd>100,000</dd> <dt>Training query–document pairs</dt> <dd>93,020</dd> <dt>Test queries</dt> <dd>6,980</dd> <dt>Max passage length</dt> <dd>32 tokens</dd> <dt>Model</dt> <dd>T5-base</dd> <dt>Document types</dt> <dd>28</dd> </dl> <div class="chips" id="typesMs"></div> </div> <div class="stat-col"> <h3>NAVER 100k</h3> <div aria-label="Average 2.26 tokens per query" class="qlen" id="qlenNv"></div> <p class="note">2.26 tokens per query on average</p> <dl class="kv"> <dt>Documents</dt> <dd>100,000</dd> <dt>Training query–document pairs</dt> <dd>93,020</dd> <dt>Test queries</dt> <dd>6,980</dd> <dt>Max passage length</dt> <dd>64 tokens</dd> <dt>Model</dt> <dd>mT5-base</dd> <dt>Document types</dt> <dd>8</dd> </dl> <div class="chips" id="typesNv"></div> </div> </div> <div class="setup prose"> <h3>Training setup</h3> <ul> <li>Adam with default settings, batch size 64, learning rate 5e-5.</li> <li>Semantic IDs: hierarchical k-means over 12-layer BERT embeddings, k = 30 clusters and at most c = 30 documents per leaf.</li> <li>DSI-QG: up to ten docTquery-T5 queries per document.</li> <li>Baselines: BM25 and BM25 + docTquery-T5 via Pyserini, DPR via Tevatron, and Ultron-URL, which generates raw URLs and titles as identifiers.</li> </ul> </div> </div> </section><section class="sec" id="results"> <div class="wrap"> <p class="eyebrow">Results</p> <h2>Retrieval Effectiveness with Metadata Injection</h2> <p class="prose lede">Each paired DSI variant is evaluated with and without document type (Table 2). DSI-orig indexes documents and training queries (Tay et al.); DSI-QG indexes only queries generated by docTquery-T5 (Zhuang et al.); DSI-orig-QG uses both.</p> <div class="card result-card"> <div class="controls" style="margin-top:20px"> <div aria-label="Dataset" class="seg" id="resDs" role="group"> <button aria-pressed="true" data-v="ms" type="button">MS MARCO 100k</button> <button aria-pressed="false" data-v="nv" type="button">NAVER 100k</button> </div> <div aria-label="Metric" class="seg" id="resMetric" role="group"> <button aria-pressed="false" data-v="0" type="button">Hits@1</button> <button aria-pressed="true" data-v="1" type="button">Hits@10</button> <button aria-pressed="false" data-v="2" type="button">MRR@10</button> </div> <div aria-label="Identifier scheme" class="seg" id="resScheme" role="group"> <button aria-pressed="true" data-v="naive" type="button">Naive IDs</button> <button aria-pressed="false" data-v="semantic" type="button">Semantic IDs</button> </div> </div> <div class="card-b"> <p aria-live="polite" class="summary" id="resSummary"></p> <div class="key"> <span style="--c:var(--bar-base)"><i></i>without metadata</span> <span style="--c:var(--bar-meta)"><i></i>+ dtype</span> <span style="--c:var(--bar-ref)"><i></i>reference systems</span> <span>† significant vs. same DSI without metadata</span> <span>‡ significantly better than all other methods</span> </div> <p class="note" id="resScale" style="margin-top:10px"></p> <div class="chart" id="resChart"></div> <div class="why" id="resWhy"></div> <details class="full"> <summary>Show full Table 2</summary> <div class="tbl-wrap"><table id="fullTable"></table></div> <p class="note" style="margin-top:10px">Underlined: best among all DSI models. Two-tailed paired t-test. The highlighted column follows the dataset and metric selected above.</p> </details> </div> </div> </div> </section><section class="sec" id="ablation"> <div class="wrap"> <p class="eyebrow">Ablation Study</p> <h2>Effect of Metadata Configuration</h2> <p class="prose lede">We compare three metadata configurations using DSI-orig-QG. Select a configuration to explore its target sequence and retrieval effectiveness (Hits@1, Table 3).</p> <div class="card ablation-card"> <div class="controls" style="margin-top:18px"> <div aria-label="Identifier scheme" class="seg" id="ablScheme" role="group"> <button aria-pressed="true" data-v="naive" type="button">Naively Structured String</button> <button aria-pressed="false" data-v="semantic" type="button">Semantically Structured String</button> </div> </div> <div class="card-b"> <div class="two" style="margin-top:8px"> <div class="seqbox"> <p class="dec-label">Illustrative target sequence</p> <div class="seq" id="ablSeq"></div> <p id="ablText" style="margin:0;font-size:.98rem"></p> </div> <div> <div aria-label="Configuration" class="abl-rows" id="ablRows" role="group"></div> <div class="key"> <span style="--c:var(--bar-meta)"><i></i>MS MARCO 100k</span> <span style="--c:var(--t-question)"><i></i>NAVER 100k</span> </div> </div> </div> <p class="note" style="margin-top:18px">Scores are reproduced from Table 3. The paper reports slightly different values for the corresponding configuration in Table 2 and does not explain the difference; the two tables are preserved as reported. Bars use a 0–100 Hits@1 scale.</p> </div> </div> </div> </section><section class="sec" id="conclusion"> <div class="wrap"> <p class="eyebrow">Conclusion</p> <h2>The Role of Metadata in Identifier Design</h2> <div class="prose lede"> <p>Document metadata provides an additional signal for generative retrieval beyond document content. By incorporating document type into document identifiers, the proposed method improves retrieval effectiveness with naively structured identifiers while introducing a metadata-guided decoding structure.</p> <p>These findings highlight the importance of document identifier design in generative retrieval. The experiments focus on a single metadata attribute (document type); incorporating multiple metadata attributes remains an open direction.</p> </div> </div> </section><section class="sec" id="cite"> <div class="wrap"> <h2>Cite</h2> <div class="prose"> <p>Hyewon Kim and Hyun-Je Song. <i>Metadata Injected Differentiable Search Index.</i></p> <p class="note">Full publication details will be added once confirmed.</p> </div> </div> </section><footer> <div class="wrap">Project page for “Metadata Injected Differentiable Search Index”.</div> </footer> </div></main> <script>
+(function(){
+  'use strict';
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  function sGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function sSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  var saved = sGet('midsi-theme');
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function curTheme(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function themeLabel(){
+    var c = curTheme(), b = $('#themeBtn');
+    b.textContent = c === 'dark' ? 'Light' : 'Dark';
+    b.setAttribute('aria-label', 'Switch to ' + (c === 'dark' ? 'light' : 'dark') + ' theme');
+  }
+  $('#themeBtn').addEventListener('click', function(){
+    var next = curTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next); sSet('midsi-theme', next); themeLabel();
+  });
+  themeLabel();
+
+  /* ---------- segmented controls ---------- */
+  function seg(el, onChange){
+    el.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-v]');
+      if (!b) return;
+      $$('button[data-v]', el).forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      onChange(b.getAttribute('data-v'));
+    });
+  }
+  function typeColor(t){ return 'var(--t-' + t + ')'; }
+
+  /* ---------- decoder demo ---------- */
+  // One shared toy corpus with two identifier formats: a globally unique
+  // four-digit ID, and a type prefix plus a type-local three-digit ID.
+  var TYPES = [
+    {k:'wiki',n:40},{k:'question',n:70},{k:'health',n:50},{k:'education',n:60},
+    {k:'news',n:50},{k:'government',n:40},{k:'blog',n:40},{k:'others',n:50}
+  ];
+  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rnd = mulberry32(20261202);
+  var used = new Set(), localUsed = new Set(), groups = {};
+  TYPES.forEach(function(t){ groups[t.k] = []; });
+  function add(type,id){
+    var local = id.slice(1), key = type + '_' + local;
+    if (used.has(id) || localUsed.has(key)) return false;
+    used.add(id); localUsed.add(key);
+    groups[type].push({type:type,id:id,local:local});
+    return true;
+  }
+  function fill(type,amount,predicate){
+    var pool = [];
+    for(var i=1000;i<=9999;i++){
+      var id=String(i);
+      if(predicate(id)) pool.push(id);
+    }
+    for(var j=pool.length-1;j>0;j--){var r=Math.floor(rnd()*(j+1)),tmp=pool[j];pool[j]=pool[r];pool[r]=tmp;}
+    var added=0;
+    for(var k=0;k<pool.length && added<amount;k++) if(add(type,pool[k])) added++;
+    if(added!==amount) throw new Error('Could not construct the illustrative corpus');
+  }
+  // Metadata path: wiki_ (40) -> 3 (10) -> 9 (3) -> 7 (1).
+  add('wiki','8397');
+  fill('wiki',2,function(id){return id[0]!=='8' && id.slice(1,3)==='39';});
+  fill('wiki',7,function(id){return id[0]!=='8' && id[1]==='3' && id[2]!=='9';});
+  fill('wiki',30,function(id){return id[0]!=='8' && id[1]!=='3';});
+  // Plain path: 8 (40) -> 3 (10) -> 9 (3) -> 7 (1).
+  // Spread the shared prefix across multiple document types.
+  fill('question',1,function(id){return id.slice(0,3)==='839';});
+  fill('news',1,function(id){return id.slice(0,3)==='839';});
+  TYPES.slice(1).forEach(function(t,i){
+    fill(t.k,1,function(id){return id.slice(0,2)==='83' && id[2]!=='9';});
+    fill(t.k,i<2?5:4,function(id){return id[0]==='8' && id[1]!=='3';});
+    fill(t.k,t.n-groups[t.k].length,function(id){return id[0]!=='8';});
+  });
+  var corpus = [];
+  TYPES.forEach(function(t){
+    var docs=groups[t.k];
+    for(var j=docs.length-1;j>0;j--){var r=Math.floor(rnd()*(j+1)),tmp=docs[j];docs[j]=docs[r];docs[r]=tmp;}
+    docs.forEach(function(d){d.idx=corpus.length;corpus.push(d);});
+  });
+  var N = corpus.length;
+  var TARGET = corpus.filter(function(d){ return d.id === '8397'; })[0];
+
+  var dec = {mode:'meta', path:[], forcedFrom:null, prevLen:0, timer:null, interacted:false};
+  function seqOf(d){
+    return dec.mode === 'meta'
+      ? [d.type + '_'].concat(d.local.split(''))
+      : d.id.split('');
+  }
+  function cands(){
+    return corpus.filter(function(d){ var s = seqOf(d); for (var i = 0; i < dec.path.length; i++){ if (s[i] !== dec.path[i]) return false; } return true; });
+  }
+  function isDone(c){ return c.length === 1 && dec.path.length === seqOf(c[0]).length; }
+  function isMetaTok(t){ return t.charAt(t.length - 1) === '_'; }
+  function options(c){
+    var k = dec.path.length, m = {}, order = [];
+    c.forEach(function(d){ var t = seqOf(d)[k]; if (!(t in m)){ m[t] = 0; order.push(t); } m[t]++; });
+    if (!(order.length && isMetaTok(order[0]))) order.sort();
+    return order.map(function(t){ return [t, m[t]]; });
+  }
+  function illustrativePick(c){
+    var k = dec.path.length;
+    if (c.indexOf(TARGET) >= 0) return seqOf(TARGET)[k];
+    var best = null; options(c).forEach(function(o){ if (!best || o[1] > best[1]) best = o; });
+    return best ? best[0] : null;
+  }
+  function choose(tok){
+    dec.path.push(tok);
+    var c = cands();
+    // A unique candidate constrains the remaining tokens, but each token
+    // must still be emitted in its own animation step.
+    if (c.length === 1 && dec.forcedFrom == null && dec.path.length < seqOf(c[0]).length){
+      dec.forcedFrom = dec.path.length;
+    }
+    renderDec();
+  }
+  function resetDec(){ dec.path = []; dec.forcedFrom = null; dec.prevLen = 0; renderDec(); }
+
+  var field = $('#decField'), dots = [];
+  corpus.forEach(function(d){
+    var el = document.createElement('span');
+    el.className = 'dot'; el.style.setProperty('--c', typeColor(d.type));
+    field.appendChild(el); dots.push(el);
+  });
+  var legend = $('#decLegend'), legendEls = {};
+  TYPES.forEach(function(t){
+    var s = document.createElement('span');
+    s.style.setProperty('--c', typeColor(t.k));
+    s.innerHTML = '<i></i>' + t.k;
+    legend.appendChild(s); legendEls[t.k] = s;
+  });
+
+  function caption(c, done){
+    var k = dec.path.length, n = c.length;
+    var types = {}; c.forEach(function(d){ types[d.type] = 1; });
+    var nt = Object.keys(types).length;
+    if (done){
+      var full = dec.path.join('');
+      var f = dec.forcedFrom != null ? dec.path.length - dec.forcedFrom : 0;
+      var s = f > 0
+        ? 'Only one valid identifier was left, so the last ' + f + ' token' + (f > 1 ? 's were' : ' was') + ' constrained by the candidate trie and generated one at a time. Result: ' + full + '.'
+        : 'Decoded ' + full + '.';
+      if (dec.mode === 'meta') s += ' Switch to “Without metadata” to compare how the first step behaves.';
+      return s;
+    }
+    if (k === 0) return dec.mode === 'meta'
+      ? 'All ' + N + ' documents are valid. With metadata injected, the illustrative path begins with the document-type prefix.'
+      : 'All ' + N + ' documents are valid. Without metadata, the illustrative path begins with an identifier digit.';
+    if (k === 1) return dec.mode === 'meta'
+      ? 'Selecting “' + dec.path[0] + '” keeps ' + n + ' documents, all of one type. The digits that follow only need to separate documents inside that type.'
+      : 'Selecting “' + dec.path[0] + '” keeps ' + n + ' documents spread over ' + nt + ' types. Naively structured ID digits do not explicitly encode document semantics.';
+    if (n === 1) return 'One valid identifier remains. Its remaining tokens are constrained by the candidate trie and are generated one at a time.';
+    return n + ' candidate' + (n > 1 ? 's' : '') + ' left' + (nt > 1 ? ', across ' + nt + ' types.' : ', all of one type.');
+  }
+
+  function renderDec(){
+    var c = cands(), done = isDone(c);
+    var inSet = {}; c.forEach(function(d){ inSet[d.idx] = 1; });
+
+    var out = $('#decOut'); out.innerHTML = '';
+    dec.path.forEach(function(t, i){
+      var s = document.createElement('span');
+      s.className = 'tok';
+      if (dec.mode === 'meta' && i === 0){ s.classList.add('meta'); s.style.setProperty('--c', typeColor(t.slice(0, -1))); }
+      if (dec.forcedFrom != null && i >= dec.forcedFrom) s.classList.add('forced');
+      if (i >= dec.prevLen) s.classList.add('new');
+      s.textContent = t;
+      out.appendChild(s);
+    });
+    if (!done){ var car = document.createElement('span'); car.className = 'caret'; car.setAttribute('aria-hidden', 'true'); out.appendChild(car); }
+    dec.prevLen = dec.path.length;
+
+    var opts = $('#decOpts'); opts.innerHTML = '';
+    if (done){
+      opts.innerHTML = '<span class="note">Decoding complete (4/4).</span>';
+    } else {
+      var pick = illustrativePick(c);
+      options(c).forEach(function(o){
+        var t = o[0], n = o[1];
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'opt' + (t === pick ? ' likely' : '');
+        if (isMetaTok(t)){ b.classList.add('meta'); b.style.setProperty('--c', typeColor(t.slice(0, -1))); }
+        b.innerHTML = '<span>' + esc(t) + '</span><small>' + n + '</small>';
+        b.setAttribute('aria-label', t + ', ' + n + ' matching document' + (n > 1 ? 's' : '') + (t === pick ? ', illustrative choice' : ''));
+        b.addEventListener('click', function(){ stopPlay(); dec.interacted = true; choose(t); });
+        opts.appendChild(b);
+      });
+    }
+
+    dots.forEach(function(el, i){
+      var on = !!inSet[i];
+      el.classList.toggle('out', !on);
+      el.classList.toggle('hit', done && on);
+    });
+    var types = {}; c.forEach(function(d){ types[d.type] = 1; });
+    TYPES.forEach(function(t){ legendEls[t.k].classList.toggle('gone', !types[t.k]); });
+    $('#decProgress').textContent = '(' + dec.path.length + '/4)';
+    $('#cntN').textContent = c.length;
+    $('#cntT').textContent = Object.keys(types).length;
+    $('#decCap').textContent = caption(c, done);
+    $('#decStep').disabled = done;
+  }
+
+  function stepOnce(){
+    var c = cands();
+    if (isDone(c)){ stopPlay(); return; }
+    choose(illustrativePick(c));
+    if (isDone(cands())) stopPlay();
+  }
+  function startPlay(){
+    if (dec.timer) return;
+    if (isDone(cands())) resetDec();
+    $('#decPlay').textContent = 'Pause';
+    stepOnce();
+    if (!isDone(cands())) dec.timer = setInterval(stepOnce, 900);
+  }
+  function stopPlay(){ if (dec.timer){ clearInterval(dec.timer); dec.timer = null; } $('#decPlay').textContent = 'Play'; }
+
+  $('#decStep').addEventListener('click', function(){ stopPlay(); dec.interacted = true; stepOnce(); });
+  $('#decPlay').addEventListener('click', function(){ dec.interacted = true; if (dec.timer) stopPlay(); else startPlay(); });
+  $('#decReset').addEventListener('click', function(){ stopPlay(); dec.interacted = true; resetDec(); });
+  seg($('#decMode'), function(v){ stopPlay(); dec.interacted = true; dec.mode = v; resetDec(); });
+  renderDec();
+  if (!reduced){
+    setTimeout(function(){ if (!dec.interacted) startPlay(); }, 1100);
+  }
+
+  /* ---------- Figure 1 tabs ---------- */
+  function docidHtml(type, id){
+    return '<span class="docid" style="--c:' + typeColor(type) + '"><span class="m">' + type + '_</span>' + id + '</span>';
+  }
+  var FIG = {
+    index: [
+      ['Question', 'what was the fronde', 'wiki', '91602'],
+      ['Passage', '… The Texas Revolution (1835–1836) was a political and military insurrection by settlers and inhabitants …', 'wiki', '83977'],
+      ['Passage', '… The Constitution of the United States of America 1. Preamble …', 'education', '41261']
+    ],
+    retrieve: {q:'what was the texas insurrection', out:[['wiki','83977'],['wiki','84069'],['wiki','60391']]}
   };
-</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
-    addBackToTop();
-  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
-// get the ninja-keys element
-const ninja = document.querySelector('ninja-keys');
+  function renderFig(v){
+    var body = $('#figBody'), h = '<div class="pairs">';
+    if (v === 'index'){
+      FIG.index.forEach(function(r){
+        h += '<div class="pair"><span class="kind">' + r[0] + '</span><span class="txt">' + esc(r[1]) + '</span>' + docidHtml(r[2], r[3]) + '</div>';
+      });
+      h += '</div><p class="note" style="margin-top:10px">The model learns document-to-identifier and query-to-identifier mappings; the type prefix is part of every target.</p>';
+    } else {
+      h += '<div class="pair"><span class="kind">Question</span><span class="txt">' + esc(FIG.retrieve.q) + '</span><ol class="rank">';
+      FIG.retrieve.out.forEach(function(r, i){ h += '<li><span class="r">' + (i + 1) + '</span>' + docidHtml(r[0], r[1]) + '</li>'; });
+      h += '</ol></div></div><p class="note" style="margin-top:10px">Constrained beam search returns a ranked list of valid identifiers. In this example, all three results share the same document type; different beams can produce other types.</p>';
+    }
+    body.innerHTML = h;
+  }
+  seg($('#figTab'), renderFig);
+  renderFig('index');
 
-// add the home and posts menu items
-ninja.data = [{
-    id: "nav-about",
-    title: "about",
-    section: "Navigation",
-    handler: () => {
-      window.location.href = "/";
-    },
-  },{id: "nav-publications",
-          title: "publications",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/publications/";
-          },
-        },{id: "nav-projects",
-          title: "Projects",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/projects/";
-          },
-        },{id: "nav-blog",
-          title: "Blog",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/blog/";
-          },
-        },{
-        id: 'social-github',
-        title: 'GitHub',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://github.com/deu05232", "_blank");
-        },
-      },{
-        id: 'social-orcid',
-        title: 'ORCID',
-        section: 'Socials',
-        handler: () => {
-          window.open("https://orcid.org/0009-0003-6758-9737", "_blank");
-        },
-      },{
-      id: 'light-theme',
-      title: 'Change theme to light',
-      description: 'Change the theme of the site to Light',
-      section: 'Theme',
-      handler: () => {
-        setThemeSetting("light");
-      },
-    },
-    {
-      id: 'dark-theme',
-      title: 'Change theme to dark',
-      description: 'Change the theme of the site to Dark',
-      section: 'Theme',
-      handler: () => {
-        setThemeSetting("dark");
-      },
-    },
-    {
-      id: 'system-theme',
-      title: 'Use system default theme',
-      description: 'Change the theme of the site to System Default',
-      section: 'Theme',
-      handler: () => {
-        setThemeSetting("system");
-      },
-    },];
+  /* ---------- ablation (Table 3) ---------- */
+  var ABL = {
+    naive: [
+      {k:'m_id', label:'m_i _ id_i', note:'proposed', ms:57.87, nv:52.77},
+      {k:'id_m', label:'id_i _ m_i', note:'type after ID', ms:39.68, nv:23.65},
+      {k:'tag', label:'[meta] m_i [id] id_i', note:'marker tokens', ms:32.56, nv:17.46}
+    ],
+    semantic: [
+      {k:'m_id', label:'m_i _ id_i', note:'proposed', ms:57.25, nv:51.81},
+      {k:'id_m', label:'id_i _ m_i', note:'type after ID', ms:21.32, nv:8.84},
+      {k:'tag', label:'[meta] m_i [id] id_i', note:'marker tokens', ms:null, nv:null}
+    ]
+  };
+  var ABL_TEXT = {
+    m_id: 'Once a decoding path generates the type prefix, subsequent tokens are restricted to valid identifiers of that type. This configuration achieves the highest Hits@1 among the reported configurations on both datasets.',
+    id_m: 'When the identifier precedes metadata, the type cannot guide its generation. The paper attributes the lower performance to less effective use of constrained beam search and reports invalid generated identifiers.',
+    tag: 'Additional marker tokens increase target sequence length. The paper suggests that longer target sequences contribute to the lower retrieval effectiveness observed for this variant.'
+  };
+  var abl = {scheme:'naive', cfg:'m_id'};
+  function ablSeq(){
+    var idToks = abl.scheme === 'naive' ? ['83977'] : ['12','4','27'];
+    var meta = {t:'wiki', cls:'meta'}, sep = {t:'_'};
+    var ids = idToks.map(function(t){ return {t:t}; });
+    if (abl.cfg === 'm_id') return [meta, sep].concat(ids);
+    if (abl.cfg === 'id_m') return ids.concat([sep, meta]);
+    return [{t:'[meta]', cls:'mark'}, meta, {t:'[id]', cls:'mark'}].concat(ids);
+  }
+  function renderAbl(){
+    var seqEl = $('#ablSeq'); seqEl.innerHTML = '';
+    ablSeq().forEach(function(x){
+      var s = document.createElement('span');
+      s.className = 'tok' + (x.cls ? ' ' + x.cls : '');
+      if (x.cls === 'meta') s.style.setProperty('--c', typeColor('wiki'));
+      s.textContent = x.t; seqEl.appendChild(s);
+    });
+    var row = ABL[abl.scheme].filter(function(r){ return r.k === abl.cfg; })[0];
+    var txt = ABL_TEXT[abl.cfg];
+    if (abl.scheme === 'semantic') txt += ' Semantic IDs (e.g. 12 4 27) are cluster paths from hierarchical k-means; the values here are illustrative.';
+    if (row.ms == null) txt = 'This combination is not reported in the paper.';
+    $('#ablText').textContent = txt;
 
-</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
+    var rows = $('#ablRows'); rows.innerHTML = '';
+    ABL[abl.scheme].forEach(function(r){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'abl-row';
+      b.setAttribute('aria-pressed', String(r.k === abl.cfg));
+      var h = '<span class="abl-name">' + esc(r.label) + '<small>' + r.note + '</small></span>';
+      if (r.ms == null){
+        h += '<span class="note" style="grid-row:span 2">Not reported</span>';
+      } else {
+        h += '<span class="barline"><span class="track"><span class="bar meta" style="display:block" data-w="' + (r.ms) + '"></span></span><span class="val">MS ' + r.ms.toFixed(2) + '</span></span>';
+        h += '<span class="barline"><span class="track"><span class="bar alt" style="display:block" data-w="' + (r.nv) + '"></span></span><span class="val">NAVER ' + r.nv.toFixed(2) + '</span></span>';
+      }
+      b.innerHTML = h;
+      b.addEventListener('click', function(){ abl.cfg = r.k; renderAbl(); });
+      rows.appendChild(b);
+    });
+    growBars(rows);
+  }
+  seg($('#ablScheme'), function(v){ abl.scheme = v; renderAbl(); });
+
+  function growBars(scope){
+    var bars = $$('.bar[data-w]', scope);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      bars.forEach(function(b){ b.style.width = Math.max(0, parseFloat(b.getAttribute('data-w'))) + '%'; });
+    }); });
+  }
+  renderAbl();
+
+  /* ---------- results (Table 2) ---------- */
+  var ROWS = [
+    {m:'BM25', g:'base', ms:[35.53,67.92,.455], nv:[20.59,38.80,.264]},
+    {m:'BM25 + docTquery-T5', g:'base', ms:[64.42,89.62,.732], nv:[26.05,44.63,.321], s:{ms:['‡','‡','‡']}},
+    {m:'DPR', g:'base', ms:[62.18,87.44,.711], nv:[12.16,69.77,.461]},
+    {m:'DSI-orig', g:'naive', ms:[1.49,4.41,.021], nv:[0.40,1.61,.008]},
+    {m:'DSI-orig (+ dtype)', g:'naive', meta:1, ms:[3.52,8.73,.048], nv:[0.86,2.81,.012], s:{ms:['†','†','†']}},
+    {m:'DSI-QG', g:'naive', ms:[57.48,82.56,.667], nv:[49.03,65.60,.545]},
+    {m:'DSI-QG (+ dtype)', g:'naive', meta:1, ms:[57.68,83.94,.672], nv:[48.71,67.46,.550], s:{ms:['','†','†'], nv:['','†','']}},
+    {m:'DSI-orig-QG', g:'naive', ms:[57.59,83.87,.667], nv:[51.53,70.52,.579]},
+    {m:'DSI-orig-QG (+ dtype)', g:'naive', meta:1, ms:[57.71,84.76,.675], nv:[51.89,71.63,.586], s:{ms:['','†','†'], nv:['','†‡','†‡']}},
+    {m:'DSI-QG', g:'semantic', ms:[54.63,82.34,.642], nv:[49.05,67.26,.551]},
+    {m:'DSI-QG (+ dtype)', g:'semantic', meta:1, ms:[55.90,82.58,.653], nv:[48.98,67.21,.542]},
+    {m:'DSI-orig-QG', g:'semantic', ms:[56.29,84.21,.661], nv:[51.32,70.83,.578]},
+    {m:'DSI-orig-QG (+ dtype)', g:'semantic', meta:1, ms:[55.46,83.87,.656], nv:[49.77,70.60,.568]},
+    {m:'DSI-QG', g:'ultron', ms:[57.60,78.90,.654], nv:[40.59,57.65,.467]},
+    {m:'DSI-orig-QG', g:'ultron', ms:[56.49,79.04,.645], nv:[41.91,58.54,.479]}
+  ];
+  var GROUP_NAME = {base:'Baselines', naive:'Naively Structured String', semantic:'Semantically Structured String', ultron:'Ultron-URL'};
+  var METRIC = ['Hits@1','Hits@10','MRR@10'];
+  var DS = {ms:'MS MARCO 100k', nv:'NAVER 100k'};
+  var GLOSS = {'DSI-orig':'documents + training queries','DSI-QG':'generated queries only','DSI-orig-QG':'documents + generated queries'};
+  var res = {ds:'ms', metric:1, scheme:'naive'};
+
+  function fmt(v, m){ return m === 2 ? v.toFixed(3) : v.toFixed(2); }
+  function sig(r, ds, m){ return (r.s && r.s[ds] && r.s[ds][m]) ? r.s[ds][m] : ''; }
+  function pairs(scheme){
+    var base = ROWS.filter(function(r){ return r.g === scheme && !r.meta; });
+    return base.map(function(b){
+      var meta = ROWS.filter(function(r){ return r.g === scheme && r.meta && r.m === b.m + ' (+ dtype)'; })[0];
+      return {name:b.m, base:b, meta:meta};
+    });
+  }
+  function refs(){
+    return ROWS.filter(function(r){ return r.g === 'base' || r.g === 'ultron'; }).map(function(r){
+      return {name: r.g === 'ultron' ? 'Ultron-URL (' + r.m + ')' : r.m, row:r};
+    });
+  }
+
+  function renderRes(){
+    var ds = res.ds, m = res.metric, P = pairs(res.scheme), R = refs();
+    var all = [];
+    P.forEach(function(p){ all.push({n:p.name, v:p.base[ds][m]}); all.push({n:p.name + ' (+ dtype)', v:p.meta[ds][m]}); });
+    R.forEach(function(r){ all.push({n:r.name, v:r.row[ds][m]}); });
+    var max = m === 2 ? 1 : 100;
+    $('#resScale').textContent = m === 2 ? 'MRR@10 · fixed scale 0–1' : METRIC[m] + ' (%) · fixed scale 0–100';
+    var pct = function(v){ return v / max * 100; };
+
+    var up = 0, down = 0;
+    P.forEach(function(p){ var d = p.meta[ds][m] - p.base[ds][m]; if (d > 1e-9) up++; else if (d < -1e-9) down++; });
+    var n = P.length, verb;
+    if (up === n) verb = 'raises ' + METRIC[m] + ' for ' + (n === 2 ? 'both' : 'all ' + n) + ' DSI variants';
+    else if (down === n) verb = 'lowers ' + METRIC[m] + ' for ' + (n === 2 ? 'both' : 'all ' + n) + ' DSI variants';
+    else verb = 'raises ' + METRIC[m] + ' for ' + up + ' of ' + n + ' DSI variants' + (down ? ' and lowers it for ' + down : '');
+    var best = all.reduce(function(a, b){ return b.v > a.v ? b : a; });
+    $('#resSummary').innerHTML = 'With ' + (res.scheme === 'naive' ? 'naive' : 'semantic') + ' identifiers on ' + DS[ds] + ', adding the document type ' + verb + '. Strongest system in this view: <b>' + esc(best.n) + '</b> (' + fmt(best.v, m) + ').';
+
+    var h = '<p class="chart-sub">DSI variants, ' + GROUP_NAME[res.scheme] + '</p>';
+    P.forEach(function(p){
+      var b = p.base[ds][m], x = p.meta[ds][m], d = x - b;
+      var dc = d > 1e-9 ? 'pos' : (d < -1e-9 ? 'neg' : 'zero');
+      var ds_ = (d > 0 ? '+' : (d < 0 ? '−' : '±')) + fmt(Math.abs(d), m);
+      h += '<div class="grp"><div class="grp-name">' + p.name + '<small>' + (GLOSS[p.name] || '') + '</small></div>';
+      h += '<div class="barline"><div class="track"><div class="bar" data-w="' + pct(b) + '"></div></div><div class="val">' + fmt(b, m) + sigHtml(sig(p.base, ds, m)) + '</div></div>';
+      h += '<div class="barline"><div class="track"><div class="bar meta" data-w="' + pct(x) + '"></div></div><div class="val">' + fmt(x, m) + sigHtml(sig(p.meta, ds, m)) + '<span class="delta ' + dc + '">' + ds_ + '</span></div></div></div>';
+    });
+    h += '<p class="chart-sub">Reference systems</p>';
+    R.forEach(function(r){
+      var v = r.row[ds][m];
+      h += '<div class="grp ref"><div class="grp-name">' + esc(r.name) + '</div><div class="barline"><div class="track"><div class="bar ref" data-w="' + pct(v) + '"></div></div><div class="val">' + fmt(v, m) + sigHtml(sig(r.row, ds, m)) + '</div></div></div>';
+    });
+    var chart = $('#resChart'); chart.innerHTML = h; growBars(chart);
+
+    var why;
+    if (res.scheme === 'naive'){
+      why = 'Naively structured identifiers do not explicitly encode document semantics. Prepending document type introduces a metadata-guided structure that constrains subsequent identifier generation.';
+      if (ds === 'nv') why += ' On NAVER 100k (2.26 tokens per query on average), metadata-injected DSI-orig-QG achieves the highest Hits@10 and MRR@10 among all evaluated methods. The study does not isolate the effect of query length.';
+      else why += ' On MS MARCO, BM25 + docTquery-T5 achieves the highest scores. The paper suggests that training docTquery-T5 on MS MARCO may help reduce the query–document mismatch.';
+    } else {
+      why = 'Semantic identifiers are constructed by hierarchical k-means over document embeddings. Metadata injection does not yield consistent gains for these identifiers. One possible explanation is that the existing cluster hierarchy already guides autoregressive generation.';
+    }
+    $('#resWhy').innerHTML = '<p>' + why + '</p>';
+    renderTable();
+  }
+  function sigHtml(s){ return s ? '<sup>' + s + '</sup>' : ''; }
+
+  function renderTable(){
+    var cols = [['ms',0],['ms',1],['ms',2],['nv',0],['nv',1],['nv',2]];
+    var best = cols.map(function(c){
+      return Math.max.apply(null, ROWS.filter(function(r){ return r.g !== 'base'; }).map(function(r){ return r[c[0]][c[1]]; }));
+    });
+    var isHl = function(c){ return c[0] === res.ds && c[1] === res.metric; };
+    var h = '<thead><tr><th rowspan="2">Model</th><th colspan="3"' + (res.ds === 'ms' ? ' class="hl"' : '') + ' style="text-align:center">MS MARCO 100k</th><th colspan="3"' + (res.ds === 'nv' ? ' class="hl"' : '') + ' style="text-align:center">NAVER 100k</th></tr><tr>';
+    cols.forEach(function(c){ h += '<th' + (isHl(c) ? ' class="hl"' : '') + '>' + METRIC[c[1]] + '</th>'; });
+    h += '</tr></thead><tbody>';
+    var lastG = null;
+    ROWS.forEach(function(r){
+      if (r.g !== lastG){ h += '<tr class="sub"><td colspan="7">' + GROUP_NAME[r.g] + (r.g === 'base' ? '' : ' identifiers') + '</td></tr>'; lastG = r.g; }
+      h += '<tr' + (r.meta ? ' class="dtype"' : '') + '><td>' + esc(r.m) + '</td>';
+      cols.forEach(function(c, j){
+        var v = r[c[0]][c[1]], cls = [];
+        if (isHl(c)) cls.push('hl');
+        if (r.g !== 'base' && Math.abs(v - best[j]) < 1e-9) cls.push('best');
+        h += '<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' + fmt(v, c[1]) + sigHtml(sig(r, c[0], c[1])) + '</td>';
+      });
+      h += '</tr>';
+    });
+    h += '</tbody>';
+    $('#fullTable').innerHTML = h;
+  }
+
+  seg($('#resDs'), function(v){ res.ds = v; renderRes(); });
+  seg($('#resMetric'), function(v){ res.metric = +v; renderRes(); });
+  seg($('#resScheme'), function(v){ res.scheme = v; renderRes(); });
+  renderRes();
+
+  /* ---------- data ---------- */
+  function qlen(el, v){
+    var h = '', full = Math.floor(v), part = v - full;
+    for (var i = 0; i < full; i++) h += '<span></span>';
+    if (part > 0.005) h += '<span class="part" style="--p:' + (part * 100).toFixed(0) + '%"></span>';
+    el.innerHTML = h;
+  }
+  qlen($('#qlenMs'), 6.02); qlen($('#qlenNv'), 2.26);
+  var TYPES_MS = ['wiki','question','others','health','education','news','compare','guide','government','blog','place','food','science','shopping','weather','movie','invest','baby','name','forum','data','magazine','social','community','article','gossip','yahoo','youtube'];
+  var TYPES_NV = ['blog','wiki','government','finance','question','health','news','others'];
+  $('#typesMs').innerHTML = TYPES_MS.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+  $('#typesNv').innerHTML = TYPES_NV.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+
+  /* ---------- scrollspy ---------- */
+  if ('IntersectionObserver' in window){
+    var links = $$('.toc a:not(.home)'), byId = {};
+    links.forEach(function(a){ byId[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if (en.isIntersecting){ links.forEach(function(a){ a.classList.remove('active'); }); if (byId[en.target.id]) byId[en.target.id].classList.add('active'); }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    Object.keys(byId).forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+})();
+</script> </body> </html>
