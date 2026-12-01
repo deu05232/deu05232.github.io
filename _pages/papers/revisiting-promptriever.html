@@ -1,0 +1,1284 @@
+---
+# Standalone project page: rendered without the site layout.
+# The Publications/About panels read the fields below, and this page reuses them,
+# so edit title, badge, authors and links here only.
+layout: null
+title: "Revisiting Promptriever: Generalization and Robustness of Instruction-Following Ability"
+short_title: Revisiting Promptriever
+permalink: /publications/revisiting-promptriever/
+publication_group: International
+publication_order: 1
+badge: SIGIR-AP 2026
+location: Singapore
+venue: In Proceedings of the 4th International ACM SIGIR Conference on Information Retrieval in the Asia Pacific (SIGIR-AP 2026)
+authors: Hyewon Kim and Hyun-Je Song
+affiliation: Division of Electronics and Information Engineering, Jeonbuk National University
+pdf: /assets/pdf/revisiting-promptriever.pdf
+code: https://github.com/deu05232/Revisiting_Promptriever
+preview: /assets/img/publication_preview/revisiting-promptriever.png
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="Project page for '{{ page.title | escape }}' ({{ page.badge | escape }}).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#16202C; --ink-2:#465263; --ink-3:#6F7A8B;
+  --rule:#DCE1E8; --rule-2:#ECEFF3; --bar:#C6CDD7;
+  --accent:#2A47C2; --accent-ink:#FFFFFF; --accent-soft:#E6EAFA;
+  --m-prompt:#2A47C2; --m-rep:#C2741A; --m-bm25:#8B95A3; --m-multi:#138468;
+  --c1:#2A47C2; --c3:#138468; --c4:#8B48B3;
+  --hl-aud:#FFDDB3; --hl-kw:#CDE4FF; --hl-fmt:#D4EFC0; --hl-lang:#F9CCDD; --hl-len:#FCEB97; --hl-src:#E2D6FA;
+  --d-aud:#C46A12; --d-kw:#2A6FC2; --d-fmt:#3E8A24; --d-lang:#B83C72; --d-len:#9C7B00; --d-src:#6B4FC0;
+  --good:#167A4A; --bad:#B23A3A; --warn-soft:#FFEFD2;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --measure:40rem; --wide:66rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11151B; --surface:#181D25; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+    --rule:#2B323D; --rule-2:#212731; --bar:#3B4451;
+    --accent:#8FA3FF; --accent-ink:#0E1220; --accent-soft:rgba(143,163,255,.15);
+    --m-prompt:#8FA3FF; --m-rep:#E9A24E; --m-bm25:#8C97A6; --m-multi:#45C9A2;
+    --c1:#8FA3FF; --c3:#45C9A2; --c4:#C690EA;
+    --hl-aud:rgba(255,160,70,.32); --hl-kw:rgba(90,160,255,.32); --hl-fmt:rgba(110,200,80,.30); --hl-lang:rgba(240,90,150,.32); --hl-len:rgba(240,210,60,.30); --hl-src:rgba(160,120,255,.34);
+    --d-aud:#F0A458; --d-kw:#78AEF0; --d-fmt:#86C96A; --d-lang:#EE82B0; --d-len:#E1C24A; --d-src:#AC95F0;
+    --good:#5CCB8F; --bad:#F08A8A; --warn-soft:rgba(233,162,78,.18);
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit}
+sub,sup{line-height:0}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Back link to the site */
+.back{display:inline-block;font:500 .875rem/1 var(--sans);color:var(--ink-2);text-decoration:none;margin:0 0 1.5rem}
+.back:hover{color:var(--ink)}
+
+/* Section navigation: sticky bar below the hero on narrow screens, side rail on wide ones (see min-width:1024px) */
+.layout{border-top:1px solid var(--rule)}
+.content > .sec:first-child{border-top:0}
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.toc-inner{display:flex;gap:1.4rem;align-items:center;height:3.1rem;overflow-x:auto;scrollbar-width:none;max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{font:500 .875rem/1 var(--sans);color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:1rem 0 .9rem;border-bottom:2px solid transparent}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.toc .home{font-weight:600;color:var(--ink);margin-right:auto}
+@media (min-width:1024px){
+  html{scroll-padding-top:0}
+  .layout{display:grid;grid-template-columns:minmax(12.5rem,1fr) minmax(0,var(--wide)) minmax(0,1fr)}
+  .toc{grid-column:1;display:flex;justify-content:flex-end;position:static;z-index:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+  .toc-inner{position:sticky;top:0;align-self:flex-start;flex-direction:column;align-items:stretch;gap:0;width:11rem;height:auto;max-height:100vh;overflow-y:auto;margin:0;padding:4.75rem 0 2rem}
+  .toc a{white-space:normal;line-height:1.3;padding:.5rem 0 .5rem .9rem;border-bottom:0;border-left:2px solid var(--rule)}
+  .toc a.on{border-left-color:var(--accent)}
+  .toc .home{margin:0 0 .9rem;padding-left:0;border-left:0}
+  .content{grid-column:2;min-width:0}
+}
+
+/* Hero */
+.hero{padding:4.5rem 0 3.5rem}
+.venue{font:500 .9375rem/1.3 var(--sans);color:var(--ink-2);margin:0 0 1.25rem}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.75rem,7vw,5rem);line-height:1;letter-spacing:-.022em;margin:0;font-variation-settings:"opsz" 72}
+.subtitle{font:400 clamp(1.25rem,2.5vw,1.8rem)/1.28 var(--serif);color:var(--ink-2);margin:.7rem 0 1.9rem;max-width:30ch}
+.authors{font:400 1.0625rem/1.5 var(--sans);margin:0 0 1.6rem}
+.authors .affil{display:block;color:var(--ink-3);font-size:.9375rem}
+.links{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:500 .9375rem/1 var(--sans);padding:.72rem 1.05rem;border-radius:9px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--ink-3);opacity:1}
+.btn svg{width:1em;height:1em;flex:none}
+
+.problem{font:400 clamp(1.15rem,1.9vw,1.35rem)/1.55 var(--serif);max-width:42rem;margin:2.6rem 0 0;color:var(--ink)}
+.probe{margin-top:3.5rem}
+.probe-title{font:600 1.45rem/1.2 var(--serif);margin:0 0 1.2rem}
+.probe-grid{display:grid;grid-template-columns:19.5rem minmax(0,1fr);gap:2rem;align-items:start}
+.probe-nav{display:flex;flex-direction:column;gap:1rem}
+.nav-group{display:flex;flex-direction:column;gap:.15rem}
+.nav-q{font:400 .8438rem/1.3 var(--sans);color:var(--ink-3);margin:0 0 .3rem .85rem}
+.nav-btn{position:relative;display:flex;justify-content:space-between;align-items:center;gap:.75rem;width:100%;text-align:left;border:0;background:transparent;border-radius:9px;padding:.62rem .85rem;font:500 .9375rem/1.25 var(--sans);color:var(--ink-2);cursor:pointer}
+.nav-btn:hover{background:var(--rule-2);color:var(--ink)}
+.nav-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.nav-btn[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:.5rem;bottom:.5rem;width:3px;border-radius:2px;background:var(--accent)}
+.nav-btn .tag{font:500 .75rem/1 var(--sans);color:var(--ink-3);flex:none}
+.probe-q{font:600 1.55rem/1.25 var(--serif);margin:.1rem 0 .4rem}
+.probe-change{font:400 .9688rem/1.5 var(--sans);color:var(--ink-2);margin:0 0 1rem;max-width:44rem}
+
+/* Segmented controls */
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;background:var(--rule-2);border-radius:11px}
+.seg button{font:500 .875rem/1.15 var(--sans);color:var(--ink-2);background:transparent;border:0;padding:.5rem .8rem;border-radius:8px;cursor:pointer;text-align:left}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(0,0,0,.06)}
+.seg .sub{display:block;font-size:.75rem;font-weight:400;color:var(--ink-3);margin-top:.15rem}
+.seg.small button{font-size:.8125rem;padding:.4rem .65rem}
+
+/* Request card */
+.request-card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:1.3rem 1.5rem 1.05rem}
+.request-meta{display:flex;justify-content:space-between;gap:1rem;font:500 .8125rem/1.2 var(--sans);color:var(--ink-3);margin-bottom:.85rem}
+.request{font:400 1.03rem/2.1 var(--mono);margin:0;min-height:4.2em;overflow-wrap:anywhere}
+.request.compact{min-height:4.2em}
+.hl{--hlc:transparent;background-image:linear-gradient(var(--hlc),var(--hlc));background-repeat:no-repeat;background-size:100% 82%;background-position:0 55%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em;border-radius:.2em}
+.hl-inst{--hlc:var(--accent-soft);box-shadow:inset 0 -1px var(--accent)}
+.request.repro-example{display:grid;gap:.75rem}
+.repro-line{display:block}
+.repro-label{display:block;font:500 .8125rem/1.3 var(--sans);color:var(--ink-3);margin-bottom:.25rem}
+.acc-new{animation:acc-reveal .38s ease-out both}
+@keyframes acc-reveal{from{opacity:0}to{opacity:1}}
+.hl-aud{--hlc:var(--hl-aud)} .hl-kw{--hlc:var(--hl-kw)} .hl-fmt{--hlc:var(--hl-fmt)} .hl-lang{--hlc:var(--hl-lang)} .hl-len{--hlc:var(--hl-len)} .hl-src{--hlc:var(--hl-src)}
+.hl.sweep{animation:sweep .75s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i,0) * 140ms + 250ms)}
+@keyframes sweep{from{background-size:0% 82%}}
+.q-chip{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:0 .45em;border-radius:.35em;line-height:1.75;font-weight:500}
+.request-extra{margin-top:.6rem;font:400 .875rem/1.45 var(--sans);color:var(--ink-2);min-height:2.2rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.request-extra[hidden]{display:none}
+.request-extra .hl{font-weight:500;color:var(--ink)}
+.stepper{display:inline-flex;align-items:center;gap:.5rem}
+.stepper button{width:2rem;height:2rem;border-radius:8px;border:1px solid var(--rule);background:var(--surface);cursor:pointer;font:500 1rem/1 var(--sans)}
+.stepper button:disabled{opacity:.4;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--rule-2);font:400 .8125rem/1.3 var(--sans);color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;flex:none}
+.legend i.line{height:3px;width:1.2rem;border-radius:2px}
+.legend i.dash{height:0;width:1.2rem;border-top:2px dashed;border-radius:0;background:none!important}
+.legend i.ring{background:var(--surface)!important;border:2px solid var(--ink-2);border-radius:50%}
+.finding{font:400 1.1875rem/1.55 var(--serif);max-width:var(--measure);margin:1.15rem 0 0;color:var(--ink)}
+.finding a{font:500 .9375rem/1 var(--sans);white-space:nowrap}
+
+/* Sections */
+.sec{padding:4.75rem 0;border-top:1px solid var(--rule)}
+h2{font:600 2.05rem/1.15 var(--serif);letter-spacing:-.012em;margin:0 0 1rem}
+h3{font:600 1.45rem/1.25 var(--serif);margin:3.5rem 0 .8rem}
+h4{font:600 1.15rem/1.3 var(--serif);margin:0 0 .4rem}
+.rq{display:inline-block;font:600 .8125rem/1 var(--sans);color:var(--accent);background:var(--accent-soft);padding:.36em .55em;border-radius:6px;vertical-align:.28em;margin-right:.55em}
+.lede{font-size:1.2rem;line-height:1.55;color:var(--ink-2)}
+.takeaway{max-width:var(--measure);margin:1.5rem 0 0;padding:.15rem 0 .15rem 1.1rem;border-left:3px solid var(--accent);font-size:1.125rem}
+.takeaway p{margin:0 0 .6em}
+.takeaway p:last-child{margin:0}
+.eq{font:400 .95rem/1.7 var(--mono);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;margin:1.25rem 0;overflow-x:auto;max-width:var(--measure)}
+.eq .cm{color:var(--ink-3)}
+dl.bench{display:grid;grid-template-columns:max-content 1fr;gap:.55rem 1.25rem;font:400 .9375rem/1.45 var(--sans);margin:1.25rem 0;max-width:var(--measure)}
+dl.bench dt{font-weight:600}
+dl.bench dd{margin:0;color:var(--ink-2)}
+details{max-width:var(--measure);border-top:1px solid var(--rule);padding:.15rem 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font:500 .9375rem/1.3 var(--sans);padding:.8rem 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.2rem;color:var(--ink-3);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{font:400 .9375rem/1.55 var(--sans);color:var(--ink-2);padding:0 0 1rem}
+details .body p{margin:0 0 .7em}
+details .body code{font-family:var(--mono);font-size:.875rem}
+
+/* Figures */
+.fig{margin:1.75rem 0 1.5rem;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:1.25rem 1.35rem 1.1rem;min-width:0}
+.fig-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.9rem}
+.fig-title{font:600 .9375rem/1.3 var(--sans);margin:0}
+.caption{font:400 .8438rem/1.5 var(--sans);color:var(--ink-3);margin:.8rem 0 0;max-width:72ch}
+.draft-note{display:inline-block;font:500 .75rem/1.3 var(--sans);color:var(--m-rep);background:var(--warn-soft);padding:.2rem .45rem;border-radius:5px;margin-left:.25rem}
+.grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin:1.75rem 0 1.5rem}
+.grid-2 .fig{margin:0}
+.chart{width:100%;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chart svg{display:block;overflow:visible}
+.grid{stroke:var(--rule-2)}
+.axis{stroke:var(--rule)}
+.tick{fill:var(--ink-3);font:400 12px var(--sans)}
+.tick-on{fill:var(--ink);font-weight:600}
+.axis-label{fill:var(--ink-3);font:400 12px var(--sans)}
+.series{fill:none;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.dot{stroke:var(--surface);stroke-width:1.5}
+.dot-hollow{fill:var(--surface);stroke-width:2}
+.ref{stroke-width:1.75;stroke-dasharray:6 4;fill:none}
+.zero{stroke:var(--ink-3);stroke-width:1}
+.zero-label{fill:var(--ink-3);font:400 11px var(--sans)}
+.guide{stroke:var(--ink-3);stroke-dasharray:3 3}
+.col-hl{fill:var(--accent-soft)}
+.bar{fill:var(--bar)}
+.bar-on{fill:var(--accent)}
+.hover-ring{fill:none;stroke:var(--ink);stroke-width:1.5;pointer-events:none}
+.mark{font:600 14px var(--sans)}
+.row-label{fill:var(--ink);font:500 13px var(--sans)}
+.delta-label{font:600 13px var(--sans)}
+.range{stroke-width:9;stroke-linecap:round;opacity:.28}
+.range-end{stroke-width:2}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:0 -.2rem;padding:0 .2rem}
+table.data{border-collapse:collapse;width:100%;font:400 .875rem/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.data th,.data td{padding:.5rem .6rem;text-align:right;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+.data th{font-weight:600;color:var(--ink-2);vertical-align:bottom}
+.data thead th{border-bottom:1px solid var(--rule)}
+.data .l{text-align:left}
+.data .grp{color:var(--ink);text-align:center}
+.data tbody tr.start td{border-top:1px solid var(--rule)}
+.data .src{color:var(--ink-3)}
+.data .model{font-weight:600;color:var(--ink)}
+.data .big{background:var(--warn-soft);font-weight:600}
+.data sup{font-size:.7em;color:var(--m-multi);margin-left:1px}
+.data .swatch{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.45rem;vertical-align:.02em}
+.data tr.em td{font-weight:600}
+
+/* Dimension explorer */
+.dim-explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.75rem}
+.dim-list-head{font:400 .8125rem/1.3 var(--sans);color:var(--ink-3);margin:0 0 .5rem .7rem}
+.dim-list{display:flex;flex-direction:column;gap:.2rem}
+.dim-btn{display:grid;grid-template-columns:6.4rem minmax(0,1fr) 2.6rem;align-items:center;gap:.8rem;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:.62rem .7rem;cursor:pointer;font:500 .9375rem/1.2 var(--sans)}
+.dim-btn:hover{background:var(--rule-2)}
+.dim-btn[aria-selected="true"]{background:var(--bg);border-color:var(--rule)}
+.dim-name{display:flex;align-items:center;gap:.5rem}
+.dim-name i{width:.8rem;height:.8rem;border-radius:3px;flex:none}
+.dim-track{display:block;height:.55rem;background:var(--rule-2);border-radius:99px;overflow:hidden}
+.dim-fill{display:block;height:100%;border-radius:99px;background:var(--bar);transition:background .2s}
+.dim-btn[aria-selected="true"] .dim-fill{background:var(--dc)}
+.dim-val{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums;font-weight:400}
+.dim-detail{padding:.3rem 0 0}
+.dim-detail .def{font:400 1rem/1.55 var(--serif);color:var(--ink-2);margin:0 0 .8rem}
+.examples{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.1rem;font:400 .875rem/1.9 var(--mono)}
+.verdicts{display:grid;gap:.45rem;margin:0 0 1rem}
+.verdict{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem .8rem;border:1px solid var(--rule-2);border-radius:10px;font:400 .875rem/1.35 var(--sans);color:var(--ink-2)}
+.verdict small{display:block;color:var(--ink-3);font-size:.78rem}
+.badge{font:600 .8125rem/1.15 var(--sans);padding:.38rem .55rem;border-radius:6px;white-space:nowrap;text-align:right}
+.b-up{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+.b-eq{color:var(--ink-2);background:var(--rule-2)}
+.b-none{color:var(--ink-3);background:var(--rule-2)}
+.b-down{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.dim-detail .note{font:400 .9375rem/1.55 var(--sans);color:var(--ink-2);margin:0}
+
+/* Constraint accumulation */
+.slider-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1.1rem}
+.slider-row label{font:500 .875rem/1 var(--sans)}
+input[type=range]{accent-color:var(--accent);flex:1;min-width:12rem;max-width:26rem}
+.readout{font:400 .9375rem/1.5 var(--sans);color:var(--ink-2);margin:0 0 1rem;max-width:62ch;min-height:3em}
+.readout b{color:var(--ink);font-variant-numeric:tabular-nums}
+.schem{display:grid;gap:.35rem;font:400 .8125rem/1 var(--sans);margin:.2rem 0 0}
+.schem-row{display:grid;grid-template-columns:2.6rem repeat(10,minmax(0,1.75rem));gap:.25rem;align-items:center}
+.schem-row .lab{font-family:var(--mono);color:var(--ink-2)}
+.cell{height:1.6rem;border-radius:5px;background:var(--rule-2);display:grid;place-items:center;color:var(--ink-3);font:500 .75rem/1 var(--sans);transition:background .2s,color .2s}
+.cell.on{background:var(--accent-soft);color:var(--accent)}
+.cell.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.cell.no{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+
+/* Position demo + sampler */
+.demo-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.sampler{display:grid;gap:1.1rem}
+.sampler-ctrl{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn-sm{font:500 .875rem/1 var(--sans);padding:.6rem .85rem;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn-sm:hover{border-color:var(--ink-3)}
+.btn-sm.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;font:500 .9375rem/1 var(--mono);min-height:2.3rem;align-items:center}
+.chip{padding:.5rem .7rem;border-radius:7px;background:var(--rule-2);color:var(--ink-2)}
+.chip.q{background:var(--accent);color:var(--accent-ink)}
+.chips .hint{font:400 .875rem/1.4 var(--sans);color:var(--ink-3)}
+.tally{display:grid;gap:.6rem}
+.tally-row{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 7.2rem;gap:.8rem;align-items:center;font:400 .875rem/1.2 var(--sans);color:var(--ink-2)}
+.tally-row b{color:var(--ink);font-weight:500}
+.tally-track{position:relative;height:.65rem;background:var(--rule-2);border-radius:99px}
+.tally-fill{height:100%;width:0;background:var(--m-multi);border-radius:99px;transition:width .3s}
+.tally-target{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
+.tally-num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Takeaways + cite */
+.points{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:1.1rem;max-width:var(--measure)}
+.points li{padding-left:1.2rem;position:relative}
+.points li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:.45rem;border-radius:2px;background:var(--accent)}
+.points strong{font-weight:600}
+pre.bib{font:400 .8125rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;overflow-x:auto;margin:1rem 0;color:var(--ink-2)}
+.ack{font:400 .875rem/1.55 var(--sans);color:var(--ink-3);max-width:var(--measure);margin-top:2rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--rule);font:400 .8125rem/1.5 var(--sans);color:var(--ink-3)}
+
+/* Tooltip */
+.tip{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--ink);color:var(--bg);font:400 .8125rem/1.45 var(--sans);padding:.55rem .7rem;border-radius:8px;min-width:9rem;max-width:17rem;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.tip-h{font-weight:600;margin-bottom:.25rem}
+.tip-row{display:flex;align-items:center;gap:.45rem}
+.tip-row b{margin-left:auto;padding-left:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tip-row i{width:.6rem;height:.6rem;border-radius:2px;flex:none}
+
+@media (max-width:820px){
+  .grid-2,.dim-explorer,.probe-grid{grid-template-columns:minmax(0,1fr)}
+  .probe-grid{gap:1.25rem}
+  .probe-nav{flex-direction:row;gap:.25rem;overflow-x:auto;scrollbar-width:none;padding:.25rem;margin:0 -.25rem;background:var(--rule-2);border-radius:11px}
+  .probe-nav::-webkit-scrollbar{display:none}
+  .nav-group{display:contents}
+  .nav-q{display:none}
+  .nav-btn{flex:none;width:auto;flex-direction:column;align-items:flex-start;gap:.2rem;font-size:.875rem;padding:.5rem .75rem}
+  .nav-btn[aria-pressed="true"]::before{display:none}
+}
+@media (max-width:600px){
+  .wrap{padding:0 1rem}
+  body{font-size:1.0625rem}
+  .hero{padding:3rem 0 2.5rem}
+  .probe{margin-top:2.75rem}
+  .request-card{padding:1.1rem 1.05rem .95rem}
+  .request{font-size:.95rem}
+  .fig{padding:1rem .9rem .95rem}
+  .sec{padding:3.5rem 0}
+  h2{font-size:1.75rem}
+  .dim-btn{grid-template-columns:5.8rem minmax(0,1fr) 2.4rem;gap:.6rem}
+  .tally-row{grid-template-columns:4.8rem minmax(0,1fr) 6.4rem;gap:.6rem}
+  .schem-row{grid-template-columns:2.2rem repeat(10,minmax(0,1fr))}
+  .toc-inner{padding:0 1rem}
+  .toc .home{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+.request-extra[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="wrap">
+<a class="back" href="{{ '/publications/' | relative_url }}">← Publications</a>
+<p class="venue">{{ page.badge | escape }}{% if page.location %}, {{ page.location | escape }}{% endif %}</p>
+<h1>{{ page.title | escape }}</h1>
+<p class="authors">{{ page.authors | escape }}{% if page.affiliation %}<span class="affil">{{ page.affiliation | escape }}</span>{% endif %}</p>
+<div class="links">
+      {% if page.pdf %}<a class="btn" href="{{ page.pdf | escape }}"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 1.75h5.5L13 5.25v9H4z"></path><path d="M9.25 1.75v3.75H13"></path></svg>Paper</a>{% endif %}
+      {% if page.code %}<a class="btn ghost" href="{{ page.code | escape }}"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 16 16"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2z"></path></svg>Code</a>{% endif %}
+      <a class="btn ghost" href="#cite">BibTeX</a>
+</div>
+</div>
+<div class="wrap">
+<p class="problem">Instruction-aware retrieval enables users to express fine-grained search intent through natural language instructions. Retrievers must identify documents that are relevant to the query while satisfying additional constraints specified by the instruction.<br/><br/>Promptriever demonstrated that dense retrievers can acquire instruction-following capabilities through joint instruction-aware training. <strong>But how generalizable and robust are these acquired instruction-following capabilities?</strong></p>
+</div>
+<div class="wrap probe">
+<h2 class="probe-title">Research Questions</h2>
+<div class="probe-grid">
+<div aria-label="Tests" class="probe-nav" id="probe-nav"></div>
+<div aria-live="polite" class="probe-panel">
+<p class="probe-q" id="probe-q"></p>
+<p class="probe-change" id="probe-change"></p>
+<div class="request-card">
+<div class="request-meta"><span>Example request (illustrative)</span><span id="hero-count"></span></div>
+<p class="request" id="hero-req"></p>
+<div class="request-extra" id="hero-extra"></div>
+<div class="legend" id="hero-legend"></div>
+</div>
+<p class="finding" id="hero-finding"></p>
+<p class="caption">Illustrative requests are not benchmark instances. Findings summarize the reported experiments.</p>
+</div>
+</div>
+</div>
+</header>
+<main class="layout">
+<nav aria-label="Sections" class="toc">
+<div class="toc-inner">
+<a class="home" href="#top">{{ page.short_title | default: page.title | escape }}</a>
+<a href="#setup">Setup</a>
+<a href="#reproducibility">Reproducibility</a>
+<a href="#generalization">Generalization</a>
+<a href="#robustness">Robustness</a>
+<a href="#takeaways">Takeaways</a>
+<a href="#cite">Cite</a>
+</div>
+</nav>
+<div class="content">
+<section class="sec" id="abstract">
+<div class="wrap"><div class="prose">
+<details><summary>Abstract</summary><div class="body">
+<p>Instruction-aware retrieval enables users to express fine-grained search intent through natural language instructions. Promptriever showed that dense retrievers can acquire instruction-following capabilities through joint instruction-aware training. However, it remains unclear how reliably these capabilities extend beyond the original experimental setting, particularly under unfamiliar constraint dimensions, increasingly complex constraints, and meaning-preserving input variations.</p>
+<p>We revisit Promptriever and examine the generalization and robustness of its instruction following. We test generalization with constraint dimensions that are rare or absent in the training data and with requests whose constraints accumulate step by step, and robustness with instruction paraphrases and changes in the relative position of query and instruction. Promptriever struggles with unfamiliar constraint dimensions, its performance declines as more constraints accumulate, and it remains sensitive to meaning-preserving lexical and positional variations. Multi-position training reduces positional sensitivity and improves performance across input arrangements.</p></div></details>
+</div></div>
+</section>
+<section class="sec" id="setup">
+<div class="wrap">
+<div class="prose">
+<h2>Background and Experimental Setup</h2>
+<p>Promptriever is a bi-encoder dense retriever built on a decoder LLM. It reads the query and its instruction as one input, uses the last hidden state at the end-of-sequence token as the embedding, and scores a document by the dot product of the two embeddings. Training combines two InfoNCE objectives on MS MARCO: one for the query alone and one for the query with an instruction appended.</p>
+</div>
+<div aria-label="Promptriever input format and joint loss" class="eq" role="math">
+<span class="cm">// input format, fixed throughout training (query first)</span><br/>
+      q<sub>inst</sub> := "query: " q inst<br/><br/>
+<span class="cm">// joint objective</span><br/>
+      L = ℓ(q, d<sup>+</sup><sub>q</sub>, D<sup>−</sup><sub>q</sub>) + ℓ(q<sub>inst</sub>, d<sup>+</sup><sub>q_inst</sub>, D<sup>−</sup><sub>q_inst</sub>)
+    </div>
+<div class="prose">
+<p>The training data consists of approximately 490K standard MS MARCO query–document pairs and 490K instruction-augmented pairs. For the latter, positive documents satisfy both the query and the instruction, while hard negatives are relevant to the query but violate the instruction.</p>
+</div>
+<dl class="bench">
+<dt>Standard retrieval</dt><dd>MS MARCO (MRR@10 on dev, nDCG@10 on TREC DL19/20) and BEIR (nDCG@10, zero-shot)</dd>
+<dt>Instruction following</dt><dd>InstructIR (persona-conditioned retrieval) and FollowIR (explicit relevance criteria), as in the original study</dd>
+<dt>Beyond the original</dt><dd>InfoSearch (six constraint dimensions) and MultiConIR (accumulating conditions across five domains)</dd>
+</dl>
+<details>
+<summary>Metrics</summary>
+<div class="body">
+<p><b>Robustness@10.</b> For each base query, take the lowest nDCG@10 across its instruction variants, then average over queries. Higher means more stable across instructions.</p>
+<p><b>p-MRR.</b> Measures how the rank of the relevant document moves when an instruction is added or changed: <code>MRR_og / MRR_new − 1</code> if the rank improves, otherwise <code>1 − MRR_new / MRR_og</code>. Positive means the ranking moves the way the instruction asks.</p>
+<p><b>WISE.</b> Compares the target document's rank under the original, instructed, and reversely instructed query. Higher means the retriever promotes documents that satisfy the instruction and demotes them when the instruction is reversed.</p>
+<p><b>Win rate (WR<sub>k</sub>).</b> On MultiConIR, the share of instances where the positive that meets all k conditions scores above the hard negative that misses one.</p>
+</div>
+</details>
+<details>
+<summary>Training configuration</summary>
+<div class="body">
+<p>Llama 2 7B is the main backbone; we also train Llama 3, Qwen 3, and Gemma 3. LoRA with rank 32 and alpha 64, learning rate 1e-4, bfloat16, temperature 0.01, maximum query length 304 and passage length 256, 100 warm-up steps, 16 passages per query, one epoch, effective batch size 128. Models under 3B parameters were trained on four RTX 3090 GPUs and larger ones on two H200 GPUs.</p>
+</div>
+</details>
+</div>
+</section>
+<section class="sec" id="reproducibility">
+<div class="wrap">
+<div class="prose">
+<h2>Reproducibility</h2>
+<p class="lede">We reproduce the main empirical findings of Promptriever: joint instruction-aware training improves instruction-following performance while largely preserving standard retrieval effectiveness.</p>
+<p>We independently retrained Promptriever using its publicly available training code and compared our results (<i>repro</i>) with the reported results (<i>paper</i>) and those obtained from the released checkpoints (<i>ckpt</i>) under our evaluation pipeline. A notable discrepancy occurs for Llama 3.1 8B on InstructIR: the original paper reports 85.5 nDCG, whereas the released checkpoint and independently retrained model both score above 92 under our evaluation setup.</p>
+</div>
+<figure class="fig" id="t1-fig">
+<div class="fig-head">
+<p class="fig-title">Standard and instruction-aware retrieval (Table 1)</p>
+<div aria-label="Table view" class="seg small" id="t1-mode"></div>
+</div>
+<div class="tbl-wrap"><table class="data" id="t1"></table></div>
+<p class="caption">In difference view, ckpt and repro rows show the change from the paper's number; gaps of 3 points or more are shaded. For InstructIR, we read the EOS token ID from each model's tokenizer instead of a fixed model-specific value.</p>
+</figure>
+<div class="prose">
+<p>The acquired instruction-following capability is not confined to the original Llama backbone. All evaluated Llama, Qwen, and Gemma models trained with the same data and objective achieve positive p-MRR on FollowIR, in contrast to RepLLaMA. Within each model family, standard retrieval and instruction-following performance generally improve with model size.</p>
+</div>
+<figure class="fig">
+<div class="fig-head">
+<p class="fig-title">Across backbones and sizes (Table 2)</p>
+<div aria-label="Metric" class="seg small" id="scale-metric"></div>
+</div>
+<div class="legend" id="scale-legend" style="border:0;margin:0 0 .6rem;padding:0"></div>
+<div aria-label="Line chart of the selected metric against model size for Llama 3, Qwen 3 and Gemma 3 backbones" class="chart" id="scale-chart" role="img"></div>
+<p class="caption">The dashed line is RepLLaMA (Llama 2 7B, our reproduction), a dense retriever without instruction training, from Table 1.</p>
+</figure>
+</div>
+</section>
+<section class="sec" id="generalization">
+<div class="wrap">
+<div class="prose">
+<h2>Instruction-Following Generalization</h2>
+<p class="lede">Instruction-following capabilities do not generalize uniformly across constraint dimensions and become less reliable as more constraints must be satisfied simultaneously.</p>
+<p>The original instruction-following evaluation primarily focuses on dimensions that are frequently represented in the training data: Audience in InstructIR and Keyword in FollowIR. It therefore remains unclear whether the acquired capabilities generalize to unfamiliar constraint dimensions or increasingly complex retrieval requirements.</p>
+</div>
+<h3 id="rq1-1"><span class="rq">RQ1.1</span>Generalization across Constraint Dimensions</h3>
+<div class="prose">
+<p>An instruction may specify constraints related to the user’s background, document content, format, language, length, or source. We analyze these six constraint dimensions using a random sample of 500 training instructions, annotated with GPT-5.4-mini in a multi-label setting. Manual inspection of 100 annotated instructions found no discrepancies. We then compared Promptriever with RepLLaMA on InfoSearch, dimension by dimension, using nDCG with the instruction in the input, nDCG(+I), for retrieval quality and WISE for instruction sensitivity.</p>
+</div>
+<figure class="fig">
+<div class="fig-head"><p class="fig-title">Training prevalence and InfoSearch results by constraint dimension (Figures 1 and 2, Table 3)</p></div>
+<div class="dim-explorer">
+<div>
+<p class="dim-list-head">Prevalence in 500 sampled training instructions. Select a dimension.</p>
+<div aria-label="Constraint dimensions" class="dim-list" id="dim-list" role="tablist"></div>
+</div>
+<div aria-live="polite" class="dim-detail" id="dim-detail" role="tabpanel"></div>
+</div>
+<p class="caption">An instruction can contain multiple constraint dimensions, so prevalence need not sum to 100%. Δ denotes the difference (Promptriever − RepLLaMA).</p>
+</figure>
+<div class="takeaway">
+<p>Promptriever achieves clear WISE improvements over RepLLaMA only for Keyword and Audience, the two most prevalent dimensions in training. Its performance is particularly poor for Language, which is almost entirely absent from the training sample.</p>
+<p>Prevalence alone does not fully explain these results. Unfamiliar Format subtypes and limited differences in document length may provide weak supervision for instruction-conditioned relevance.</p>
+</div>
+<h3 id="rq1-2"><span class="rq">RQ1.2</span>Generalization under Constraint Accumulation</h3>
+<div class="prose">
+<p>Training instructions contain 1 to 11 atomic constraints (mean 4.98, median 5). To isolate the effect of constraint accumulation, MultiConIR progressively increases the number of constraints while keeping the underlying information need and positive document fixed. For each q<sub>k</sub>, the retriever must distinguish a document satisfying all k constraints from a hard negative violating only one. Move the slider to explore the training distribution and evaluation results.</p>
+</div>
+<div class="fig">
+<div class="slider-row">
+<label for="k">Conditions in the query, k</label>
+<input id="k" max="10" min="1" step="1" type="range" value="4"/>
+</div>
+<p aria-live="polite" class="readout" id="k-out"></p>
+<div aria-hidden="true" class="schem" id="k-schem"></div>
+</div>
+<div class="grid-2">
+<figure class="fig">
+<div class="fig-head"><p class="fig-title">Atomic constraints per training instruction (Figure 3)</p></div>
+<div aria-label="Histogram of atomic constraint counts in 500 training instructions" class="chart" id="hist" role="img"></div>
+<p class="caption">500 sampled query–instruction pairs, each instruction split into atomic constraints with GPT-5.4-mini. Four and five constraints are the most common (20% and 19%).</p>
+</figure>
+<figure class="fig">
+<div class="fig-head"><p class="fig-title">Win rate on MultiConIR (Figure 4)</p></div>
+<div class="legend" style="border:0;margin:0 0 .4rem;padding:0"><span><i class="line" style="background:var(--m-prompt)"></i>Promptriever</span><span><i class="line" style="background:var(--m-rep)"></i>RepLLaMA</span></div>
+<div aria-label="Win rate of Promptriever and RepLLaMA as the number of conditions increases" class="chart" id="wr" role="img"></div>
+<p class="caption">Click a point to move the slider.</p>
+</figure>
+</div>
+<div class="takeaway">
+<p>Promptriever consistently outperforms RepLLaMA across all constraint counts. Its initial upward trend through four constraints may be related to the training distribution. However, as more constraints accumulate, both models exhibit a similar downward trend, suggesting that reliably satisfying many simultaneous constraints remains challenging.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="robustness">
+<div class="wrap">
+<div class="prose">
+<h2>Instruction-Following Robustness</h2>
+<p class="lede">Although Promptriever is more robust than conventional retrievers in the evaluated settings, its performance remains sensitive to meaning-preserving variations in instruction wording and query position.</p>
+<p>An instruction-following retriever should maintain consistent retrieval performance when the same information need is expressed in different ways. We vary the instruction wording and the relative position of the query while preserving the intended retrieval requirements.</p>
+</div>
+<h3 id="rq2-1"><span class="rq">RQ2.1</span>Lexical Robustness</h3>
+<div class="prose">
+<p>InstructIR provides five GPT-4-generated paraphrases for each of 1,267 original instructions. Each group contains the original instruction and its semantically equivalent paraphrases. We compute the group maximum, minimum, and average nDCG, then use the difference between the maximum and minimum (Δ) to quantify sensitivity to lexical variation.</p>
+</div>
+<figure class="fig">
+<div class="fig-head"><p class="fig-title">nDCG across equivalent paraphrases on InstructIR (Table 4)</p></div>
+<div class="legend" style="border:0;margin:0 0 .5rem;padding:0"><span><i style="background:var(--ink-3);opacity:.35;height:.55rem;width:1.4rem;border-radius:99px"></i>Group min to max</span><span><i style="background:var(--ink-2);border-radius:50%"></i>Group average</span><span><i class="ring"></i>Original instruction</span></div>
+<div aria-label="Range of nDCG across paraphrase groups for BM25, RepLLaMA and Promptriever" class="chart" id="lex" role="img"></div>
+</figure>
+<div class="prose">
+<p>To further investigate lexical sensitivity, we analyze the relationship between retrieval performance and lexical overlap between instruction constraints and relevant documents. We decompose instructions into atomic constraints and measure the proportion of key expressions that directly match the relevant document, categorizing overlap as high (≥ 75%), moderate (≥ 25% and &lt; 75%), or low (&lt; 25%).</p>
+</div>
+<figure class="fig">
+<div class="fig-head"><p class="fig-title">nDCG@10 by lexical overlap between instruction and relevant document (Figure 5)</p></div>
+<div class="legend" style="border:0;margin:0 0 .4rem;padding:0"><span><i class="line" style="background:var(--m-prompt)"></i>Promptriever</span><span><i class="line" style="background:var(--m-rep)"></i>RepLLaMA</span><span><i class="line" style="background:var(--m-bm25)"></i>BM25</span></div>
+<div aria-label="nDCG at low, moderate and high lexical overlap for three models" class="chart" id="overlap" role="img"></div>
+</figure>
+<div class="takeaway">
+<p>Promptriever exhibits greater lexical robustness than RepLLaMA and BM25 (Δ nDCG: 8.8, 12.9, and 29.6 points, respectively). Nevertheless, its nDCG@10 decreases from 0.988 to 0.770 between high and low lexical overlap, suggesting that retrieval decisions remain influenced by surface-level lexical cues.</p>
+</div>
+<h3 id="rq2-2"><span class="rq">RQ2.2</span>Positional Robustness</h3>
+<div class="prose">
+<p>For positional robustness evaluation, we use the paraphrased subset of InstructIR rather than the original version, along with FollowIR. For both datasets, we construct three input layouts: the query before the instruction (Head, the original training format), between sentences near the middle (Middle), or after the instruction (Tail). We use GPT-4o-mini to assess contextual coherence and exclude any query–instruction pair for which at least one of the three layouts is unnatural or difficult to interpret.</p>
+</div>
+<div class="fig">
+<div class="demo-row">
+<p class="fig-title">Same request, three layouts</p>
+<div aria-label="Query position" class="seg small" id="pos-btns"></div>
+</div>
+<p aria-live="polite" class="request compact" id="pos-req"></p>
+</div>
+<figure class="fig">
+<div class="fig-head">
+<p class="fig-title">Performance by query position (Table 6)</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap">
+<div aria-label="Dataset" class="seg small" id="pos-ds"></div>
+<div aria-label="Metric" class="seg small" id="pos-metric"></div>
+</div>
+</div>
+<div class="legend" style="border:0;margin:0 0 .4rem;padding:0"><span><i class="line" style="background:var(--m-rep)"></i>RepLLaMA</span><span><i class="line" style="background:var(--m-prompt)"></i>Promptriever</span><span><i class="line" style="background:var(--m-multi)"></i>Promptriever with multi-position training</span></div>
+<div aria-label="Scores at head, middle and tail query positions" class="chart" id="pos-chart" role="img"></div>
+<div class="tbl-wrap" style="margin-top:1rem"><table class="data" id="pos-table"></table></div>
+<p class="caption">Δ is the gap between the best and worst position (lower is better). † marks a significant improvement of multi-position training over Promptriever at that position; ‡ marks a significant reduction of the Head–Tail gap (paired t-test for nDCG@10, Wilcoxon signed-rank test for Robustness@10 and p-MRR, p &lt; 0.05). BM25 ignores word order, so it is reported once.</p>
+</figure>
+<div class="takeaway">
+<p>Promptriever achieves its highest retrieval effectiveness when the query precedes the instruction, matching the fixed training format. On the paraphrased subset of InstructIR, the Head–Tail drop is statistically significant for both metrics (Robustness@10 falls from 84.06 to 80.46). This suggests that the retriever may rely on positional regularities in addition to the semantic roles of the query and instruction. We refer to this tendency as positional bias.</p>
+</div>
+<div class="prose">
+<p style="margin-top:2.25rem"><b>Multi-position training.</b> To mitigate positional bias, we introduce multi-position training, which varies the position of the query during instruction-aware training while retaining the original model architecture and training objectives. The beginning, middle, and end positions are sampled with probabilities of 0.6, 0.2, and 0.2, respectively. A higher probability is assigned to the beginning to reflect its generally frequent and natural input formulation.</p>
+</div>
+<div class="fig">
+<div class="demo-row">
+<p class="fig-title">Sample training inputs (instruction sentences A, B, C)</p>
+<div class="sampler-ctrl">
+<button class="btn-sm primary" id="draw1">Sample one</button>
+<button class="btn-sm" id="draw100">Sample 100</button>
+<button class="btn-sm" id="draw-reset">Reset</button>
+</div>
+</div>
+<div class="sampler">
+<div aria-live="polite" class="chips" id="draw-out"><span class="hint">Each sample places the query in one of three regions.</span></div>
+<div class="tally" id="tally"></div>
+</div>
+</div>
+<div class="takeaway">
+<p>On the paraphrased subset of InstructIR, multi-position training improves both metrics across all three positions, with statistically significant gains at Tail. It reduces the Head–Tail gap from 2.77 to 1.48 for nDCG@10 and from 3.60 to 2.01 for Robustness@10. On the filtered FollowIR subset, retrieval Score improves across positions, whereas p-MRR does not consistently improve and its positional gap increases slightly.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="takeaways">
+<div class="wrap">
+<h2>Key Takeaways</h2>
+<p class="lede prose"><strong>Learning to follow instructions does not necessarily mean learning to follow them reliably.</strong></p>
+<ul class="points">
+<li><strong>Reproducible instruction-following capabilities.</strong> Joint instruction-aware training improves instruction-following performance while largely preserving standard retrieval effectiveness. The acquired capability extends across Llama, Qwen, and Gemma backbones.</li>
+<li><strong>Limited generalization across constraint dimensions.</strong> Gains are concentrated in Keyword and Audience, while unfamiliar dimensions and constraints with weak training signals show limited or inconsistent improvements.</li>
+<li><strong>Challenges under constraint accumulation.</strong> Promptriever consistently outperforms RepLLaMA, but both models exhibit a similar downward trend as more constraints must be satisfied simultaneously.</li>
+<li><strong>Sensitivity to meaning-preserving input variations.</strong> Retrieval performance remains sensitive to instruction wording and query position. Multi-position training is a simple strategy for mitigating positional bias.</li>
+</ul>
+<div class="prose" style="margin-top:1.75rem">
+<p class="muted">Future work should explore more diverse instruction distributions and input formats, reduce reliance on lexical and positional patterns, and develop training strategies that interpret and combine multiple constraints more consistently.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="cite">
+<div class="wrap">
+<div class="fig-head" style="max-width:var(--measure)">
+<h2 style="margin:0">Cite</h2>
+<button class="btn-sm" id="bib-copy">Copy BibTeX</button>
+</div>
+<pre class="bib" id="bib">@inproceedings{kim2026revisiting,
+  title     = {Revisiting Promptriever: Generalization and Robustness of Instruction-Following Ability},
+  author    = {Kim, Hyewon and Song, Hyun-Je},
+  booktitle = {Proceedings of the 2026 Annual International ACM SIGIR Conference on Research and Development in Information Retrieval in the Asia Pacific Region},
+  series    = {SIGIR-AP '26},
+  year      = {2026},
+  address   = {Singapore},
+  publisher = {ACM},
+  doi       = {10.1145/3848000.3850198}
+}</pre>
+<p class="ack">This work was supported by the National Research Foundation of Korea (NRF) grant funded by the Korea government (MSIT) (No. RS-2025-02263810 and RS-2026-25475954). Original Promptriever: <a href="https://github.com/orionw/promptriever">orionw/promptriever</a>.</p>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">© 2026 {{ page.authors | escape }}. The paper is licensed under CC BY 4.0.</div>
+</footer>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Dimensions (Table 3, Figures 1-2) ---------- */
+const DIMS = {
+  aud:{name:'Audience', prev:25, def:"The user's persona, role, background, situation, search purpose, or intended level of expertise.",
+    ex:['As a software engineer','I am a truck driver','for beginners','for experts'],
+    ndcg:['eq','Comparable or slightly better'], wise:['up','Clear gain'],
+    note:'Persona and role descriptions are common in the training instructions, and WISE improves accordingly.'},
+  kw:{name:'Keyword', prev:100, def:'The lexical or semantic content a relevant document should contain, discuss, emphasize, or exclude, from exact keywords to broader relevance conditions.',
+    ex:['a specific fact or numerical value','an explanation of a causal relationship','an explicitly mentioned entity','the exclusion of an unrelated interpretation'],
+    ndcg:['up','Substantially better'], wise:['up','Clear gain'],
+    note:'Every sampled training instruction contains at least one Keyword constraint. This is where Promptriever gains the most.'},
+  fmt:{name:'Format', prev:9, def:'The required document type, or the form in which the information should be presented.',
+    ex:['recipe','list','table','formula','manual','step-by-step guide','chronological account'],
+    ndcg:['eq','Comparable or slightly better'], wise:['none','No consistent gain'],
+    note:'Format does appear in training, but InfoSearch includes Format subtypes that are rare there, such as code-related requirements.'},
+  lang:{name:'Language', prev:0, def:'The natural language the document should be written in.',
+    ex:['English','Korean','Chinese','Spanish'],
+    ndcg:['down','Lower than RepLLaMA'], wise:['down','Particularly poor'],
+    note:'Language constraints are almost entirely absent from training, and this is the dimension where Promptriever does worst.'},
+  len:{name:'Length', prev:21, def:'The desired length of the document.',
+    ex:['one sentence','one paragraph','fewer than 500 words','brief','concise'],
+    ndcg:['eq','Comparable or slightly better'], wise:['none','No consistent gain'],
+    note:'Length constraints occur in training, but the generated positives and the original MS MARCO passages have similar lengths, so there is little signal for telling documents apart by length.'},
+  src:{name:'Source', prev:3, def:'The required publisher, platform, medium, or provenance of the information.',
+    ex:['government website','academic source','news article','blog','forum','credible source'],
+    ndcg:['eq','Comparable'], wise:['none','No consistent gain'],
+    note:'Source constraints are rare in training, at 3% of sampled instructions.'}
+};
+
+/* ---------- Example request (illustrative) ---------- */
+const Q = 'how long to boil an egg';
+const S1 = [{text:"I'm a beginner cook", dim:'aud'}, {text:' making breakfast for my kids.'}];
+const S2 = [{text:'Find a '}, {text:'step-by-step guide', dim:'fmt'}, {text:' that gives '}, {text:'separate times for soft and hard yolks', dim:'kw'}, {text:'.'}];
+const EXTRA = [
+  [{text:'Keep it '}, {text:'under 200 words', dim:'len'}, {text:'.'}],
+  [{text:'Use '}, {text:'cooking school websites', dim:'src'}, {text:' only.'}],
+  [{text:'Leave out '}, {text:'microwave methods', dim:'kw'}, {text:'.'}]
+];
+const LANG = [{text:'It should be '}, {text:'written in Korean', dim:'lang'}, {text:'.'}];
+const REPRO_INST = [[{text:"I'm a beginner cook making breakfast for my kids. Find a step-by-step guide that gives separate cooking times for soft and hard yolks.", inst:true}]];
+// Each step adds exactly one constraint to the same query.
+const ACC_CONSTRAINTS = [
+  S1,
+  [{text:'Find a '}, {text:'step-by-step guide', dim:'fmt'}, {text:'.'}],
+  [{text:'Include '}, {text:'separate cooking times for soft and hard yolks', dim:'kw'}, {text:'.'}],
+  ...EXTRA
+];
+const PARA = [{text:'As someone '}, {text:'new to cooking', dim:'aud'}, {text:' preparing breakfast for my children, I need '}, {text:'instructions laid out in stages', dim:'fmt'}, {text:', with '}, {text:'how long runny and firm yolks each take', dim:'kw'}, {text:'.'}];
+const fresh = s => s.map(p => p.dim ? {...p, fresh:true} : p);
+
+function compose(sents, pos){
+  const out = [], q = {q:true, text:Q};
+  const push = arr => { if (out.length) out.push({text:' '}); out.push(...arr); };
+  const n = sents.length;
+  const qi = pos === 'head' ? 0 : pos === 'tail' ? n : Math.max(1, Math.floor(n / 2));
+  sents.forEach((s, i) => { if (i === qi) push([q]); push(s); });
+  if (qi === n) push([q]);
+  return out;
+}
+
+function renderRequest(el, parts, initial){
+  const prev = el.querySelector('.q-chip');
+  const prevRect = prev ? prev.getBoundingClientRect() : null;
+  el.innerHTML = '';
+  el.classList.toggle('repro-example', parts.some(p => p.inst));
+  if (parts.some(p => p.inst)) {
+    for (const [label, part] of [['Query', parts.find(p => p.q)], ['Instruction', parts.find(p => p.inst)]]) {
+      const line = document.createElement('span');
+      line.className = 'repro-line';
+      const heading = document.createElement('span');
+      heading.className = 'repro-label'; heading.textContent = label;
+      const value = document.createElement('span');
+      value.className = part.q ? 'q-chip' : 'hl hl-inst';
+      value.textContent = part.text;
+      line.append(heading, value); el.appendChild(line);
+    }
+    return;
+  }
+  let hi = 0;
+  parts.forEach(p => {
+    const span = document.createElement('span');
+    if (p.q) { span.className = 'q-chip'; span.textContent = p.text; span.title = 'Query'; }
+    else if (p.inst) { span.className = 'hl hl-inst'; span.textContent = p.text; span.title = 'Instruction'; }
+    else if (p.dim) {
+      span.className = 'hl hl-' + p.dim + ((initial || p.fresh) ? ' sweep' : '');
+      span.style.setProperty('--i', initial ? hi++ : 0);
+      span.textContent = p.text; span.title = DIMS[p.dim].name + ' constraint';
+    } else span.textContent = p.text;
+    if (p.appear) span.classList.add('acc-new');
+    el.appendChild(span);
+  });
+  const now = el.querySelector('.q-chip');
+  if (prevRect && now && !REDUCE && now.animate) {
+    const r = now.getBoundingClientRect();
+    const dx = prevRect.left - r.left, dy = prevRect.top - r.top;
+    if (Math.abs(dx) + Math.abs(dy) > 1) now.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}], {duration:450, easing:'cubic-bezier(.2,.7,.2,1)'});
+  }
+}
+
+function legendFor(parts){
+  const dims = [...new Set(parts.filter(p => p.dim).map(p => p.dim))];
+  return `<span><i style="background:var(--accent)"></i>Query</span>` +
+    dims.map(d => `<span><i style="background:var(--hl-${d})"></i>${DIMS[d].name}</span>`).join('');
+}
+
+function segmented(el, items, initial, onChange, opts = {}){
+  el.innerHTML = '';
+  if (opts.tabs) el.setAttribute('role', 'tablist'); else el.setAttribute('role', 'group');
+  const btns = items.map((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = typeof it === 'string' ? esc(it) : it.html;
+    if (opts.tabs) { b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === initial); b.tabIndex = i === initial ? 0 : -1; }
+    else b.setAttribute('aria-pressed', i === initial);
+    b.addEventListener('click', () => select(i));
+    el.appendChild(b);
+    return b;
+  });
+  function select(i, silent){
+    btns.forEach((b, j) => {
+      if (opts.tabs) { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; }
+      else b.setAttribute('aria-pressed', i === j);
+    });
+    if (!silent) onChange(i);
+  }
+  if (opts.tabs) el.addEventListener('keydown', e => {
+    const cur = btns.indexOf(document.activeElement);
+    if (cur < 0) return;
+    let nx = null;
+    if (e.key === 'ArrowRight') nx = (cur + 1) % btns.length;
+    if (e.key === 'ArrowLeft') nx = (cur - 1 + btns.length) % btns.length;
+    if (nx !== null) { e.preventDefault(); btns[nx].focus(); select(nx); }
+  });
+  return {select, btns};
+}
+
+/* ---------- Hero: four stress tests ---------- */
+const POSITIONS = ['head', 'middle', 'tail'];
+const POS_NAMES = ['Head', 'Middle', 'Tail'];
+const hero = {probe:0, acc:0, grew:false, pos:1, para:0};
+let accTimer = null;
+const ACC_DELAY = 1200;
+const PROBES = [
+  {name:'Reproducibility', tag:'',
+   q:'Can the original findings of Promptriever be reproduced?',
+   change:'Instruction-aware retrieval combines a query expressing the underlying information need with an instruction specifying additional retrieval requirements.',
+   build: () => compose(REPRO_INST, 'head'),
+   extra: () => '', 
+   finding:'Joint instruction-aware training improves instruction-following performance while largely preserving standard retrieval effectiveness. The acquired capability also extends across Llama, Qwen, and Gemma backbones.',
+   link:['#reproducibility', 'See reproduction results']},
+  {name:'Constraint Dimension Generalization', tag:'RQ1.1',
+   q:'Can Promptriever follow unfamiliar types of constraints?',
+   change:'We evaluate constraint dimensions that are rare or absent in training, such as the language of a relevant document.',
+   build: () => compose([S1, S2, fresh(LANG)], 'head'),
+   extra: () => '',
+   finding:'Clear WISE gains over RepLLaMA are limited to Keyword and Audience, the most prevalent training dimensions. Performance is particularly poor for Language.',
+   link:['#rq1-1', 'See results by dimension']},
+  {name:'Constraint Accumulation', tag:'RQ1.2',
+   q:'Can Promptriever satisfy increasingly complex combinations of constraints?',
+   change:'We progressively add constraints while preserving the underlying information need. Every accumulated constraint must be satisfied simultaneously.',
+   build: () => compose(ACC_CONSTRAINTS.slice(0, hero.acc).map((s, i) =>
+     hero.grew && i === hero.acc - 1 ? fresh(s).map(p => ({...p, appear:true})) : s), 'head'),
+   extra: () => `<button type="button" class="btn-sm" id="acc-play">Play animation</button><span class="stepper"><button type="button" data-step="-1" aria-label="Remove a constraint">−</button><button type="button" data-step="1" aria-label="Add a constraint">+</button></span><span>Constraints are added one at a time.</span>`,
+   finding:'Promptriever outperforms RepLLaMA across all constraint counts on MultiConIR, but both exhibit a similar downward trend as additional constraints accumulate.',
+   link:['#rq1-2', 'See the win rates']},
+  {name:'Lexical Robustness', tag:'RQ2.1',
+   q:'Is retrieval performance consistent across semantically equivalent instructions?',
+   change:'We paraphrase the instruction while preserving the query and intended retrieval requirements.',
+   build: () => compose(hero.para ? [fresh(PARA)] : [S1, S2], 'head'),
+   extra: () => '<span class="seg small" id="hero-para"></span> Same retrieval intent, different wording.',
+   finding:'Promptriever shows less variation across paraphrases (8.8 nDCG points) than RepLLaMA (12.9) and BM25 (29.6), but its performance remains associated with lexical overlap.',
+   link:['#rq2-1', 'See lexical robustness']},
+  {name:'Positional Robustness', tag:'RQ2.2',
+   q:'Is retrieval performance consistent across different query positions?',
+   change:'We vary the relative position of the query while preserving the same instruction and information need.',
+   build: () => compose([S1, S2], POSITIONS[hero.pos]),
+   extra: () => '<span class="seg small" id="hero-pos"></span>',
+   finding:'Retrieval effectiveness is highest when the query comes first, matching the training format. Multi-position training reduces the Head–Tail nDCG gap on the paraphrased subset of InstructIR from 2.77 to 1.48.',
+   link:['#rq2-2', 'See positional robustness']}
+];
+const GROUPS = [
+  {q:'Reproduction', items:[0]},
+  {q:'Generalization', items:[1, 2]},
+  {q:'Robustness', items:[3, 4]}
+];
+
+function drawHero(initial){
+  const pr = PROBES[hero.probe];
+  const parts = pr.build();
+  $('#probe-q').textContent = pr.q;
+  $('#probe-change').textContent = pr.change;
+  renderRequest($('#hero-req'), parts, initial);
+  const count = parts.filter(p => p.dim).length;
+  $('#hero-count').textContent = hero.probe === 0 ? 'Query + instruction' : count === 0 ? 'Query only · 0 constraints' : count + (count === 1 ? ' constraint' : ' constraints');
+  $('#hero-legend').innerHTML = hero.probe === 0 ? '<span><i style="background:var(--accent)"></i>Query</span><span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>Instruction</span>' : legendFor(parts);
+  $('#hero-extra').hidden = hero.probe === 0 || hero.probe === 1;
+  $('#hero-finding').innerHTML = esc(pr.finding) + ` <a href="${pr.link[0]}">${pr.link[1]}</a>`;
+}
+function syncAccControls(){
+  const play = $('#acc-play');
+  if (!play) return;
+  play.textContent = accTimer !== null ? 'Pause animation' : hero.acc === ACC_CONSTRAINTS.length ? 'Replay animation' : 'Play animation';
+  $('#hero-extra [data-step="-1"]').disabled = hero.acc === 0;
+  $('#hero-extra [data-step="1"]').disabled = hero.acc === ACC_CONSTRAINTS.length;
+}
+function stopAcc(){
+  if (accTimer !== null) clearTimeout(accTimer);
+  accTimer = null;
+  syncAccControls();
+}
+function setAcc(n){
+  hero.grew = n > hero.acc;
+  hero.acc = Math.max(0, Math.min(ACC_CONSTRAINTS.length, n));
+  drawHero(false); syncAccControls();
+}
+function playAcc(){
+  stopAcc();
+  if (hero.acc === ACC_CONSTRAINTS.length) setAcc(0);
+  function tick(){
+    accTimer = null;
+    if (hero.probe !== 2) return;
+    setAcc(hero.acc + 1);
+    if (hero.acc < ACC_CONSTRAINTS.length) accTimer = setTimeout(tick, ACC_DELAY);
+    syncAccControls();
+  }
+  accTimer = setTimeout(tick, ACC_DELAY);
+  syncAccControls();
+}
+function drawHeroExtra(){
+  const pr = PROBES[hero.probe];
+  const ex = $('#hero-extra');
+  ex.innerHTML = pr.extra();
+  ex.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    stopAcc(); setAcc(hero.acc + Number(b.dataset.step));
+  }));
+  const play = $('#acc-play');
+  if (play) play.addEventListener('click', () => accTimer !== null ? stopAcc() : playAcc());
+  syncAccControls();
+  const paraEl = ex.querySelector('#hero-para');
+  if (paraEl) segmented(paraEl, ['Original instruction','Paraphrased instruction'], hero.para, i => { hero.para = i; drawHero(false); });
+  const posEl = ex.querySelector('#hero-pos');
+  if (posEl) segmented(posEl, POS_NAMES, hero.pos, i => { hero.pos = i; drawHero(false); });
+}
+$('#probe-nav').innerHTML = GROUPS.map(g => `<div class="nav-group" role="group" aria-label="${esc(g.q)}"><p class="nav-q">${esc(g.q)}</p>${
+  g.items.map(i => `<button type="button" class="nav-btn" data-i="${i}" aria-pressed="${i === 0}"><span>${esc(PROBES[i].name)}</span>${PROBES[i].tag ? `<span class="tag">${PROBES[i].tag}</span>` : ''}</button>`).join('')
+}</div>`).join('');
+$('#probe-nav').addEventListener('click', e => {
+  const b = e.target.closest('.nav-btn'); if (!b) return;
+  const i = +b.dataset.i;
+  stopAcc();
+  hero.probe = i;
+  if (i === 2) { hero.acc = 0; hero.grew = false; }
+  if (i === 4) hero.pos = 1;
+  document.querySelectorAll('#probe-nav .nav-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
+  drawHeroExtra(); drawHero(false);
+  if (i === 2 && !REDUCE) playAcc();
+});
+drawHeroExtra(); drawHero(true);
+
+/* ---------- SVG helpers ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, a = {}, p){
+  const e = document.createElementNS(NS, tag);
+  for (const k in a) { if (k === 'text') e.textContent = a[k]; else e.setAttribute(k, a[k]); }
+  if (p) p.appendChild(e);
+  return e;
+}
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+function niceStep(range, n){ const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
+function ticks(min, max, n = 5){ const st = niceStep(max - min, n), out = []; for (let v = Math.ceil(min / st) * st; v <= max + 1e-9; v += st) out.push(+v.toFixed(6)); return out; }
+function pad(min, max, f = .1){ const r = (max - min) || 1; return [min - r * f, max + r * f]; }
+function setup(el, h, m){
+  el.innerHTML = '';
+  const W = Math.max(260, el.clientWidth);
+  const svg = S('svg', {width:W, height:h, viewBox:`0 0 ${W} ${h}`}, el);
+  const g = S('g', {transform:`translate(${m.l},${m.t})`}, svg);
+  return {svg, g, W, iw:W - m.l - m.r, ih:h - m.t - m.b};
+}
+function gridY(g, y, tk, iw, fmt){
+  tk.forEach(t => {
+    const yy = y(t);
+    S('line', {x1:0, x2:iw, y1:yy, y2:yy, class:'grid'}, g);
+    S('text', {x:-8, y:yy, dy:'0.32em', 'text-anchor':'end', class:'tick', text:fmt ? fmt(t) : t}, g);
+  });
+}
+const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip);
+function showTip(html, x, y){
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  let left = x + 14, top = y + 14;
+  if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+  if (top + r.height > innerHeight - 8) top = y - r.height - 14;
+  tip.style.transform = `translate(${Math.max(8, left)}px,${Math.max(8, top)}px)`;
+}
+function hideTip(){ tip.style.opacity = 0; }
+function chart(el, render){
+  let lastW = 0, raf = 0;
+  const draw = () => { lastW = el.clientWidth; render(); };
+  new ResizeObserver(() => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; if (el.clientWidth && el.clientWidth !== lastW) draw(); });
+  }).observe(el);
+  draw();
+  return draw;
+}
+function tipRows(rows){ return rows.map(r => `<span class="tip-row"><i style="background:${r.c}"></i>${esc(r.n)}<b>${r.v}</b></span>`).join(''); }
+
+/* Categorical line chart */
+function catLines(el, o){
+  const m = {l:o.ml || 46, r:18, t:14, b:o.xLabel ? 46 : 30};
+  const {svg, g, iw, ih} = setup(el, o.h || 280, m);
+  const all = o.series.flatMap(s => s.values.filter(v => v != null));
+  const [y0, y1] = o.yDomain || pad(Math.min(...all), Math.max(...all), .14);
+  const y = lin(y0, y1, ih, 0);
+  const n = o.cats.length;
+  const inset = o.inset != null ? o.inset : (n <= 3 ? iw * .12 : 12);
+  const x = i => inset + i * (iw - 2 * inset) / (n - 1);
+  if (o.highlight != null) S('rect', {x:x(o.highlight) - 13, y:0, width:26, height:ih, rx:4, class:'col-hl'}, g);
+  gridY(g, y, ticks(y0, y1, o.yTicks || 5), iw, o.yFmt);
+  o.cats.forEach((c, i) => S('text', {x:x(i), y:ih + 18, 'text-anchor':'middle', class:'tick' + (o.highlight === i ? ' tick-on' : ''), text:c}, g));
+  if (o.xLabel) S('text', {x:iw / 2, y:ih + 38, 'text-anchor':'middle', class:'axis-label', text:o.xLabel}, g);
+  if (o.yLabel) S('text', {transform:`translate(${-m.l + 12},${ih / 2}) rotate(-90)`, 'text-anchor':'middle', class:'axis-label', text:o.yLabel}, g);
+  if (o.zero && y0 < 0 && y1 > 0) S('line', {x1:0, x2:iw, y1:y(0), y2:y(0), class:'zero'}, g);
+  o.series.forEach(s => {
+    let d = '';
+    s.values.forEach((v, i) => { if (v != null) d += (d ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1); });
+    S('path', {d, class:'series', style:`stroke:${s.color}`}, g);
+    s.values.forEach((v, i) => { if (v != null) S('circle', {cx:x(i), cy:y(v), r:o.highlight === i ? 5.5 : 3.75, class:'dot', style:`fill:${s.color}`}, g); });
+  });
+  (o.marks || []).forEach(mk => S('text', {x:x(mk.i) + 9, y:y(mk.v) + 4, class:'mark', style:`fill:${mk.color}`, text:mk.t}, g));
+  const guide = S('line', {y1:0, y2:ih, class:'guide', style:'opacity:0'}, g);
+  const ov = S('rect', {x:-10, y:-10, width:iw + 20, height:ih + 20, fill:'transparent', style:o.onPick ? 'cursor:pointer' : ''}, g);
+  const pick = e => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left - m.l; let bi = 0, bd = 1e9; for (let i = 0; i < n; i++) { const d = Math.abs(x(i) - px); if (d < bd) { bd = d; bi = i; } } return bi; };
+  const fmt = o.tipFmt || o.yFmt || (v => v);
+  ov.addEventListener('pointermove', e => {
+    const i = pick(e);
+    guide.setAttribute('x1', x(i)); guide.setAttribute('x2', x(i)); guide.style.opacity = 1;
+    const rows = o.series.filter(s => s.values[i] != null).map(s => ({c:s.color, n:s.name, v:fmt(s.values[i])}));
+    showTip(`<div class="tip-h">${esc(o.tipTitle ? o.tipTitle(i) : o.cats[i])}</div>${tipRows(rows)}`, e.clientX, e.clientY);
+  });
+  ov.addEventListener('pointerleave', () => { guide.style.opacity = 0; hideTip(); });
+  if (o.onPick) ov.addEventListener('click', e => o.onPick(pick(e)));
+}
+
+/* ---------- Table 1 ---------- */
+const T1_COLS = [['InstructIR','nDCG'],['InstructIR','Robust.'],['FollowIR','Score'],['FollowIR','p-MRR'],['MS MARCO','DL19/20'],['MS MARCO','Dev'],['BEIR','nDCG']];
+const T1 = [
+  {model:'Llama 2 7B', paper:[92.1,63.1,26.1,11.2,72.8,42.0,55.0], ckpt:[91.0,60.0,26.6,11.1,72.7,41.9,55.0], repro:[91.6,61.8,26.4,9.4,71.5,41.8,54.9]},
+  {model:'Llama 3.1 8B', paper:[85.5,41.6,25.0,11.3,73.2,43.2,55.1], ckpt:[92.9,65.8,24.4,10.4,72.9,43.1,55.1], repro:[93.3,67.3,25.3,10.4,73.3,42.8,55.2]},
+  {model:'RepLLaMA', paper:[85.7,50.2,23.0,-3.1,73.2,42.5,54.9], ckpt:[84.7,48.7,22.8,-3.0,73.0,42.4,54.9], repro:[84.8,48.7,22.0,-2.8,72.0,42.0,54.8]}
+];
+let t1diff = false;
+const f1 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const fd = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(1);
+function drawT1(){
+  const groups = [['InstructIR',2],['FollowIR',2],['MS MARCO',2],['BEIR',1]];
+  let h = `<thead><tr><th class="l" rowspan="2">Model</th><th class="l" rowspan="2">Source</th>${groups.map(g => `<th class="grp" colspan="${g[1]}">${g[0]}</th>`).join('')}</tr><tr>${T1_COLS.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>`;
+  T1.forEach(r => {
+    ['paper','ckpt','repro'].forEach((src, si) => {
+      h += `<tr class="${si === 0 ? 'start' : ''}">${si === 0 ? `<td class="l model" rowspan="3">${r.model}</td>` : ''}<td class="l src">${src}</td>`;
+      r[src].forEach((v, ci) => {
+        if (t1diff && src !== 'paper') { const d = +(v - r.paper[ci]).toFixed(1); h += `<td class="${Math.abs(d) >= 3 ? 'big' : ''}">${fd(d)}</td>`; }
+        else h += `<td>${f1(v)}</td>`;
+      });
+      h += '</tr>';
+    });
+  });
+  $('#t1').innerHTML = h + '</tbody>';
+}
+segmented($('#t1-mode'), ['Scores', 'Difference from paper'], 0, i => { t1diff = i === 1; drawT1(); });
+drawT1();
+
+/* ---------- Table 2: scaling ---------- */
+const T2_METRICS = ['InstructIR nDCG','InstructIR Robust.','FollowIR Score','FollowIR p-MRR','DL19/20','MS MARCO Dev','BEIR'];
+const T2 = [
+  {name:'Llama 3', c:'var(--c1)', pts:[[1,[91.5,61.6,22.2,7.0,71.0,40.1,52.2]],[3,[91.3,61.5,25.1,8.4,73.2,41.4,54.3]],[8,[93.3,67.3,25.3,10.4,73.3,42.8,55.2]]]},
+  {name:'Qwen 3', c:'var(--c3)', pts:[[0.6,[89.9,56.7,21.2,8.0,69.0,38.5,49.2]],[1.7,[92.6,65.1,26.4,9.4,72.1,40.5,51.2]],[4,[92.7,65.7,25.9,10.9,73.7,41.9,54.5]],[8,[93.9,69.4,25.1,10.6,71.9,43.9,55.0]]]},
+  {name:'Gemma 3', c:'var(--c4)', pts:[[0.3,[90.4,58.7,20.8,5.1,65.4,34.7,45.0]],[1,[92.2,63.4,25.1,6.4,68.6,40.6,48.2]],[4,[92.9,66.3,25.7,10.0,72.9,42.1,55.5]]]}
+];
+const T2_L2 = [91.6,61.8,26.4,9.4,71.5,41.8,54.9];
+const REP_REPRO = [84.8,48.7,22.0,-2.8,72.0,42.0,54.8];
+let t2m = 3;
+$('#scale-legend').innerHTML = T2.map(f => `<span><i class="line" style="background:${f.c}"></i>${f.name}</span>`).join('') +
+  `<span><i class="ring"></i>Llama 2 7B</span><span><i class="dash" style="border-color:var(--m-rep)"></i>RepLLaMA</span>`;
+const drawScale = chart($('#scale-chart'), () => {
+  const el = $('#scale-chart'), m = {l:46, r:16, t:12, b:44};
+  const {svg, g, iw, ih} = setup(el, 290, m);
+  const vals = [...T2.flatMap(f => f.pts.map(p => p[1][t2m])), T2_L2[t2m], REP_REPRO[t2m]];
+  if (t2m === 3) vals.push(0);
+  const [y0, y1] = pad(Math.min(...vals), Math.max(...vals), .1);
+  const y = lin(y0, y1, ih, 0), L = Math.log, x = lin(L(0.25), L(9.5), 0, iw);
+  gridY(g, y, ticks(y0, y1, 5), iw);
+  [0.3, 0.6, 1, 1.7, 3, 4, 7, 8].forEach(s => {
+    if (s === 7) return;
+    S('text', {x:x(L(s)), y:ih + 18, 'text-anchor':'middle', class:'tick', text:s + 'B'}, g);
+  });
+  S('text', {x:iw / 2, y:ih + 38, 'text-anchor':'middle', class:'axis-label', text:'Parameters (log scale)'}, g);
+  if (y0 < 0 && y1 > 0) S('line', {x1:0, x2:iw, y1:y(0), y2:y(0), class:'zero'}, g);
+  S('line', {x1:0, x2:iw, y1:y(REP_REPRO[t2m]), y2:y(REP_REPRO[t2m]), class:'ref', style:'stroke:var(--m-rep)'}, g);
+  const pts = [];
+  T2.forEach(f => {
+    S('path', {d:f.pts.map((p, i) => `${i ? 'L' : 'M'}${x(L(p[0])).toFixed(1)},${y(p[1][t2m]).toFixed(1)}`).join(''), class:'series', style:`stroke:${f.c}`}, g);
+    f.pts.forEach(p => { const cx = x(L(p[0])), cy = y(p[1][t2m]); S('circle', {cx, cy, r:4.25, class:'dot', style:`fill:${f.c}`}, g); pts.push({cx, cy, c:f.c, n:`${f.name} ${p[0]}B`, v:p[1][t2m]}); });
+  });
+  const lx = x(L(7)), ly = y(T2_L2[t2m]);
+  S('circle', {cx:lx, cy:ly, r:4.5, class:'dot-hollow', style:'stroke:var(--ink-2)'}, g);
+  pts.push({cx:lx, cy:ly, c:'var(--ink-2)', n:'Llama 2 7B', v:T2_L2[t2m]});
+  pts.push({cx:iw - 4, cy:y(REP_REPRO[t2m]), c:'var(--m-rep)', n:'RepLLaMA (Llama 2 7B)', v:REP_REPRO[t2m]});
+  const ring = S('circle', {r:8, class:'hover-ring', style:'opacity:0'}, g);
+  svg.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect(), px = e.clientX - r.left - m.l, py = e.clientY - r.top - m.t;
+    let best = null, bd = 1e9;
+    pts.forEach(p => { const d = Math.hypot(p.cx - px, p.cy - py); if (d < bd) { bd = d; best = p; } });
+    if (best && bd < 26) {
+      ring.setAttribute('cx', best.cx); ring.setAttribute('cy', best.cy); ring.style.opacity = 1;
+      showTip(`<div class="tip-h">${T2_METRICS[t2m]}</div>${tipRows([{c:best.c, n:best.n, v:f1(best.v)}])}`, e.clientX, e.clientY);
+    } else { ring.style.opacity = 0; hideTip(); }
+  });
+  svg.addEventListener('pointerleave', () => { ring.style.opacity = 0; hideTip(); });
+});
+segmented($('#scale-metric'), T2_METRICS, t2m, i => { t2m = i; drawScale(); });
+
+/* ---------- RQ1.1 dimension explorer ---------- */
+const DIM_ORDER = ['aud','kw','fmt','lang','len','src'];
+let dimSel = 'kw';
+const DIM_SCORES = {aud:[[38,39],[-12,-5]],kw:[[70,88],[-39,5]],fmt:[[37,41],[-15,-30]],lang:[[53,50],[-3,-30]],len:[[50,51],[-14,-18]],src:[[46,43],[-13,-13]]};
+const approxPair = ([r,p]) => `RepLLaMA ≈ ${r} · Promptriever ≈ ${p} · Δ ≈ ${p-r>0?'+':''}${p-r}`;
+const BADGE = {up:'b-up', eq:'b-eq', none:'b-none', down:'b-down'};
+function drawDims(){
+  $('#dim-list').innerHTML = DIM_ORDER.map(k => {
+    const d = DIMS[k];
+    return `<button type="button" class="dim-btn" role="tab" id="dim-${k}" aria-selected="${k === dimSel}" tabindex="${k === dimSel ? 0 : -1}" data-k="${k}" style="--dc:var(--d-${k})">
+      <span class="dim-name"><i style="background:var(--hl-${k})"></i>${d.name}</span>
+      <span class="dim-track"><span class="dim-fill" style="width:${d.prev}%"></span></span>
+      <span class="dim-val">${d.prev}%</span></button>`;
+  }).join('');
+  const d = DIMS[dimSel];
+  $('#dim-detail').setAttribute('aria-labelledby', 'dim-' + dimSel);
+  $('#dim-detail').innerHTML = `<h4>${d.name}</h4><p class="def">${esc(d.def)}</p>
+    <div class="examples">${d.ex.map(e => `<span class="hl hl-${dimSel}">${esc(e)}</span>`).join('')}</div>
+    <div class="verdicts">
+      <div class="verdict"><span>Retrieval with instruction<small>nDCG(+I) · ${approxPair(DIM_SCORES[dimSel][0])}</small></span><span class="badge ${BADGE[d.ndcg[0]]}">${d.ndcg[1]}</span></div>
+      <div class="verdict"><span>Instruction sensitivity<small>WISE · ${approxPair(DIM_SCORES[dimSel][1])}</small></span><span class="badge ${BADGE[d.wise[0]]}">${d.wise[1]}</span></div>
+    </div>
+    <p class="note">${esc(d.note)}</p>`;
+}
+$('#dim-list').addEventListener('click', e => { const b = e.target.closest('.dim-btn'); if (b) { dimSel = b.dataset.k; drawDims(); $('#dim-' + dimSel).focus(); } });
+$('#dim-list').addEventListener('keydown', e => {
+  const i = DIM_ORDER.indexOf(dimSel);
+  let n = null;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % 6;
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i + 5) % 6;
+  if (n !== null) { e.preventDefault(); dimSel = DIM_ORDER[n]; drawDims(); $('#dim-' + dimSel).focus(); }
+});
+drawDims();
+
+/* ---------- RQ1.2 constraint accumulation ---------- */
+const HIST = [10,60,50,100,95,65,65,20,25,5,5];             // Figure 3, counts out of 500
+const WR_P = [75.2,77.8,77.4,77.8,74.2,73.3,74.1,72.3,71.0,70.4];
+const WR_R = [73.4,73.7,74.4,74.3,73.5,71.0,71.0,69.2,66.9,65.0];
+let K = 4;
+function drawK(){
+  const p = WR_P[K - 1], r = WR_R[K - 1], gap = p - r;
+  $('#k-out').innerHTML = `With <b>k = ${K}</b> conditions, Promptriever wins approximately <b>${p.toFixed(1)}%</b> of pairs and RepLLaMA <b>${r.toFixed(1)}%</b> (approximate gap ${gap >= 0 ? '+' : '−'}${Math.abs(gap).toFixed(1)}). In training, <b>${HIST[K - 1]}</b> of 500 sampled instructions have exactly ${K} constraint${K > 1 ? 's' : ''}.`;
+  const cells = (fn) => Array.from({length:10}, (_, i) => fn(i)).join('');
+  $('#k-schem').innerHTML =
+    `<div class="schem-row"><span class="lab">q<sub>k</sub></span>${cells(i => `<span class="cell ${i < K ? 'on' : ''}">c${i + 1}</span>`)}</div>` +
+    `<div class="schem-row"><span class="lab">d<sup>+</sup></span>${cells(i => `<span class="cell ${i < K ? 'ok' : ''}">${i < K ? '✓' : ''}</span>`)}</div>` +
+    `<div class="schem-row"><span class="lab">d<sup>−</sup><sub>k</sub></span>${cells(i => `<span class="cell ${i < K - 1 ? 'ok' : i === K - 1 ? 'no' : ''}">${i < K - 1 ? '✓' : i === K - 1 ? '✗' : ''}</span>`)}</div>`;
+  drawHist(); drawWR();
+}
+const drawHist = chart($('#hist'), () => {
+  const el = $('#hist'), m = {l:42, r:8, t:12, b:46};
+  const {svg, g, iw, ih} = setup(el, 260, m);
+  const y = lin(0, 110, ih, 0);
+  gridY(g, y, [0, 25, 50, 75, 100], iw);
+  const bw = iw / HIST.length;
+  HIST.forEach((c, i) => {
+    const on = i + 1 === K;
+    S('rect', {x:i * bw + bw * .17, y:y(c), width:bw * .66, height:ih - y(c), rx:2.5, class:'bar' + (on ? ' bar-on' : '')}, g);
+    S('text', {x:i * bw + bw / 2, y:ih + 18, 'text-anchor':'middle', class:'tick' + (on ? ' tick-on' : ''), text:i + 1}, g);
+  });
+  S('text', {x:iw / 2, y:ih + 38, 'text-anchor':'middle', class:'axis-label', text:'Atomic constraints per instruction'}, g);
+  S('text', {transform:`translate(${-30},${ih / 2}) rotate(-90)`, 'text-anchor':'middle', class:'axis-label', text:'Instructions'}, g);
+  const ov = S('rect', {x:0, y:0, width:iw, height:ih, fill:'transparent'}, g);
+  ov.addEventListener('pointermove', e => {
+    const rr = svg.getBoundingClientRect(), i = Math.min(HIST.length - 1, Math.max(0, Math.floor((e.clientX - rr.left - m.l) / bw)));
+    showTip(`<div class="tip-h">${i + 1} constraint${i ? 's' : ''}</div>${HIST[i]} of 500 instructions (${(HIST[i] / 5).toFixed(0)}%)`, e.clientX, e.clientY);
+  });
+  ov.addEventListener('pointerleave', hideTip);
+});
+const drawWR = chart($('#wr'), () => catLines($('#wr'), {
+  cats:WR_P.map((_, i) => String(i + 1)), h:260, yDomain:[62, 80], yTicks:4,
+  series:[{name:'Promptriever', color:'var(--m-prompt)', values:WR_P}, {name:'RepLLaMA', color:'var(--m-rep)', values:WR_R}],
+  yFmt:v => v + '%', tipFmt:v => '≈ ' + v.toFixed(1) + '%', tipTitle:i => `k = ${i + 1}`,
+  xLabel:'Conditions in the query, k', highlight:K - 1,
+  onPick:i => { K = i + 1; $('#k').value = K; drawK(); }
+}));
+$('#k').addEventListener('input', e => { K = +e.target.value; drawK(); });
+drawK();
+
+/* ---------- RQ2.1 lexical robustness ---------- */
+const LEX = [
+  {name:'BM25', c:'var(--m-bm25)', orig:76.3, max:88.4, min:58.9, avg:74.7, d:29.6},
+  {name:'RepLLaMA', c:'var(--m-rep)', orig:85.0, max:88.4, min:75.5, avg:82.4, d:12.9},
+  {name:'Promptriever', c:'var(--m-prompt)', orig:90.6, max:93.1, min:84.2, avg:89.1, d:8.8}
+];
+chart($('#lex'), () => {
+  const el = $('#lex'), narrow = el.clientWidth < 480;
+  const m = {l:narrow ? 92 : 108, r:narrow ? 52 : 64, t:8, b:34}, rowH = 50;
+  const {svg, g, iw, ih} = setup(el, LEX.length * rowH + m.t + m.b, m);
+  const x = lin(50, 100, 0, iw);
+  [50, 60, 70, 80, 90, 100].forEach(t => {
+    S('line', {x1:x(t), x2:x(t), y1:0, y2:ih, class:'grid'}, g);
+    S('text', {x:x(t), y:ih + 18, 'text-anchor':'middle', class:'tick', text:t}, g);
+  });
+  LEX.forEach((r, i) => {
+    const cy = i * rowH + rowH / 2;
+    S('text', {x:-14, y:cy, dy:'.32em', 'text-anchor':'end', class:'row-label', text:r.name}, g);
+    S('line', {x1:x(r.min), x2:x(r.max), y1:cy, y2:cy, class:'range', style:`stroke:${r.c}`}, g);
+    [r.min, r.max].forEach(v => S('line', {x1:x(v), x2:x(v), y1:cy - 8, y2:cy + 8, class:'range-end', style:`stroke:${r.c}`}, g));
+    S('circle', {cx:x(r.avg), cy, r:5.5, class:'dot', style:`fill:${r.c}`}, g);
+    S('circle', {cx:x(r.orig), cy, r:5, class:'dot-hollow', style:`stroke:${r.c}`}, g);
+    S('text', {x:iw + 12, y:cy, dy:'.32em', class:'delta-label', style:`fill:${r.c}`, text:'Δ ' + r.d.toFixed(1)}, g);
+    const hit = S('rect', {x:-m.l, y:cy - rowH / 2, width:iw + m.l + m.r, height:rowH, fill:'transparent'}, g);
+    hit.addEventListener('pointermove', e => showTip(`<div class="tip-h">${r.name}</div>${tipRows([
+      {c:r.c, n:'Original', v:r.orig.toFixed(1)}, {c:r.c, n:'Group max', v:r.max.toFixed(1)}, {c:r.c, n:'Group min', v:r.min.toFixed(1)}, {c:r.c, n:'Group avg', v:r.avg.toFixed(1)}, {c:r.c, n:'Δ (max − min)', v:r.d.toFixed(1)}])}`, e.clientX, e.clientY));
+    hit.addEventListener('pointerleave', hideTip);
+  });
+});
+
+const OVERLAP = [
+  {name:'Promptriever', color:'var(--m-prompt)', values:[0.770, 0.884, 0.988]},
+  {name:'RepLLaMA', color:'var(--m-rep)', values:[0.732, 0.822, 0.876]},
+  {name:'BM25', color:'var(--m-bm25)', values:[0.458, 0.740, 0.962]}
+];
+chart($('#overlap'), () => catLines($('#overlap'), {
+  cats:['Low overlap', 'Moderate overlap', 'High overlap'], h:270, yDomain:[0.4, 1.0], yTicks:6,
+  series:OVERLAP, yFmt:v => v.toFixed(1), tipFmt:v => v.toFixed(3)
+}));
+
+/* ---------- RQ2.2 positional robustness ---------- */
+const posDemo = {pos:0};
+function drawPosDemo(){ renderRequest($('#pos-req'), compose([S1, S2], POSITIONS[posDemo.pos]), false); }
+segmented($('#pos-btns'), POS_NAMES, 0, i => { posDemo.pos = i; drawPosDemo(); });
+drawPosDemo();
+
+const POS = {
+  instructir:{label:'InstructIR (paraphrased)', metrics:['nDCG@10', 'Robustness@10'], rows:[
+    {name:'BM25', c:'var(--m-bm25)', v:[[75.33,null,null],[58.70,null,null]], avg:[75.33,58.70], d:[null,null]},
+    {name:'RepLLaMA', c:'var(--m-rep)', v:[[81.20,84.16,84.96],[72.16,76.84,77.62]], avg:[83.44,75.54], d:[3.76,5.46]},
+    {name:'Promptriever', c:'var(--m-prompt)', v:[[89.70,88.95,86.93],[84.06,82.98,80.46]], avg:[88.53,82.50], d:[2.77,3.60]},
+    {name:'w/ multi-position', c:'var(--m-multi)', v:[[90.02,89.13,88.54],[84.90,83.73,82.89]], avg:[89.23,83.84], d:[1.48,2.01],
+     dag:[[0,0,1],[0,0,1]], ddag:[1,1], em:true}
+  ]},
+  followir:{label:'FollowIR', metrics:['Score', 'p-MRR'], rows:[
+    {name:'BM25', c:'var(--m-bm25)', v:[[12.40,null,null],[-1.40,null,null]], avg:[12.40,-1.40], d:[null,null]},
+    {name:'RepLLaMA', c:'var(--m-rep)', v:[[21.60,21.00,21.10],[-3.45,-4.01,-3.89]], avg:[21.23,-3.78], d:[0.60,0.55]},
+    {name:'Promptriever', c:'var(--m-prompt)', v:[[24.65,24.43,24.27],[8.32,9.02,8.24]], avg:[24.45,8.53], d:[0.38,0.78]},
+    {name:'w/ multi-position', c:'var(--m-multi)', v:[[25.57,25.26,25.21],[8.31,9.02,8.10]], avg:[25.35,8.48], d:[0.36,0.92], em:true}
+  ]}
+};
+const posState = {ds:'instructir', m:0};
+const f2 = v => v == null ? '–' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+function drawPosTable(){
+  const D = POS[posState.ds], mi = posState.m;
+  let h = `<thead><tr><th class="l">Model</th><th>Head</th><th>Middle</th><th>Tail</th><th>Avg (↑)</th><th>Δ (↓)</th></tr></thead><tbody>`;
+  D.rows.forEach(r => {
+    const cells = r.v[mi].map((v, pi) => `<td>${f2(v)}${r.dag && r.dag[mi][pi] ? '<sup>†</sup>' : ''}</td>`).join('');
+    h += `<tr class="${r.em ? 'em' : ''}"><td class="l"><span class="swatch" style="background:${r.c}"></span>${r.name}</td>${cells}<td>${f2(r.avg[mi])}</td><td>${f2(r.d[mi])}${r.ddag && r.ddag[mi] ? '<sup>‡</sup>' : ''}</td></tr>`;
+  });
+  $('#pos-table').innerHTML = h + '</tbody>';
+}
+const drawPosChart = chart($('#pos-chart'), () => {
+  const D = POS[posState.ds], mi = posState.m;
+  const rows = D.rows.filter(r => r.name !== 'BM25');
+  const marks = [];
+  rows.forEach(r => { if (r.dag) r.dag[mi].forEach((s, pi) => { if (s) marks.push({i:pi, v:r.v[mi][pi], t:'†', color:r.c}); }); });
+  catLines($('#pos-chart'), {
+    cats:POS_NAMES, h:270, yTicks:5, zero:true,
+    series:rows.map(r => ({name:r.name === 'w/ multi-position' ? 'Multi-position' : r.name, color:r.c, values:r.v[mi]})),
+    yFmt:v => (Math.abs(v) < 1e-9 ? 0 : v), tipFmt:v => f2(v), tipTitle:i => `${D.label}, ${POS_NAMES[i]}: ${D.metrics[mi]}`, marks
+  });
+});
+let posMetricSeg;
+function drawPos(){ drawPosTable(); drawPosChart(); }
+segmented($('#pos-ds'), ['InstructIR (paraphrased)', 'FollowIR'], 0, i => {
+  posState.ds = i ? 'followir' : 'instructir';
+  posMetricSeg = segmented($('#pos-metric'), POS[posState.ds].metrics, posState.m, j => { posState.m = j; drawPos(); });
+  drawPos();
+});
+posMetricSeg = segmented($('#pos-metric'), POS.instructir.metrics, 0, j => { posState.m = j; drawPos(); });
+drawPosTable();
+
+/* ---------- Multi-position sampler ---------- */
+const REGIONS = [{name:'Beginning', p:.6}, {name:'Middle', p:.2}, {name:'End', p:.2}];
+const ARR = [['q','A','B','C'], ['A','q','B','C'], ['A','B','C','q']];
+let tally = [0, 0, 0];
+function sample(){ const u = Math.random(); return u < .6 ? 0 : u < .8 ? 1 : 2; }
+function drawTally(){
+  const tot = tally.reduce((a, b) => a + b, 0);
+  $('#tally').innerHTML = REGIONS.map((r, i) => {
+    const share = tot ? tally[i] / tot : 0;
+    return `<div class="tally-row"><b>${r.name}</b><div class="tally-track"><div class="tally-fill" style="width:${(share * 100).toFixed(1)}%"></div><div class="tally-target" style="left:calc(${r.p * 100}% - 1px)" title="Target ${r.p}"></div></div><span class="tally-num">${tot ? `${tally[i]} (${Math.round(share * 100)}%)` : '\u2013'}</span></div>`;
+  }).join('') + `<p class="caption" style="margin:.2rem 0 0">${tot ? `${tot} samples so far. ` : ''}Black ticks mark the sampling probabilities, 0.6, 0.2, and 0.2.</p>`;
+}
+function showArr(i){ $('#draw-out').innerHTML = ARR[i].map(t => `<span class="chip ${t === 'q' ? 'q' : ''}">${t === 'q' ? 'query' : t}</span>`).join('') + `<span class="hint">${REGIONS[i].name.toLowerCase()}</span>`; }
+$('#draw1').addEventListener('click', () => { const i = sample(); tally[i]++; showArr(i); drawTally(); });
+$('#draw100').addEventListener('click', () => { let last = 0; for (let n = 0; n < 100; n++) { last = sample(); tally[last]++; } showArr(last); drawTally(); });
+$('#draw-reset').addEventListener('click', () => { tally = [0, 0, 0]; $('#draw-out').innerHTML = '<span class="hint">Each sample places the query in one of three regions.</span>'; drawTally(); });
+drawTally();
+
+/* ---------- BibTeX copy ---------- */
+$('#bib-copy').addEventListener('click', async () => {
+  const txt = $('#bib').textContent, b = $('#bib-copy');
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents($('#bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Press Ctrl+C to copy'; }
+  setTimeout(() => { b.textContent = 'Copy BibTeX'; }, 1800);
+});
+
+/* ---------- Active section in nav ---------- */
+const navLinks = [...document.querySelectorAll('.toc a:not(.home)')];
+const secs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+const io = new IntersectionObserver(() => {
+  let cur = -1;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+}, {threshold:[0, .25, .5, 1]});
+secs.forEach(s => io.observe(s));
+addEventListener('scroll', () => {
+  let cur = -1;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+}, {passive:true});
+})();
+</script>
+</body>
+</html>

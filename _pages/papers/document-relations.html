@@ -1,0 +1,892 @@
+---
+# Standalone project page: rendered without the site layout.
+# The Publications/About panels read the fields below, and this page reuses them,
+# so edit title, badge, authors and links here only.
+layout: null
+title: "문서 간 관계 학습을 통한 지시 인식 검색기 성능 향상"
+title_en: "Improving Instruction-aware Retriever by Capturing Document Relationships"
+short_title: 문서 간 관계 학습
+permalink: /publications/document-relations/
+publication_group: Domestic
+publication_order: 3
+badge: KCC 2025
+# location: 개최지를 확인한 뒤 입력하면 학회명 옆에 표시된다
+venue: 2025년 한국컴퓨터종합학술대회 논문집 (KCC 2025), pp. 1363–1365
+authors: 김혜원, 송현제
+affiliation: 전북대학교 전자정보대학원
+pdf: /assets/pdf/document-relations.pdf
+preview: /assets/img/publication_preview/document-relations.png
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="'{{ page.title | escape }}' ({{ page.badge | escape }}) 프로젝트 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#16202C; --ink-2:#465263; --ink-3:#6F7A8B;
+  --rule:#DCE1E8; --rule-2:#ECEFF3; --bar:#C6CDD7;
+  --accent:#2A47C2; --accent-ink:#FFFFFF; --accent-soft:#E6EAFA;
+  --m-rep:#C2741A;
+  --good:#167A4A; --bad:#B23A3A; --warn-soft:#FFEFD2;
+  --serif:"Newsreader","Noto Serif KR","Iowan Old Style",Georgia,serif;
+  --sans:"IBM Plex Sans","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --measure:40rem; --wide:66rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11151B; --surface:#181D25; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+    --rule:#2B323D; --rule-2:#212731; --bar:#3B4451;
+    --accent:#8FA3FF; --accent-ink:#0E1220; --accent-soft:rgba(143,163,255,.15);
+    --m-rep:#E9A24E;
+    --good:#5CCB8F; --bad:#F08A8A; --warn-soft:rgba(233,162,78,.18);
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.75 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit}
+sub,sup{line-height:0}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+
+/* Back link to the site */
+.back{display:inline-block;font:500 .875rem/1 var(--sans);color:var(--ink-2);text-decoration:none;margin:0 0 1.5rem}
+.back:hover{color:var(--ink)}
+
+/* Section navigation: sticky bar below the hero on narrow screens, side rail on wide ones (see min-width:1024px) */
+.layout{border-top:1px solid var(--rule)}
+.content > .sec:first-child{border-top:0}
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.toc-inner{display:flex;gap:1.4rem;align-items:center;height:3.1rem;overflow-x:auto;scrollbar-width:none;max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{font:500 .875rem/1 var(--sans);color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:1rem 0 .9rem;border-bottom:2px solid transparent}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.toc .home{font-weight:600;color:var(--ink);margin-right:auto}
+@media (min-width:1024px){
+  html{scroll-padding-top:0}
+  .layout{display:grid;grid-template-columns:minmax(12.5rem,1fr) minmax(0,var(--wide)) minmax(0,1fr)}
+  .toc{grid-column:1;display:flex;justify-content:flex-end;position:static;z-index:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+  .toc-inner{position:sticky;top:0;align-self:flex-start;flex-direction:column;align-items:stretch;gap:0;width:11rem;height:auto;max-height:100vh;overflow-y:auto;margin:0;padding:4.75rem 0 2rem}
+  .toc a{white-space:normal;line-height:1.3;padding:.5rem 0 .5rem .9rem;border-bottom:0;border-left:2px solid var(--rule)}
+  .toc a.on{border-left-color:var(--accent)}
+  .toc .home{margin:0 0 .9rem;padding-left:0;border-left:0}
+  .content{grid-column:2;min-width:0}
+}
+
+/* Hero */
+.hero{padding:4.5rem 0 3.5rem}
+.venue{font:500 .9375rem/1.3 var(--sans);color:var(--ink-2);margin:0 0 1.25rem}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,5.6vw,4.25rem);line-height:1.18;letter-spacing:-.03em;margin:0;font-variation-settings:"opsz" 72}
+.subtitle{font:400 clamp(1.2rem,2.3vw,1.65rem)/1.3 var(--serif);color:var(--ink-2);margin:.9rem 0 1.9rem;max-width:34ch;word-break:normal}
+.authors{font:400 1.0625rem/1.5 var(--sans);margin:0 0 1.6rem}
+.authors .affil{display:block;color:var(--ink-3);font-size:.9375rem}
+.links{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:500 .9375rem/1 var(--sans);padding:.72rem 1.05rem;border-radius:9px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--ink-3);opacity:1}
+.btn svg{width:1em;height:1em;flex:none}
+
+.problem{font:400 clamp(1.1rem,1.8vw,1.3rem)/1.7 var(--serif);max-width:42rem;margin:2.6rem 0 0;color:var(--ink)}
+.probe{margin-top:3.5rem}
+.probe-title{font:600 1.45rem/1.2 var(--serif);margin:0 0 1.2rem}
+
+/* Segmented controls */
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;background:var(--rule-2);border-radius:11px}
+.seg button{font:500 .875rem/1.15 var(--sans);color:var(--ink-2);background:transparent;border:0;padding:.5rem .8rem;border-radius:8px;cursor:pointer;text-align:left}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(0,0,0,.06)}
+.seg.small button{font-size:.8125rem;padding:.4rem .65rem}
+
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--rule-2);font:400 .8125rem/1.3 var(--sans);color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;flex:none}
+.legend i.line{height:3px;width:1.2rem;border-radius:2px}
+.legend i.dash{height:0;width:1.2rem;border-top:2px dashed;border-radius:0;background:none!important}
+.finding{font:400 1.1875rem/1.65 var(--serif);max-width:var(--measure);margin:1.15rem 0 0;color:var(--ink)}
+.finding a{font:500 .9375rem/1 var(--sans);white-space:nowrap}
+
+/* Sections */
+.sec{padding:4.75rem 0;border-top:1px solid var(--rule)}
+h2{font:600 2.05rem/1.25 var(--serif);letter-spacing:-.012em;margin:0 0 1rem}
+h3{font:600 1.45rem/1.35 var(--serif);margin:3.5rem 0 .8rem}
+h4{font:600 1.15rem/1.35 var(--serif);margin:0 0 .4rem}
+.rq{display:inline-block;font:600 .8125rem/1 var(--sans);color:var(--accent);background:var(--accent-soft);padding:.36em .55em;border-radius:6px;vertical-align:.28em;margin-right:.55em}
+.lede{font-size:1.2rem;line-height:1.65;color:var(--ink-2)}
+.takeaway{max-width:var(--measure);margin:1.5rem 0 0;padding:.15rem 0 .15rem 1.1rem;border-left:3px solid var(--accent);font-size:1.125rem}
+.takeaway p{margin:0 0 .6em}
+.takeaway p:last-child{margin:0}
+.eq{font:400 .95rem/1.8 var(--mono);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;margin:1.25rem 0;overflow-x:auto;max-width:var(--measure);white-space:nowrap;word-break:normal}
+.eq .cm{color:var(--ink-3)}
+.eq .ind{display:inline-block;padding-left:2ch}
+.em-term{background:var(--warn-soft);color:var(--m-rep);border-radius:.2em;padding:0 .15em}
+dl.bench{display:grid;grid-template-columns:max-content 1fr;gap:.55rem 1.25rem;font:400 .9375rem/1.5 var(--sans);margin:1.25rem 0;max-width:var(--measure)}
+dl.bench dt{font-weight:600}
+dl.bench dd{margin:0;color:var(--ink-2)}
+details{max-width:var(--measure);border-top:1px solid var(--rule);padding:.15rem 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font:500 .9375rem/1.3 var(--sans);padding:.8rem 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.2rem;color:var(--ink-3);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{font:400 .9375rem/1.65 var(--sans);color:var(--ink-2);padding:0 0 1rem}
+details .body p{margin:0 0 .7em}
+
+/* Figures */
+.fig{margin:1.75rem 0 1.5rem;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:1.25rem 1.35rem 1.1rem;min-width:0}
+.fig-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.9rem}
+.fig-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.fig-title{font:600 .9375rem/1.3 var(--sans);margin:0}
+.fig-desc{font:400 .9375rem/1.55 var(--sans);color:var(--ink-2);margin:0 0 .35rem;max-width:44rem}
+.fig-meta{font:400 .8125rem/1.45 var(--sans);color:var(--ink-3);margin:0 0 1rem}
+.fig-meta b{color:var(--ink);font-weight:500}
+.caption{font:400 .8438rem/1.55 var(--sans);color:var(--ink-3);margin:.8rem 0 0;max-width:72ch}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:0 -.2rem;padding:0 .2rem}
+table.data{border-collapse:collapse;width:100%;font:400 .875rem/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.data th,.data td{padding:.5rem .6rem;text-align:right;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+.data th{font-weight:600;color:var(--ink-2);vertical-align:bottom}
+.data thead th{border-bottom:1px solid var(--rule)}
+.data .l{text-align:left}
+.data .grp{color:var(--ink);text-align:center}
+.data .model{font-weight:600;color:var(--ink)}
+.data tr.em td{font-weight:600}
+.data tr.em{background:var(--accent-soft)}
+.data td.best{color:var(--accent);font-weight:600}
+.data td.down{color:var(--bad)}
+.data .base{font:400 .75rem/1 var(--sans);color:var(--ink-3);margin-left:.4rem}
+
+/* Verdicts and badges */
+.verdicts{display:grid;gap:.45rem;margin:0}
+.verdict{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem .8rem;border:1px solid var(--rule-2);border-radius:10px;font:400 .875rem/1.35 var(--sans);color:var(--ink-2)}
+.badge{font:600 .8125rem/1.15 var(--sans);padding:.38rem .55rem;border-radius:6px;white-space:nowrap;text-align:right}
+.b-up{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+.b-down{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.b-none{color:var(--ink-3);background:var(--rule-2)}
+
+/* Inline math symbols */
+.m{font-family:var(--serif);font-style:italic;white-space:nowrap}
+.m sub{font-style:normal;font-size:.68em}
+.ss{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.02;vertical-align:.62em;margin-left:.05em;font-style:normal;text-align:left}
+
+/* Relation figure (hero) */
+.rel-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.75rem}
+.graph{position:relative;display:grid;grid-template-columns:minmax(7rem,.85fr) minmax(2.5rem,.75fr) minmax(9.5rem,1.35fr);min-height:23.5rem;padding:.3rem 0}
+.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.gcol{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center}
+.gcol-q{gap:4.5rem}
+.gcol-d{gap:.8rem}
+.node{--tc:transparent;display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.55rem .75rem .65rem;cursor:pointer;font:400 .8125rem/1.35 var(--sans);color:var(--ink-2);box-shadow:inset 3px 0 0 var(--tc);transition:opacity .2s,box-shadow .2s,border-color .2s}
+.node:hover{border-color:var(--ink-3)}
+.node.sel{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--tc),0 0 0 1px var(--ink)}
+.node.dp{--tc:var(--good)}
+.node.dn{--tc:var(--m-rep);background:var(--warn-soft)}
+.node.dm{--tc:var(--bad)}
+.node .sym{display:block;font-size:1.3rem;line-height:1.25;color:var(--ink)}
+.node .cap{display:block;font-weight:600;color:var(--ink)}
+.node .snip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.2rem;font:400 .75rem/1.4 var(--mono);color:var(--ink-3);word-break:normal}
+.graph.focus .node:not(.sel):not(.conn){opacity:.45}
+.edge{fill:none;stroke-width:2;transition:opacity .2s,stroke .25s}
+.edge.pos{stroke:var(--good)}
+.edge.neg{stroke:var(--bad)}
+.edge.unused{stroke:var(--ink-3);stroke-dasharray:5 6;stroke-width:1.6}
+.mk{transition:opacity .2s}
+.mk circle{fill:var(--surface);stroke-width:1.5}
+.mk text{font:600 13px/1 var(--sans);text-anchor:middle;dominant-baseline:central}
+.mk.pos circle{stroke:var(--good)}
+.mk.pos text{fill:var(--good)}
+.mk.neg circle{stroke:var(--bad)}
+.mk.neg text{fill:var(--bad)}
+.mk.unused{display:none}
+.graph.focus .edge:not(.hl),.graph.focus .mk:not(.hl){opacity:.12}
+.rel-panel{border-left:1px solid var(--rule-2);padding-left:1.5rem;min-width:0}
+.rel-panel h4{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.rel-panel h4 .m{font-size:1.4rem;font-weight:400}
+.rel-panel .def{font:400 1rem/1.6 var(--serif);color:var(--ink-2);margin:0 0 .8rem}
+.doc-text{font:400 .8125rem/1.6 var(--mono);background:var(--bg);border:1px solid var(--rule-2);border-radius:10px;padding:.7rem .85rem;margin:.6rem 0 .9rem;color:var(--ink);word-break:normal}
+.verdicts-h{font:400 .8125rem/1.3 var(--sans);color:var(--ink-3);margin:0 0 .45rem}
+.pn-empty{font:400 .9375rem/1.5 var(--sans);color:var(--ink-3);margin:0}
+
+/* Training explorer */
+.stages{display:flex;align-items:stretch;gap:.5rem;margin:0}
+.stage{position:relative;flex:1;text-align:left;background:transparent;border:1px solid var(--rule);border-radius:10px;padding:.65rem .9rem;cursor:pointer;font:500 .9375rem/1.3 var(--sans);color:var(--ink-2)}
+.stage:hover{background:var(--rule-2);color:var(--ink)}
+.stage[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.stage[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:.55rem;bottom:.55rem;width:3px;border-radius:2px;background:var(--accent)}
+.stage.single{cursor:default;background:var(--bg);color:var(--ink)}
+.stage.single:hover{background:var(--bg)}
+.stage .sub{display:block;font-size:.8125rem;font-weight:400;color:var(--ink-3);margin-top:.15rem}
+.st-join{flex:none;align-self:center;color:var(--ink-3)}
+.st-join svg{display:block;width:1rem;height:1rem}
+.fig .eq{max-width:none}
+table.role th,table.role td{text-align:center;white-space:normal}
+table.role th.l,table.role td.l{text-align:left}
+table.role thead th{font-weight:400;color:var(--ink-3);font-size:.75rem;line-height:1.35}
+table.role thead th .m{display:block;font-size:1.15rem;color:var(--ink);margin-bottom:.2rem}
+table.role tbody th{font-weight:600;color:var(--ink);white-space:nowrap}
+table.role tbody th small{display:block;font-weight:400;color:var(--ink-3);font-size:.75rem;margin-top:.1rem}
+table.role td.skip{color:var(--ink-3)}
+
+/* Results bars */
+.bars{display:grid;gap:.75rem;margin:1.1rem 0 .3rem}
+.bar-row{display:grid;grid-template-columns:10rem minmax(0,1fr) 3.4rem;gap:.8rem;align-items:center;font:400 .875rem/1.2 var(--sans);color:var(--ink-2)}
+.bar-row b{font-weight:500;color:var(--ink)}
+.bar-track{position:relative;height:.65rem;background:var(--rule-2);border-radius:99px}
+.bar-fill{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:99px;transition:left .4s cubic-bezier(.4,0,.2,1),width .4s cubic-bezier(.4,0,.2,1)}
+.bar-row.on .bar-fill{background:var(--accent)}
+.bar-row.on b,.bar-row.on .bar-num{color:var(--ink);font-weight:600}
+.bar-zero{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px;transition:left .4s cubic-bezier(.4,0,.2,1)}
+.bar-num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Takeaways + cite */
+.points{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:1.1rem;max-width:var(--measure)}
+.points li{padding-left:1.2rem;position:relative}
+.points li::before{content:"";position:absolute;left:0;top:.72em;width:.45rem;height:.45rem;border-radius:2px;background:var(--accent)}
+.points strong{font-weight:600}
+.btn-sm{font:500 .875rem/1 var(--sans);padding:.6rem .85rem;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn-sm:hover{border-color:var(--ink-3)}
+pre.bib{font:400 .8125rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;overflow-x:auto;margin:1rem 0;color:var(--ink-2)}
+.ack{font:400 .875rem/1.6 var(--sans);color:var(--ink-3);max-width:var(--measure);margin-top:2rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--rule);font:400 .8125rem/1.5 var(--sans);color:var(--ink-3)}
+
+@media (max-width:820px){
+  .rel-body{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .rel-panel{border-left:0;border-top:1px solid var(--rule-2);padding:1.1rem 0 0}
+}
+@media (max-width:600px){
+  .wrap{padding:0 1rem}
+  body{font-size:1.0625rem}
+  .hero{padding:3rem 0 2.5rem}
+  .probe{margin-top:2.75rem}
+  .fig{padding:1rem .9rem .95rem}
+  .sec{padding:3.5rem 0}
+  h2{font-size:1.75rem}
+  .toc-inner{padding:0 1rem}
+  .toc .home{display:none}
+  .graph{grid-template-columns:minmax(5.6rem,.9fr) minmax(1.4rem,.45fr) minmax(7.2rem,1.25fr);min-height:20rem}
+  .gcol-q{gap:3.2rem}
+  .gcol-d{gap:.6rem}
+  .node{padding:.45rem .55rem .5rem;font-size:.75rem}
+  .node .sym{font-size:1.1rem}
+  .gcol-d .snip{display:none}
+  .stages{flex-direction:column}
+  .st-join{transform:rotate(90deg)}
+  .bar-row{grid-template-columns:6.8rem minmax(0,1fr) 2.8rem;gap:.6rem;font-size:.8125rem}
+  dl.bench{grid-template-columns:1fr;gap:.15rem}
+  dl.bench dd{margin-bottom:.6rem}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="wrap">
+<a class="back" href="{{ '/publications/' | relative_url }}">← Publications</a>
+<p class="venue">{{ page.badge | escape }}{% if page.location %}, {{ page.location | escape }}{% endif %}</p>
+<h1>{{ page.title | escape }}</h1>
+{% if page.title_en %}<p class="subtitle" lang="en">{{ page.title_en | escape }}</p>{% endif %}
+<p class="authors">{{ page.authors | escape }}{% if page.affiliation %}<span class="affil">{{ page.affiliation | escape }}</span>{% endif %}</p>
+<div class="links">
+      {% if page.pdf %}<a class="btn" href="{{ page.pdf | escape }}"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 1.75h5.5L13 5.25v9H4z"></path><path d="M9.25 1.75v3.75H13"></path></svg>Paper</a>{% endif %}
+      {% if page.code %}<a class="btn ghost" href="{{ page.code | escape }}"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 16 16"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2z"></path></svg>Code</a>{% endif %}
+      <a class="btn ghost" href="#cite">BibTeX</a>
+</div>
+</div>
+<div class="wrap">
+<p class="problem">지시 인식 검색에서는 질의와 관련된 문서라도 사용자의 지시를 충족하는지에 따라 관련성이 달라질 수 있다.<br/><br/>그러나 기존 지시 인식 검색기인 Promptriever는 질의와 관련 있지만 지시를 충족하지 않는 문서를 지시 인식 검색의 부정 예시로만 활용한다. 일반 질의 검색에서 해당 문서가 갖는 긍정 관계는 학습에 반영하지 않는다.<br/><br/><strong>문서가 갖는 서로 다른 관련성 관계를 어떻게 효과적으로 학습할 수 있을까?</strong></p>
+</div>
+<div class="wrap probe">
+<h2 class="probe-title">기존 학습에서 누락된 관련성 관계</h2>
+<div class="fig" style="margin:0">
+<div class="fig-head">
+<p class="fig-title">질의 유형에 따른 문서의 학습 역할 (그림 1)</p>
+<div class="fig-controls"><div aria-label="학습 방식" class="seg small" id="mode-seg"></div><button class="btn-sm" id="rel-replay" type="button" aria-label="관계 변화 애니메이션 다시 재생">↻ 다시 재생</button></div>
+</div>
+<div class="rel-body">
+<div class="graph" id="graph">
+<svg aria-hidden="true" class="edges" id="edges"></svg>
+<div class="gcol gcol-q">
+<button aria-pressed="false" class="node" data-id="q" type="button"><span class="sym"><span class="m">q</span></span><span class="cap">일반 질의</span><span class="snip" lang="en">weather in dillon mt</span></button>
+<button aria-pressed="false" class="node" data-id="qi" type="button"><span class="sym"><span class="m">q<sub>inst</sub></span></span><span class="cap">지시가 포함된 질의</span><span class="snip" lang="en">weather in dillon mt. A document is relevant if…</span></button>
+</div>
+<div aria-hidden="true" class="gcol"></div>
+<div class="gcol gcol-d">
+<button aria-pressed="false" class="node dp" data-id="dp" type="button"><span class="sym"><span class="m">d<span class="ss"><span>+</span><span>inst</span></span></span></span><span class="cap">질의와 지시 모두 충족</span><span class="snip" lang="en">The Dillon, MT forecast for Apr 11 is 25 degrees and Clear…</span></button>
+<button aria-pressed="false" class="node dn" data-id="dn" type="button"><span class="sym"><span class="m">d<span class="ss"><span>−</span><span>inst</span></span></span></span><span class="cap">질의와 관련 있지만 지시 불충족</span><span class="snip" lang="en">Historical Weather Patterns in Dillon, MT…</span></button>
+<button aria-pressed="false" class="node dm" data-id="dm" type="button"><span class="sym"><span class="m">d<sup>−</sup></span></span><span class="cap">질의와 무관</span><span class="snip" lang="en">Dillon, Montana. Dillon was founded in the Beaverhead Valley…</span></button>
+</div>
+</div>
+<div aria-live="polite" class="rel-panel" id="rel-panel"></div>
+</div>
+<div class="legend"><span><i class="line" style="background:var(--good)"></i>긍정 관계</span><span><i class="line" style="background:var(--bad)"></i>부정 관계</span><span><i class="dash" style="border-color:var(--ink-3)"></i>학습에 반영되지 않은 관계</span></div>
+</div>
+<p aria-live="polite" class="finding" id="rel-finding"></p>
+<p class="caption">논문 그림 1의 MS-MARCO 사례이다. 질의나 문서를 선택하면 텍스트 예시와 학습에서의 역할을 확인할 수 있다. 점선이 긍정 관계로 바뀌는 과정을 다시 재생할 수 있다.</p>
+</div>
+</header>
+<main class="layout">
+<nav aria-label="섹션" class="toc">
+<div class="toc-inner">
+<a class="home" href="#top">{{ page.short_title | default: page.title | escape }}</a>
+<a href="#background">배경</a>
+<a href="#method">제안 방법</a>
+<a href="#setup">실험 설정</a>
+<a href="#results">실험 결과</a>
+<a href="#takeaways">핵심 요약</a>
+<a href="#cite">인용</a>
+</div>
+</nav>
+<div class="content">
+<section class="sec" id="background">
+<div class="wrap">
+<div class="prose">
+<h2>배경</h2>
+<p class="lede">지시 인식 검색기는 지시가 없는 일반 질의 검색과 지시가 포함된 지시 인식 검색을 함께 잘 수행해야 한다.</p>
+<p>본 연구는 기존 연구를 따라 밀집 표현 기반 검색기인 <a href="https://arxiv.org/abs/2310.08319">RepLLaMA</a> 구조를 사용한다. 질의와 문서는 각각 고정 차원 벡터로 인코딩되고, (질의, 긍정 문서, 부정 문서 집합)에 대해 InfoNCE 손실로 학습한다. 지시가 포함된 질의는 질의와 지시문을 이어 붙인 하나의 문자열이다.</p>
+</div>
+<div aria-label="입력 형식과 InfoNCE 손실" class="eq" role="math">
+<span class="cm">// 입력 형식</span><br/>
+q<sub>inst</sub> := "query: " q i<br/><br/>
+<span class="cm">// InfoNCE, s(·,·)는 질의와 문서 임베딩의 유사도</span><br/>
+ℓ(q, d<sup>+</sup>, D<sup>−</sup>) = −log [ exp s(q, d<sup>+</sup>) /<br/>
+<span class="ind">( exp s(q, d<sup>+</sup>) + Σ<sub>d<sup>−</sup>∈D<sup>−</sup></sub> exp s(q, d<sup>−</sup>) ) ]</span>
+</div>
+<div class="prose">
+<p><a href="https://arxiv.org/abs/2409.11136">Promptriever</a>는 두 검색 작업을 하나의 목적 함수로 동시에 학습한다. 일반 질의 검색의 긍정 예시 d<sup>+</sup><sub>q</sub>는 지시-긍정 문서 d<sup>+</sup><sub>inst</sub>와 같다.</p>
+</div>
+<div aria-label="Promptriever의 학습 목적 함수" class="eq" role="math">
+<span class="cm">// Promptriever의 학습 목적 함수</span><br/>
+L = Σ<sub>q</sub> ℓ(q, d<sup>+</sup><sub>q</sub>, D<sup>−</sup><sub>q</sub>)<br/>
+<span class="ind">+ Σ<sub>q_inst</sub> ℓ(q<sub>inst</sub>, d<sup>+</sup><sub>inst</sub>, D<sup>−</sup><sub>q</sub> ∪ D<sup>−</sup><sub>inst</sub>)</span>
+</div>
+<div class="prose">
+<p>기존 학습 방식은 지시-부정 문서 D<sup>−</sup><sub>inst</sub>가 원본 질의와 관련되어 있다는 사실을 학습에 반영하지 않는다. 이는 일반 질의에 대한 관련성과 지시에 따른 관련성을 구분하여 학습하는 데 한계로 작용할 수 있다.</p>
+</div>
+<div class="prose">
+<h3>서로 다른 학습 목표 간의 충돌</h3>
+<p>일반 질의–문서 간의 관련성이 충분히 학습되기 전에 동일한 문서를 두 검색 작업에서 긍정 예시와 부정 예시로 동시에 활용하면, 상반된 학습 신호로 인해 안정적인 학습이 어려워질 수 있다. 이를 완화하기 위해 두 검색 작업의 학습 순서를 고려한다.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="method">
+<div class="wrap">
+<div class="prose">
+<h2>제안 방법</h2>
+<p class="lede">지시-부정 문서를 일반 질의 검색의 긍정 예시로 추가하고, 일반 질의 검색을 먼저 학습한 뒤 지시 인식 검색을 함께 학습하는 순차적 대조 학습 전략을 제안한다.</p>
+</div>
+<h3><span class="rq">1단계</span>일반 질의–문서 간 관련성 학습</h3>
+<div class="prose">
+<p>지시-부정 문서 D<sup>−</sup><sub>inst</sub>를 일반 질의 검색의 추가 긍정 예시로 활용한다. 이 단계에서는 지시 인식 검색을 학습하지 않고, 지시 충족 여부와 관계없이 질의와 관련된 문서를 먼저 학습한다.</p>
+</div>
+<div aria-label="1단계 목적 함수" class="eq" role="math">
+L<sub>first</sub> = Σ<sub>q</sub> ℓ(q, {d<sup>+</sup><sub>q</sub>} <span class="em-term">∪ D<sup>−</sup><sub>inst</sub></span>, D<sup>−</sup><sub>q</sub>)
+</div>
+<h3><span class="rq">2단계</span>일반 질의 검색과 지시 인식 검색의 공동 학습</h3>
+<div class="prose">
+<p>1단계에서 학습한 질의–문서 간 관련성을 기반으로 두 검색 작업을 함께 학습한다. 지시-부정 문서는 일반 질의 검색에서는 긍정 예시로, 지시 인식 검색에서는 부정 예시로 활용한다.</p>
+<p>이러한 순차 학습 전략은 일반 질의–문서 간 관련성에 대한 학습을 기반으로 지시 인식 검색 능력을 확장하고, 서로 다른 학습 목표 간의 충돌을 완화하는 것을 목적으로 한다.</p>
+</div>
+<div aria-label="2단계 목적 함수" class="eq" role="math">
+L<sub>second</sub> = Σ<sub>q</sub> ℓ(q, {d<sup>+</sup><sub>q</sub>} <span class="em-term">∪ D<sup>−</sup><sub>inst</sub></span>, D<sup>−</sup><sub>q</sub>)<br/>
+<span class="ind">+ Σ<sub>q_inst</sub> ℓ(q<sub>inst</sub>, d<sup>+</sup><sub>inst</sub>, D<sup>−</sup><sub>q</sub> ∪ D<sup>−</sup><sub>inst</sub>)</span>
+</div>
+<div class="prose"><p>지시-부정 문서를 추가 긍정 예시로 활용하는 것과 순차 학습 전략의 효과를 구분하기 위해 네 가지 학습 방식을 비교한다.</p></div>
+<figure class="fig">
+<div class="fig-head">
+<p class="fig-title">비교 모델의 학습 구성</p>
+<div aria-label="비교 모델" class="seg small" id="ex-seg"></div>
+</div>
+<div role="tabpanel">
+<p class="fig-desc" id="ex-desc"></p>
+<p class="fig-meta">학습 데이터 <b id="ex-data"></b></p>
+<div class="stages" id="ex-stages"></div>
+<div class="eq" id="ex-eq" role="math"></div>
+<div class="tbl-wrap"><table class="data role">
+<thead><tr>
+<th class="l">작업</th>
+<th><span class="m">d<span class="ss"><span>+</span><span>inst</span></span></span>질의와 지시 모두 충족</th>
+<th><span class="m">d<span class="ss"><span>−</span><span>inst</span></span></span>질의와 관련 있지만 지시 불충족</th>
+<th><span class="m">d<sup>−</sup></span>질의와 무관</th>
+</tr></thead>
+<tbody id="ex-roles"></tbody>
+</table></div>
+</div>
+<p class="caption" id="ex-note"></p>
+</figure>
+</div>
+</section>
+<section class="sec" id="setup">
+<div class="wrap">
+<div class="prose">
+<h2>실험 설정</h2>
+<p>Promptriever가 공개한 지시가 추가된 MS-MARCO 데이터로 학습하고, 전통적 검색과 지시 인식 검색 벤치마크에서 평가한다. 모든 모델은 LLaMA 3.2 1B를 기반으로 LoRA로 학습한다. 비교 모델은 다음과 같다.</p>
+</div>
+<dl class="bench">
+<dt>RepLLaMA</dt><dd>표준 MS-MARCO 490K로 학습한 밀집 검색기이다. 일반 질의 검색만 학습한다.</dd>
+<dt>Promptriever</dt><dd>지시가 추가된 MS-MARCO 980K로 두 작업을 처음부터 함께 학습한다.</dd>
+<dt>Promptriever w/ pos</dt><dd>지시-부정 문서를 추가 긍정 예시로 포함한 1.06M 데이터로 두 작업을 함께 학습한다. 제안 방법과 비교하여 순차 학습 전략의 효과를 살펴보기 위한 설정이다.</dd>
+</dl>
+<div class="prose">
+<p>평가에는 다음 벤치마크를 사용한다.</p>
+</div>
+<dl class="bench">
+<dt>전통적 검색</dt><dd>MS-MARCO (DL19, DL20은 nDCG@10, Dev는 MRR)</dd>
+<dt>지시 인식 검색</dt><dd><a href="https://arxiv.org/abs/2403.15246">FollowIR</a> (Robust04, News21, Core17)와 <a href="https://arxiv.org/abs/2402.14334">InstructIR</a></dd>
+</dl>
+<details>
+<summary>평가 지표</summary>
+<div class="body">
+<p><b>MRR, nDCG@10, MAP.</b> 주어진 질의 또는 지시가 포함된 질의에 대한 일반적인 순위 기반 검색 성능이다.</p>
+<p><b>p-MRR.</b> 지시를 바꿨을 때 관련 문서의 순위가 그 변화에 맞게 움직이는지를 측정한다. 양수이면 지시가 요구하는 방향으로 순위가 바뀐다는 뜻이다.</p>
+<p><b>Robustness@10.</b> 같은 질의에 서로 다른 지시문을 줬을 때의 nDCG@10 중 가장 낮은 값이다. 지시문이 바뀌어도 성능이 안정적인지를 본다.</p>
+<p>모든 지표는 값이 높을수록 좋다.</p>
+</div>
+</details>
+<details>
+<summary>학습 설정</summary>
+<div class="body">
+<p>LLaMA 3.2 1B를 기반 모델로 하고 LoRA로 학습한다. 온도 0.01, 학습 그룹 크기 16, 최대 질의 길이 304, 최대 문서 길이 196, 1 epoch, 배치 크기 128.</p>
+</div>
+</details>
+</div>
+</section>
+<section class="sec" id="results">
+<div class="wrap">
+<div class="prose">
+<h2>실험 결과</h2>
+<p class="lede">제안 방법은 Promptriever의 표준 검색 성능을 유지하거나 개선하면서 FollowIR에서 지시 변화에 대한 민감도(p-MRR)를 향상시킨다.</p>
+<p>표 1은 지시 인식 검색 벤치마크인 FollowIR과 InstructIR, 표 2는 표준 검색 벤치마크인 MS-MARCO의 결과이다. 지표를 선택해 네 모델을 비교할 수 있다.</p>
+</div>
+<figure class="fig">
+<div class="fig-head">
+<p class="fig-title">벤치마크별 결과 (표 1, 표 2)</p>
+<div aria-label="벤치마크" class="seg small" id="bench-seg"></div>
+</div>
+<p class="fig-desc" id="bench-desc"></p>
+<div aria-label="지표" class="seg small" id="metric-seg" style="margin-top:.5rem"></div>
+<p class="fig-meta" id="metric-summary" aria-live="polite" style="margin:1rem 0 .35rem"></p>
+<div class="bars" id="bars"></div>
+<div class="fig-head" style="margin:1.6rem 0 .5rem">
+<p class="fig-title" id="tbl-title"></p>
+<div aria-label="표 보기 방식" class="seg small" id="view-seg"></div>
+</div>
+<div class="tbl-wrap"><table class="data" id="res"></table></div>
+<p class="caption">파란 숫자는 열별 최고 점수이다. 차이 보기에서는 Promptriever 대비 증감을 보여 주며, 감소는 빨간색으로 표시한다. 모든 모델은 LLaMA 3.2 1B 기반이다.</p>
+</figure>
+<div class="prose results-read" style="margin-top:2rem">
+<p><strong>지시 준수 능력.</strong> 제안 방법은 FollowIR의 세 데이터셋 모두에서 가장 높은 검색 성능과 p-MRR을 달성했다. 특히 평균 p-MRR은 Promptriever의 +2.7에서 +4.6으로 향상되어, 지시 변화에 따른 관련성 변화를 보다 효과적으로 반영할 수 있음을 보여준다.</p>
+<p><strong>순차 학습의 효과.</strong> 지시-부정 문서를 추가 긍정 예시로 활용하면서 두 작업을 동시에 학습한 Promptriever w/ pos의 평균 p-MRR은 +2.0으로 감소했다. 반면 순차 학습 전략을 적용한 제안 방법은 +4.6을 달성했다. 이는 추가 학습 데이터뿐만 아니라 학습 순서 또한 중요함을 시사한다.</p>
+<p><strong>표준 검색 성능.</strong> 제안 방법은 MS-MARCO DL19와 Dev에서 Promptriever와 동일한 성능(73.0, 38.9)을 유지하면서 DL20에서 69.2에서 69.8로 개선했다.</p>
+<p><strong>InstructIR.</strong> Promptriever와 동일한 nDCG@10(90.9)을 달성했으나, Robustness@10은 61.3에서 60.8로 소폭 감소했다.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="takeaways">
+<div class="wrap">
+<h2>핵심 요약</h2>
+<div class="prose">
+<p class="lede">지시 인식 검색기를 효과적으로 학습하기 위해서는 지시 유무에 따라 달라지는 문서의 관련성뿐만 아니라, 이러한 관련성을 학습하는 순서도 고려해야 한다.</p>
+<p>본 연구는 지시-부정 문서의 활용과 순차적 대조 학습을 통해 표준 검색 성능을 유지하면서 FollowIR에서 지시 인식 검색 능력을 개선할 수 있음을 보여준다.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="cite">
+<div class="wrap">
+<div class="fig-head" style="max-width:var(--measure)">
+<h2 style="margin:0">인용</h2>
+<button class="btn-sm" id="bib-copy" type="button">BibTeX 복사</button>
+</div>
+<pre class="bib" id="bib">@inproceedings{kim2025docrelation,
+  title     = {문서 간 관계 학습을 통한 지시 인식 검색기 성능 향상},
+  author    = {김혜원 and 송현제},
+  booktitle = {2025 한국컴퓨터종합학술대회 논문집},
+  pages     = {1363--1365},
+  year      = {2025}
+}</pre>
+<p class="ack">이 논문은 2025년도 정부(과학기술정보통신부)의 재원으로 정보통신기획평가원의 지원을 받아 수행된 연구임 (No.RS-2021-II212068, 인공지능 혁신 허브 연구 개발). Original Promptriever: <a href="https://github.com/orionw/promptriever">orionw/promptriever</a>.</p>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">© 2025 {{ page.authors | escape }}.</div>
+</footer>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function segmented(el, items, initial, onChange, opts = {}){
+  el.innerHTML = '';
+  if (opts.tabs) el.setAttribute('role', 'tablist'); else el.setAttribute('role', 'group');
+  const btns = items.map((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = typeof it === 'string' ? esc(it) : it.html;
+    if (opts.tabs) { b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === initial); b.tabIndex = i === initial ? 0 : -1; }
+    else b.setAttribute('aria-pressed', i === initial);
+    b.addEventListener('click', () => select(i));
+    el.appendChild(b);
+    return b;
+  });
+  function select(i, silent){
+    btns.forEach((b, j) => {
+      if (opts.tabs) { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; }
+      else b.setAttribute('aria-pressed', i === j);
+    });
+    if (!silent) onChange(i);
+  }
+  if (opts.tabs) el.addEventListener('keydown', e => {
+    const cur = btns.indexOf(document.activeElement);
+    if (cur < 0) return;
+    let nx = null;
+    if (e.key === 'ArrowRight') nx = (cur + 1) % btns.length;
+    if (e.key === 'ArrowLeft') nx = (cur - 1 + btns.length) % btns.length;
+    if (nx !== null) { e.preventDefault(); btns[nx].focus(); select(nx); }
+  });
+  return {select, btns};
+}
+
+/* ---------- Shared symbols and badges ---------- */
+const SYM = {
+  q: '<span class="m">q</span>',
+  qi: '<span class="m">q<sub>inst</sub></span>',
+  dp: '<span class="m">d<span class="ss"><span>+</span><span>inst</span></span></span>',
+  dn: '<span class="m">d<span class="ss"><span>−</span><span>inst</span></span></span>',
+  dm: '<span class="m">d<sup>−</sup></span>'
+};
+const BADGE = {pos:['b-up', '긍정 예시'], neg:['b-down', '부정 예시'], unused:['b-none', '사용 안 함'], na:['b-none', '해당 없음']};
+const badge = s => `<span class="badge ${BADGE[s][0]}">${BADGE[s][1]}</span>`;
+
+/* ---------- Hero: relation graph (Figure 1) ---------- */
+const NODE = {
+  q:{name:'일반 질의', def:'지시 없이 질의만 주어지는 전통적인 검색이다. 질의와 관련 있는 문서라면 지시 충족 여부와 상관없이 관련 문서이다.',
+    text:'weather in dillon mt'},
+  qi:{name:'지시가 포함된 질의', def:'질의와 지시를 모두 충족하는 문서만 관련 문서이다. 입력은 질의와 지시문을 이어 붙인 문자열이다.',
+    text:'weather in dillon mt. A document is relevant if it provides a specific weather forecast for a particular location, including temperature, wind direction … The forecast should be presented in a clear and concise manner, with exact values and units. Documents that only provide general information about a location or discuss weather conditions in a vague or anecdotal way are not relevant.'},
+  dp:{name:'지시-긍정 문서', def:'질의와 지시를 모두 충족하므로 두 작업 모두에서 긍정 예시이다.',
+    text:'6am: The Dillon, MT forecast for Apr 11 is 25 degrees and Clear. There is 61 percentage chance of rain and 3 mph winds from the South-Southwest. 9am: The Dillon, MT forecast for Apr 11 is 32 degrees and Sunny …'},
+  dn:{name:'지시-부정 문서', def:'질의와는 관련 있지만 구체적인 예보가 아니어서 지시를 충족하지 않는다. 지시 인식 검색에서는 부정 예시이지만, 일반 질의 검색에서는 긍정 예시가 될 수 있다.',
+    text:'Historical Weather Patterns in Dillon, MT. Historically, Dillon, MT has seen a variety of weather patterns. The region has experienced record lows of -30°F in the winter and highs of 90°F in the summer. Wind speeds have varied greatly, with occasional …'},
+  dm:{name:'질의-부정 문서', def:'날씨와 무관한 문서이므로 두 작업 모두에서 부정 예시이다.',
+    text:'Dillon, Montana. Dillon was founded in the Beaverhead Valley as a railroad town in 1880. Originally named "Terminus" as it was temporarily the northernmost stop on the …'}
+};
+const MODES = ['promptriever', 'proposed'];
+const MODE_NAME = {promptriever:'Promptriever', proposed:'제안 방법'};
+const FINDING = {
+  promptriever:`Promptriever는 지시-부정 문서 ${SYM.dn}를 지시 인식 검색의 부정 예시로만 사용하고, 일반 질의 검색에서는 학습에 쓰지 않는다.`,
+  proposed:`제안 방법은 지시-부정 문서 ${SYM.dn}를 일반 질의 검색의 긍정 예시로도 활용함으로써, 지시 유무에 따라 달라지는 문서의 관련성을 학습에 명시적으로 반영한다. <a href="#method">제안 방법 보기</a>`
+};
+const EDGES = ['q-dp', 'q-dn', 'q-dm', 'qi-dp', 'qi-dn', 'qi-dm'];
+const REL = {promptriever:{'q-dp':'pos', 'q-dn':'unused', 'q-dm':'neg', 'qi-dp':'pos', 'qi-dn':'neg', 'qi-dm':'neg'}};
+REL.proposed = {...REL.promptriever, 'q-dn':'pos'};
+const MARK = {pos:'+', neg:'−'};
+
+const graph = $('#graph'), svg = $('#edges'), NS = 'http://www.w3.org/2000/svg';
+const nodeEl = {};
+$$('.node', graph).forEach(b => { nodeEl[b.dataset.id] = b; });
+const E = {};
+EDGES.forEach(k => {
+  const p = document.createElementNS(NS, 'path');
+  const g = document.createElementNS(NS, 'g');
+  const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '9');
+  const t = document.createElementNS(NS, 'text');
+  g.append(c, t); svg.append(p);
+  E[k] = {p, g, t, state:null, anim:0};
+});
+EDGES.forEach(k => svg.append(E[k].g));
+
+let mode = 'promptriever', sel = 'dn', touched = false, replayTimer = null;
+
+function layout(){
+  const c = graph.getBoundingClientRect();
+  if (!c.width) return;
+  svg.setAttribute('viewBox', `0 0 ${c.width} ${c.height}`);
+  EDGES.forEach(k => {
+    const [a, b] = k.split('-');
+    const ra = nodeEl[a].getBoundingClientRect(), rb = nodeEl[b].getBoundingClientRect();
+    const x1 = ra.right - c.left + 1, y1 = ra.top + ra.height / 2 - c.top;
+    const x2 = rb.left - c.left - 1, y2 = rb.top + rb.height / 2 - c.top;
+    const dx = (x2 - x1) * .5;
+    E[k].p.setAttribute('d', `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`);
+    const L = E[k].p.getTotalLength();
+    const pt = E[k].p.getPointAtLength(L * (a === 'q' ? .4 : .68));
+    E[k].g.setAttribute('transform', `translate(${pt.x},${pt.y})`);
+  });
+}
+const linked = (a, b) => EDGES.includes(`${a}-${b}`) || EDGES.includes(`${b}-${a}`);
+function paint(){
+  EDGES.forEach(k => {
+    const hl = sel && k.split('-').includes(sel) ? ' hl' : '';
+    E[k].p.setAttribute('class', `edge ${E[k].state}${hl}`);
+    E[k].g.setAttribute('class', `mk ${E[k].state}${hl}`);
+    E[k].t.textContent = MARK[E[k].state] || '';
+  });
+  graph.classList.toggle('focus', !!sel);
+  Object.keys(nodeEl).forEach(id => {
+    const n = nodeEl[id];
+    n.classList.toggle('sel', id === sel);
+    n.setAttribute('aria-pressed', id === sel);
+    n.classList.toggle('conn', !!sel && linked(sel, id));
+  });
+}
+function clearAnim(k){
+  const e = E[k]; e.anim++;
+  e.p.style.transition = e.p.style.strokeDasharray = e.p.style.strokeDashoffset = '';
+  e.g.style.transition = e.g.style.opacity = '';
+}
+function drawIn(k){
+  const e = E[k], tok = ++e.anim, L = e.p.getTotalLength();
+  e.p.style.transition = 'none';
+  e.p.style.strokeDasharray = `${L} ${L}`;
+  e.p.style.strokeDashoffset = String(L);
+  e.g.style.transition = 'none';
+  e.g.style.opacity = '0';
+  e.p.getBoundingClientRect();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (tok !== e.anim) return;
+    e.p.style.transition = 'stroke-dashoffset .9s cubic-bezier(.45,0,.2,1)';
+    e.p.style.strokeDashoffset = '0';
+    e.g.style.transition = 'opacity .3s ease .7s';
+    e.g.style.opacity = '';
+  }));
+  setTimeout(() => {
+    if (tok !== e.anim) return;
+    e.p.style.transition = e.p.style.strokeDasharray = e.p.style.strokeDashoffset = '';
+    e.g.style.transition = '';
+  }, 1300);
+}
+function renderPanel(){
+  const pn = $('#rel-panel');
+  if (!sel) { pn.innerHTML = '<p class="pn-empty">질의나 문서를 선택하면 텍스트 예시와 학습에서의 역할을 확인할 수 있다.</p>'; return; }
+  const n = NODE[sel];
+  const rows = (sel === 'q' || sel === 'qi')
+    ? ['dp', 'dn', 'dm'].map(d => `<div class="verdict"><span>${SYM[d]} ${NODE[d].name}</span>${badge(REL[mode][`${sel}-${d}`])}</div>`)
+    : [['q', '일반 질의 검색'], ['qi', '지시 인식 검색']].map(([qq, label]) => `<div class="verdict"><span>${SYM[qq]} ${label}</span>${badge(REL[mode][`${qq}-${sel}`])}</div>`);
+  pn.innerHTML = `<h4>${SYM[sel]}<span>${n.name}</span></h4><p class="def">${n.def}</p>` +
+    `<p class="doc-text" lang="en">${esc(n.text)}</p>` +
+    `<p class="verdicts-h">${(sel === 'q' || sel === 'qi') ? '문서별 관계' : '학습에서의 역할'}, ${MODE_NAME[mode]}</p><div class="verdicts">${rows.join('')}</div>`;
+}
+function applyMode(m, animate){
+  mode = m;
+  const changed = [];
+  EDGES.forEach(k => { const st = REL[m][k]; if (E[k].state !== st) { E[k].state = st; changed.push(k); } });
+  paint();
+  changed.forEach(k => { if (animate && !REDUCE && E[k].state !== 'unused') drawIn(k); else clearAnim(k); });
+  modeSeg.select(MODES.indexOf(m), true);
+  $('#rel-finding').innerHTML = FINDING[m];
+  renderPanel();
+}
+const modeSeg = segmented($('#mode-seg'), ['Promptriever', '제안 방법'], 0, i => { touched = true; clearTimeout(replayTimer); applyMode(MODES[i], true); });
+$('#rel-replay').addEventListener('click', () => {
+  touched = true;
+  clearTimeout(replayTimer);
+  EDGES.forEach(clearAnim);
+  sel = 'dn';
+  applyMode('promptriever', false);
+  replayTimer = setTimeout(() => applyMode('proposed', !REDUCE), REDUCE ? 500 : 1200);
+});
+Object.keys(nodeEl).forEach(id => nodeEl[id].addEventListener('click', () => { sel = sel === id ? null : id; paint(); renderPanel(); }));
+
+layout();
+applyMode(REDUCE ? 'proposed' : 'promptriever', false);
+if (window.ResizeObserver) new ResizeObserver(layout).observe(graph); else addEventListener('resize', layout);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+addEventListener('load', layout);
+// Once the figure is in view, the relation that Promptriever leaves out is drawn in.
+if (!REDUCE && 'IntersectionObserver' in window) {
+  const heroIo = new IntersectionObserver(ents => {
+    if (!ents.some(e => e.isIntersecting)) return;
+    heroIo.disconnect();
+    setTimeout(() => { if (!touched) applyMode('proposed', true); }, 1200);
+  }, {threshold:.4});
+  heroIo.observe(graph);
+}
+
+/* ---------- Training configurations of the compared models ---------- */
+const DI = '<span class="em-term">∪ D<sup>−</sup><sub>inst</sub></span>';
+const T_Q = 'Σ<sub>q</sub> ℓ(q, d<sup>+</sup><sub>q</sub>, D<sup>−</sup><sub>q</sub>)';
+const T_QP = `Σ<sub>q</sub> ℓ(q, {d<sup>+</sup><sub>q</sub>} ${DI}, D<sup>−</sup><sub>q</sub>)`;
+const T_QI = 'Σ<sub>q_inst</sub> ℓ(q<sub>inst</sub>, d<sup>+</sup><sub>inst</sub>, D<sup>−</sup><sub>q</sub> ∪ D<sup>−</sup><sub>inst</sub>)';
+const MODELS = [
+  {name:'RepLLaMA', desc:'지시 없이 질의–문서 쌍만으로 학습한 밀집 검색기이다. 지시 인식 검색은 학습하지 않는다.', data:'표준 MS-MARCO 490K',
+   stages:[{t:'단일 단계', s:'일반 질의 검색만 학습', eq:`L<sub>RepLLaMA</sub> = ${T_Q}`, q:['pos', 'na', 'neg'], qi:null}]},
+  {name:'Promptriever', desc:'일반 질의 검색과 지시 인식 검색을 처음부터 함께 학습한다. 지시-부정 문서는 지시 인식 검색의 부정 예시로만 쓰인다.', data:'지시가 추가된 MS-MARCO 980K',
+   stages:[{t:'단일 단계', s:'두 작업을 처음부터 함께 학습', eq:`L<sub>Promptriever</sub> = ${T_Q}<br/><span class="ind">+ ${T_QI}</span>`, q:['pos', 'unused', 'neg'], qi:['pos', 'neg', 'neg']}]},
+  {name:'Promptriever w/ pos', desc:'지시-부정 문서를 일반 질의 검색의 긍정 예시로 추가하되, 순차 학습 없이 처음부터 두 작업을 함께 학습한다.', data:'지시-부정 문서를 추가 긍정 예시로 넣은 1.06M',
+   stages:[{t:'단일 단계', s:'두 작업을 처음부터 함께 학습', eq:`L<sub>w/ pos</sub> = ${T_QP}<br/><span class="ind">+ ${T_QI}</span>`, q:['pos', 'pos', 'neg'], qi:['pos', 'neg', 'neg']}]},
+  {name:'제안 방법', desc:'1단계에서 일반 질의–문서 관계를 먼저 학습하고, 2단계에서 지시 인식 검색을 더해 두 작업을 함께 학습한다.', data:'지시가 추가된 MS-MARCO, 지시-부정 문서를 추가 긍정 예시로 활용',
+   stages:[
+     {t:'1단계', s:'일반 질의 검색', eq:`L<sub>first</sub> = ${T_QP}`, q:['pos', 'pos', 'neg'], qi:null},
+     {t:'2단계', s:'일반 질의 검색과 지시 인식 검색', eq:`L<sub>second</sub> = ${T_QP}<br/><span class="ind">+ ${T_QI}</span>`, q:['pos', 'pos', 'neg'], qi:['pos', 'neg', 'neg']}
+   ]}
+];
+const CHEV = '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg>';
+let exModel = 3, exStage = 0;
+function roleRow(kind, arr){
+  const head = kind === 'q'
+    ? `<th class="l" scope="row">${SYM.q}<small>일반 질의 검색</small></th>`
+    : `<th class="l" scope="row">${SYM.qi}<small>지시 인식 검색</small></th>`;
+  if (!arr) return `<tr>${head}<td class="skip" colspan="3">학습하지 않음</td></tr>`;
+  return `<tr>${head}${arr.map(s => `<td>${badge(s)}</td>`).join('')}</tr>`;
+}
+function drawExplorer(){
+  const M = MODELS[exModel];
+  if (exStage >= M.stages.length) exStage = 0;
+  $('#ex-desc').textContent = M.desc;
+  $('#ex-data').textContent = M.data;
+  const st = $('#ex-stages');
+  if (M.stages.length === 1) {
+    st.innerHTML = `<div class="stage single">${M.stages[0].t}<span class="sub">${M.stages[0].s}</span></div>`;
+  } else {
+    st.innerHTML = M.stages.map((s, i) => `${i ? `<span class="st-join">${CHEV}</span>` : ''}<button class="stage" data-i="${i}" type="button" aria-pressed="${i === exStage}">${s.t}<span class="sub">${s.s}</span></button>`).join('');
+    $$('.stage[data-i]', st).forEach(b => b.addEventListener('click', () => { exStage = +b.dataset.i; drawExplorer(); }));
+  }
+  const S = M.stages[exStage];
+  $('#ex-eq').innerHTML = S.eq;
+  $('#ex-roles').innerHTML = roleRow('q', S.q) + roleRow('qi', S.qi);
+  const hasDI = S.eq.includes('em-term');
+  $('#ex-note').innerHTML = exModel === 0 ? '표준 MS-MARCO에는 지시-부정 문서가 없다.'
+    : `d<sup>+</sup><sub>q</sub>는 지시-긍정 문서 d<sup>+</sup><sub>inst</sub>와 같다.${hasDI ? ' 강조된 항은 지시-부정 문서를 일반 질의 검색의 긍정 예시로 쓰는 부분이다.' : ''}`;
+}
+segmented($('#ex-seg'), MODELS.map(m => m.name), exModel, i => { exModel = i; exStage = 0; drawExplorer(); }, {tabs:true});
+drawExplorer();
+
+/* ---------- Results (Tables 1 and 2) ---------- */
+const ORDER = ['repllama', 'promptriever', 'wpos', 'proposed'];
+const MNAME = {repllama:'RepLLaMA', promptriever:'Promptriever', wpos:'Promptriever w/ pos', proposed:'제안 방법'};
+const BENCH = {
+  followir:{
+    desc:'Robust04, News21, Core17 세 데이터셋에서 검색 성능(MAP 또는 nDCG)과 지시 변화에 대한 민감도(p-MRR)를 측정한다.',
+    title:'FollowIR (표 1)',
+    groups:[['Robust04', 2], ['News21', 2], ['Core17', 2], ['평균', 2]],
+    cols:[{n:'MAP', f:'Robust04 MAP'}, {n:'p-MRR', f:'Robust04 p-MRR', s:true}, {n:'nDCG', f:'News21 nDCG'}, {n:'p-MRR', f:'News21 p-MRR', s:true},
+          {n:'MAP', f:'Core17 MAP'}, {n:'p-MRR', f:'Core17 p-MRR', s:true}, {n:'Score', f:'평균 Score'}, {n:'p-MRR', f:'평균 p-MRR', s:true}],
+    rows:{repllama:[22.2, -7.9, 24.8, -0.8, 18.2, 0.4, 21.7, -2.7], promptriever:[25.9, 1.0, 26.4, 2.3, 20.8, 5.0, 24.3, 2.7],
+          wpos:[26.0, 0.0, 26.5, 1.4, 20.6, 4.6, 24.3, 2.0], proposed:[26.3, 3.2, 27.2, 4.2, 21.1, 6.6, 24.8, 4.6]},
+    def:7
+  },
+  instructir:{
+    desc:'MS-MARCO 기반 지시 인식 검색 벤치마크로, 지시를 따른 검색 성능(nDCG@10)과 지시문 변화에 대한 안정성(Robustness@10)을 측정한다.',
+    title:'InstructIR (표 1)',
+    groups:[['MS-MARCO', 2]],
+    cols:[{n:'nDCG@10', f:'nDCG@10'}, {n:'Robustness@10', f:'Robustness@10'}],
+    rows:{repllama:[80.7, 44.2], promptriever:[90.9, 61.3], wpos:[89.7, 58.4], proposed:[90.9, 60.8]},
+    def:1
+  },
+  msmarco:{
+    desc:'지시가 없는 표준 검색 벤치마크로, DL19와 DL20은 nDCG@10, Dev는 MRR로 측정한다.',
+    title:'MS-MARCO (표 2)',
+    groups:[['DL19', 1], ['DL20', 1], ['Dev', 1]],
+    cols:[{n:'nDCG@10', f:'DL19 nDCG@10'}, {n:'nDCG@10', f:'DL20 nDCG@10'}, {n:'MRR', f:'Dev MRR'}],
+    rows:{repllama:[71.2, 67.4, 39.1], promptriever:[73.0, 69.2, 38.9], wpos:[72.7, 68.6, 39.2], proposed:[73.0, 69.8, 38.9]},
+    def:1
+  }
+};
+const BKEYS = ['followir', 'instructir', 'msmarco'];
+let bench = 'followir', metric = BENCH.followir.def, diff = false;
+const f1 = (v, signed) => {
+  const r = Math.round(v * 10) / 10;
+  if (signed) return r > 0 ? `+${r.toFixed(1)}` : r < 0 ? `−${Math.abs(r).toFixed(1)}` : '0.0';
+  return r.toFixed(1);
+};
+
+$('#bars').innerHTML = ORDER.map(m => `<div class="bar-row${m === 'proposed' ? ' on' : ''}"><b>${MNAME[m]}</b><div class="bar-track"><div class="bar-zero"></div><div class="bar-fill"></div></div><span class="bar-num"></span></div>`).join('');
+function drawBars(){
+  const B = BENCH[bench], c = B.cols[metric];
+  const vals = ORDER.map(m => B.rows[m][metric]);
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = (hi - lo) || 1;
+  [...$('#bars').children].forEach((row, i) => {
+    const v = vals[i];
+    row.querySelector('.bar-fill').style.left = `${(Math.min(v, 0) - lo) / span * 100}%`;
+    row.querySelector('.bar-fill').style.width = `${Math.abs(v) / span * 100}%`;
+    const z = row.querySelector('.bar-zero');
+    z.style.left = `${-lo / span * 100}%`;
+    z.style.display = lo < 0 ? '' : 'none';
+    row.querySelector('.bar-num').textContent = f1(v, c.s);
+  });
+  $('#bars').setAttribute('aria-label', `${c.f} 모델별 비교`);
+  const base = B.rows.promptriever[metric], ours = B.rows.proposed[metric];
+  const delta = Math.round((ours - base) * 10) / 10;
+  $('#metric-summary').textContent = `${c.f} · Promptriever ${f1(base, c.s)} → 제안 방법 ${f1(ours, c.s)} (${delta === 0 ? '동일' : f1(delta, true) + '점'})`;
+}
+function drawTable(){
+  const B = BENCH[bench];
+  const best = B.cols.map((c, i) => Math.max(...ORDER.map(m => B.rows[m][i])));
+  const base = B.rows.promptriever;
+  let h = `<thead><tr><th class="l" rowspan="2">모델</th>${B.groups.map(g => `<th class="grp" colspan="${g[1]}">${g[0]}</th>`).join('')}</tr><tr>${B.cols.map(c => `<th>${c.n}</th>`).join('')}</tr></thead><tbody>`;
+  ORDER.forEach(m => {
+    const cells = B.rows[m].map((v, i) => {
+      const cls = [];
+      if (v === best[i]) cls.push('best');
+      let txt;
+      if (diff && m !== 'promptriever') {
+        const d = Math.round((v - base[i]) * 10) / 10;
+        txt = f1(d, true);
+        if (d < 0) cls.push('down');
+      } else txt = f1(v, B.cols[i].s);
+      return `<td${cls.length ? ` class="${cls.join(' ')}"` : ''}>${txt}</td>`;
+    }).join('');
+    const tag = diff && m === 'promptriever' ? '<span class="base">기준</span>' : '';
+    h += `<tr class="${m === 'proposed' ? 'em' : ''}"><td class="l model">${MNAME[m]} 1B${tag}</td>${cells}</tr>`;
+  });
+  $('#res').innerHTML = h + '</tbody>';
+  $('#tbl-title').textContent = B.title;
+}
+function drawMetricSeg(){
+  segmented($('#metric-seg'), BENCH[bench].cols.map(c => c.f), metric, j => { metric = j; drawBars(); });
+}
+function drawBench(){
+  $('#bench-desc').textContent = BENCH[bench].desc;
+  drawMetricSeg(); drawBars(); drawTable();
+}
+segmented($('#bench-seg'), ['FollowIR', 'InstructIR', 'MS-MARCO'], 0, i => { bench = BKEYS[i]; metric = BENCH[bench].def; drawBench(); }, {tabs:true});
+segmented($('#view-seg'), ['점수', 'Promptriever 대비 차이'], 0, i => { diff = i === 1; drawTable(); });
+drawBench();
+
+/* ---------- BibTeX copy ---------- */
+$('#bib-copy').addEventListener('click', async () => {
+  const txt = $('#bib').textContent, b = $('#bib-copy');
+  try { await navigator.clipboard.writeText(txt); b.textContent = '복사됨'; }
+  catch { const r = document.createRange(); r.selectNodeContents($('#bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Ctrl+C로 복사'; }
+  setTimeout(() => { b.textContent = 'BibTeX 복사'; }, 1800);
+});
+
+/* ---------- Active section in nav ---------- */
+const navLinks = [...document.querySelectorAll('.toc a:not(.home)')];
+const secs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+const markNav = () => {
+  let cur = -1;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+};
+const io = new IntersectionObserver(markNav, {threshold:[0, .25, .5, 1]});
+secs.forEach(s => io.observe(s));
+addEventListener('scroll', markNav, {passive:true});
+})();
+</script>
+</body>
+</html>

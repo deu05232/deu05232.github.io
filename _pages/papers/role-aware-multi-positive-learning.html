@@ -1,0 +1,1439 @@
+---
+# Standalone project page: rendered without the site layout.
+# The Publications/About panels read the fields below, and this page reuses them,
+# so edit title, badge, authors and links here only.
+layout: null
+title: "One Document, Two Roles: Role-Aware Multi-Positive Learning for Instruction-Following Retrieval"
+short_title: One Document, Two Roles
+permalink: /publications/role-aware-multi-positive-learning/
+publication_group: International
+publication_order: 3
+badge: "Under Review"
+pdf: /assets/pdf/role-aware-multi-positive-learning.pdf
+code: https://github.com/deu05232/IFR_Dual_Role
+authors: "Hyewon Kim and Hyun-Je Song"
+preview: /assets/img/publication_preview/role-aware-multi-positive-learning.png
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Document, Two Roles: Role-Aware Multi-Positive Learning for Instruction-Following Retrieval</title>
+<meta name="description" content="Role-aware multi-positive learning for instruction-following retrieval: instruction negatives serve as positives for standard retrieval and negatives for instruction-following retrieval.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --sunk:#ECEFF3; --ink:#16202C; --ink-2:#465263; --ink-3:#6F7A8B;
+  --rule:#DCE1E8; --rule-2:#ECEFF3; --shadow:rgba(20,24,32,.08);
+  --accent:#2A47C2; --accent-soft:#E6EAFA; --ours-ink:#138468; --ours-soft:#E3F3ED; --ours-line:#B5DECF;
+  --q:#B07A00; --q-ink:#835900; --q-tint:#FAF0D6; --q-soft:#F1DDA8;
+  --i:#2C64A8; --i-ink:#28589A; --i-tint:#E3EBF6;
+  --c-ours:#138468; --c-base:#2A47C2; --ref:#8B95A3;
+  --f-display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Newsreader","Iowan Old Style",Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:16px; --measure:40rem; --wide:66rem; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151B; --surface:#181D25; --sunk:#212731; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+    --rule:#2B323D; --rule-2:#212731; --shadow:rgba(0,0,0,.35);
+    --accent:#8FA3FF; --accent-soft:rgba(143,163,255,.15); --ours-ink:#45C9A2; --ours-soft:rgba(69,201,162,.12); --ours-line:#355B50;
+    --q:#E0AC3A; --q-ink:#EDC166; --q-tint:#2A2314; --q-soft:#4A3C1C;
+    --i:#7AAAE3; --i-ink:#97BDEB; --i-tint:#172130;
+    --c-ours:#45C9A2; --c-base:#8FA3FF; --ref:#8C97A6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151B; --surface:#181D25; --sunk:#212731; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+  --rule:#2B323D; --rule-2:#212731; --shadow:rgba(0,0,0,.35);
+    --accent:#8FA3FF; --accent-soft:rgba(143,163,255,.15); --ours-ink:#45C9A2; --ours-soft:rgba(69,201,162,.12); --ours-line:#355B50;
+  --q:#E0AC3A; --q-ink:#EDC166; --q-tint:#2A2314; --q-soft:#4A3C1C;
+  --i:#7AAAE3; --i-ink:#97BDEB; --i-tint:#172130;
+  --c-ours:#45C9A2; --c-base:#8FA3FF; --ref:#8C97A6;
+  color-scheme:dark;
+}
+
+:root {
+  --paper:var(--bg); --muted:var(--ink-2); --faint:var(--ink-3); --track:var(--sunk);
+  --pos:var(--ours-ink); --pos-soft:var(--ours-soft); --neg:#B02E4C; --neg-soft:#F7E0E5;
+  --base:var(--c-base); --other:#C8D0D7; --focus:var(--accent); --flow:var(--accent);
+  --d-g:#2E9E44; --d-o:#EE7C13; --d-r:#D33A3A;
+  --sans:var(--f-display); --serif:var(--f-body); --mono:var(--f-mono);
+}
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]){ --neg:#EF7B95; --neg-soft:#3F1F29; --other:#394552; --d-g:#5CC97A; --d-o:#FFA24D; --d-r:#F26D6D; } }
+:root[data-theme="dark"]{ --neg:#EF7B95; --neg-soft:#3F1F29; --other:#394552; --d-g:#5CC97A; --d-o:#FFA24D; --d-r:#F26D6D; }
+[hidden]{display:none!important}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 1.0625rem; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.prose { max-width: 66ch; }
+.prose p, .prose ul { margin: 0 0 1.1em; }
+h1, h2, h3 { font-family: var(--sans); color: var(--ink); }
+h2 { font-size: 1.9rem; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 0.8rem; font-weight: 700; }
+h3 { font-size: 1.22rem; line-height: 1.3; margin: 3rem 0 0.6rem; font-weight: 600; }
+section { padding: 76px 0; border-top: 1px solid var(--rule); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Top bar */
+.topnav {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.topnav .wrap { display: flex; align-items: center; gap: 20px; height: 52px; font-family: var(--sans); font-size: 0.92rem; }
+.topnav .brand { font-weight: 700; margin-right: auto; text-decoration: none; white-space: nowrap; }
+.topnav nav { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+.topnav nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+.topnav nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 64px 20px 28px; }
+.meta-line { font-family: var(--sans); font-size: 0.95rem; color: var(--muted); margin: 0 0 16px; }
+h1 { font-size: clamp(2.6rem, 7.2vw, 4.9rem); line-height: 1.0; letter-spacing: -0.03em; margin: 0; font-weight: 700; }
+.subtitle { font-family: var(--sans); font-weight: 500; font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.3; color: var(--muted); margin: 14px 0 0; max-width: 30ch; }
+.authors { font-family: var(--sans); font-size: 1.02rem; margin: 24px 0 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn {
+  font-family: var(--sans); font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 17px; border-radius: 999px; border: 1.5px solid var(--ink); text-decoration: none; color: var(--ink); background: transparent;
+}
+.btn:hover { background: var(--surface); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { opacity: 0.9; }
+
+/* Stage (interactive panels) */
+.stage { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 28px; }
+.demo { padding-bottom: 72px; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 18px; align-items: center; }
+.control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.control-label { font-family: var(--sans); font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; background: var(--paper); }
+.seg button {
+  font-family: var(--sans); font-size: 0.92rem; font-weight: 500; border: 0; background: transparent; color: var(--muted);
+  padding: 7px 15px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s;
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* Hero figure (Figure 1) */
+.fig-control { margin-bottom: 8px; }
+.fig { position: relative; margin-top: 30px; }
+.fig-arrows { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
+.flow { fill: none; stroke: var(--flow); stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; }
+.ah { fill: var(--flow); }
+.flow-g { transition: opacity .3s ease; }
+.fig[data-mode="prom"] #arrow-pos-g { opacity: 0; }
+.fig-panel { position: relative; border: 1.5px solid var(--faint); border-radius: 12px; padding: 36px 24px 22px; }
+.fig-tab {
+  position: absolute; top: -16px; left: 18px; font-family: var(--sans); font-weight: 700; font-size: 1.05rem; line-height: 1.4;
+  background: var(--track); padding: 4px 14px; border-radius: 8px;
+}
+.fig-row, .fig-mid { display: grid; grid-template-columns: minmax(0, 0.62fr) 44px minmax(0, 1.6fr); column-gap: 14px; align-items: center; }
+.fig-mid { padding: 26px 25.5px 32px; }
+.fig-query {
+  background: var(--track); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; align-items: center;
+  text-align: center; gap: 2px; font-size: 1rem; line-height: 1.4;
+}
+.fig-query b { font-weight: 600; font-size: 1.05rem; }
+.fig-go svg { width: 30px; height: 30px; display: block; margin: 0 auto; color: var(--ink); }
+.fig-sets { display: grid; gap: 18px; }
+.sets-std { grid-template-columns: 2fr 1fr; }
+.sets-if { grid-template-columns: 1fr 2fr; }
+.set { border: 1.5px solid var(--faint); border-radius: 10px; padding: 0 10px 14px; display: flex; flex-direction: column; align-items: center; }
+.set-head { margin: -14px 0 12px; padding: 3px 14px; border-radius: 8px; font-family: var(--sans); font-weight: 700; font-size: 0.92rem; line-height: 1.4; white-space: nowrap; }
+.set-pos .set-head { background: var(--pos-soft); }
+.set-neg .set-head { background: var(--neg-soft); }
+.set-docs { display: flex; justify-content: center; gap: 12px; width: 100%; }
+.fdoc, .slot-box { flex: 0 1 92px; min-width: 0; height: 112px; }
+.fdoc {
+  --docbg: var(--surface);
+  position: relative; background: var(--docbg); border: 1.5px solid var(--faint); border-radius: 3px; padding: 7px 8px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; font-family: var(--sans);
+}
+.fdoc::after {
+  content: ""; position: absolute; top: -1.5px; right: -1.5px; width: 18px; height: 18px; border-bottom-left-radius: 3px;
+  background: linear-gradient(225deg, var(--surface) 50%, var(--faint) 50%, var(--faint) calc(50% + 1.5px), var(--docbg) calc(50% + 1.5px));
+}
+.fdoc b { align-self: flex-start; font-weight: 700; font-size: 0.88rem; }
+.fdoc span { margin: auto 0; font-size: 0.92rem; line-height: 1.3; }
+.fdoc.lines::before {
+  content: ""; position: absolute; left: 14px; right: 14px; top: 36px; bottom: 16px;
+  background: repeating-linear-gradient(to bottom, var(--rule) 0 3px, transparent 3px 11px);
+}
+.doc3 { --docbg: var(--track); width: 92px; height: 112px; }
+.slot-box { border: 2px dashed var(--faint); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: opacity .3s; }
+.slot-doc { display: none; font-family: var(--sans); font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+.role-dot {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  color: var(--surface); font-family: var(--sans); font-weight: 700; font-size: 1.4rem; line-height: 1;
+}
+.role-dot.pos { background: var(--pos); }
+.role-dot.neg { background: var(--neg); }
+.role-dot.pop { animation: pop .38s cubic-bezier(.2,.8,.25,1.25); }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.slot-note { display: none; font-family: var(--sans); font-size: 0.8rem; color: var(--faint); }
+.fig[data-mode="prom"] #slot-pos { opacity: .55; }
+.fig[data-mode="prom"] #slot-pos .role-dot { display: none; }
+.fig[data-mode="prom"] #slot-pos .slot-note { display: block; }
+.fig[data-mode="prom"] #slot-pos .slot-doc { display: none; }
+.fig-legend {
+  grid-column: 1 / 3; justify-self: start; display: flex; gap: 10px 22px; flex-wrap: wrap; align-items: center;
+  border: 1.5px solid var(--faint); border-radius: 10px; padding: 10px 16px; font-family: var(--sans); font-weight: 600; font-size: 0.92rem;
+}
+.fig-legend > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.fig-legend .role-dot { width: 22px; height: 22px; font-size: 1rem; }
+.fig-center { position: relative; height: 112px; }
+.fig-center .doc3 { position: absolute; top: 0; left: calc(50% - 46px); }
+.fig-side { position: absolute; top: 50%; right: 0; left: calc(50% + 68px); transform: translateY(-50%); }
+.fig-quote { margin: 0; font-family: var(--sans); font-weight: 700; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
+.demo-caption { font-size: 1.02rem; margin: 18px 0 0; max-width: 72ch; min-height: 3.4em; }
+
+/* Overview */
+.lede { font-size: 1.2rem; line-height: 1.6; }
+.gaps { padding-left: 1.2em; }
+.gaps li { margin-bottom: 0.5em; }
+.gaps strong { font-family: var(--sans); font-weight: 600; }
+details.abstract { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 12px 0; margin-top: 1.6em; }
+details.abstract summary { font-family: var(--sans); font-weight: 600; cursor: pointer; }
+details.abstract p { margin: 12px 0 4px; font-size: 1rem; color: var(--muted); }
+
+/* Equations */
+.eq { overflow-x: auto; overflow-y: hidden; padding: 10px 0; font-size: 1.06rem; }
+.eq .katex-display { margin: 0.4em 0; }
+.term-std { background: var(--track); border-radius: 6px; padding: 2px 4px; transition: background .3s; }
+.method-stage { margin: 28px 0 8px; }
+.method-stage[data-mode="role"] .term-std { background: var(--pos-soft); box-shadow: inset 0 -2px 0 var(--pos); }
+.slots-block { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 18px; }
+.slots-row { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 12px; margin: 10px 0; }
+.slots-label { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+.slots { display: flex; gap: 6px; flex-wrap: wrap; }
+.slot {
+  width: 40px; height: 40px; border-radius: 6px; display: grid; place-items: center;
+  font-family: var(--sans); font-weight: 700; font-size: 1.05rem; border: 1.5px solid; transition: background-color .3s, border-color .3s, color .3s;
+}
+.slot.pos { background-color: var(--pos-soft); border-color: var(--pos); color: var(--pos); }
+.slot.neg { background-color: var(--neg-soft); border-color: var(--neg); color: var(--neg); }
+.slot.h { background-image: repeating-linear-gradient(135deg, transparent 0 5px, currentColor 5px 6.5px); background-blend-mode: normal; }
+.slot.h span { background: var(--surface); border-radius: 50%; width: 22px; height: 22px; display: grid; place-items: center; }
+.slots-legend { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.slots-legend .mini { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--faint); vertical-align: -2px; margin-right: 6px; }
+.slots-legend .mini.h { background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--faint) 3px 4.5px); }
+.stage-note { margin: 16px 0 0; font-size: 1rem; max-width: 72ch; }
+
+/* Chips and charts */
+.chip-groups { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 20px 0 6px; }
+.chip-group { display: flex; flex-direction: column; gap: 8px; }
+.chip-group-label { font-family: var(--sans); font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-family: var(--sans); font-size: 0.88rem; font-weight: 500; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--muted);
+}
+.chip:hover { color: var(--ink); border-color: var(--faint); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chart-stage { margin-top: 16px; }
+.chart-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.chart-title { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; }
+.link-btn { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+.bars { display: flex; flex-direction: column; }
+.bar-row { display: grid; grid-template-columns: 128px 1fr 58px; align-items: center; gap: 12px; height: 30px; font-family: var(--sans); font-size: 0.9rem; }
+.bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.bar-track { position: relative; height: 16px; }
+.bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--other); transition: left .45s ease, width .45s ease; }
+.bar-zero { position: absolute; top: -7px; bottom: -7px; width: 1px; background: var(--faint); }
+.bar-na { position: absolute; left: 0; top: -2px; font-size: 0.78rem; color: var(--faint); }
+.bar-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.kind-base .bar-fill { background: var(--base); }
+.kind-base .bar-name, .kind-base .bar-val { color: var(--ink); }
+.kind-ours .bar-fill { background: var(--ink); }
+.kind-ours2 .bar-fill { background: repeating-linear-gradient(135deg, var(--ink) 0 4px, transparent 4px 7px); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.kind-ours .bar-name, .kind-ours .bar-val, .kind-ours2 .bar-name, .kind-ours2 .bar-val { color: var(--ink); font-weight: 700; }
+.chart-note { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 14px; font-size: 0.98rem; }
+.chart-note p { margin: 0 0 6px; }
+.chart-note .desc { color: var(--muted); font-size: 0.92rem; }
+.footnote { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 12px 0 0; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 44px; margin-top: 8px; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-family: var(--sans); }
+.panel-name { font-weight: 700; font-size: 1rem; }
+.panel-name small { font-weight: 500; color: var(--muted); font-size: 0.82rem; margin-left: 6px; }
+.panel-delta { font-size: 0.86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.panel-delta b { color: var(--ink); }
+.panel-delta b.down { color: var(--neg); }
+
+/* Tables */
+.table-scroll { overflow-x: auto; margin-top: 14px; }
+.data-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table thead th { font-weight: 500; color: var(--muted); }
+.data-table thead tr:first-child th { color: var(--ink); font-weight: 600; border-bottom-color: var(--faint); }
+.data-table tr.ref td { color: var(--muted); }
+.data-table tr.ours td { font-weight: 600; }
+.data-table td strong { font-weight: 700; }
+.data-table .grp { text-align: center; }
+details.full { margin-top: 18px; }
+details.full summary { font-family: var(--sans); font-size: 0.9rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+dl.objs { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 18px 0; }
+dl.objs dt { font-family: var(--sans); font-weight: 600; }
+dl.objs dd { margin: 0; }
+
+/* Ablation */
+.switches { display: flex; flex-wrap: wrap; gap: 14px 36px; }
+.switch { display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: left; }
+.sw-track { width: 46px; height: 26px; border-radius: 999px; background: var(--track); border: 1px solid var(--rule); position: relative; flex: none; transition: background .2s; }
+.sw-knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .2s; }
+.switch[aria-checked="true"].sw-pos .sw-track { background: var(--pos); border-color: var(--pos); }
+.switch[aria-checked="true"].sw-neg .sw-track { background: var(--neg); border-color: var(--neg); }
+.switch[aria-checked="true"] .sw-knob { transform: translateX(20px); }
+.sw-label { font-family: var(--sans); font-weight: 600; font-size: 0.98rem; line-height: 1.25; }
+.sw-label small { display: block; font-weight: 400; color: var(--muted); font-size: 0.84rem; }
+.variant { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
+.variant-name { font-family: var(--sans); font-weight: 700; font-size: 1.1rem; margin: 0; }
+.variant-note { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+.readouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 22px; }
+.readout-name { font-family: var(--sans); font-size: 0.86rem; color: var(--muted); }
+.readout-val { font-family: var(--sans); font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.readout-delta { font-family: var(--sans); font-size: 0.84rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.3em; }
+.readout-delta.up { color: var(--pos); }
+.readout-delta.down { color: var(--neg); }
+.dots { position: relative; height: 22px; margin-top: 10px; }
+.dots::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+.dot { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--other); transform: translate(-50%, -50%); transition: width .2s, height .2s, background .2s; }
+.dot.cur { width: 15px; height: 15px; background: var(--ink); box-shadow: 0 0 0 3px var(--surface); z-index: 1; }
+.dots-legend { font-family: var(--sans); font-size: 0.8rem; color: var(--faint); margin-top: 16px; }
+
+/* Key results */
+.affiliation { font-size: .92rem; color: var(--muted); }
+.hero-summary { margin: 26px 0 0; max-width: 66ch; font-size: 1.15rem; line-height: 1.6; }
+.result-highlights { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin: 20px 0 0; }
+.highlight { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 15px; display: flex; flex-direction: column; font-family: var(--sans); line-height: 1.4; }
+.highlight span { font-size: .88rem; color: var(--muted); }
+.highlight strong { color: var(--pos); font-size: 1.85rem; font-variant-numeric: tabular-nums; }
+.highlight small { margin-top: 8px; font-size: .78rem; color: var(--muted); }
+@media (max-width: 680px) { .result-highlights { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+/* Similarity distributions (Figure 2) */
+.dist-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.dist-key {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 0.88rem; font-weight: 500;
+}
+.dist-key[aria-pressed="false"] { color: var(--faint); }
+.dist-key[aria-pressed="false"] .sw { opacity: .3; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.sw-g { background: var(--d-g); } .sw-o { background: var(--d-o); } .sw-r { background: var(--d-r); }
+.dist-scroll { overflow-x: auto; }
+.dist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 22px; min-width: 580px; }
+.dist-cell svg { display: block; }
+.dist-cap { margin: 0; text-align: center; font-family: var(--sans); font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+.dist-cap small { display: block; font-weight: 500; color: var(--muted); font-size: 0.82rem; }
+.dist-hint { display: none; font-family: var(--sans); font-size: 0.82rem; color: var(--muted); margin: 0 0 8px; }
+.dframe { fill: none; stroke: var(--faint); stroke-width: 1; }
+.dtickmark { stroke: var(--faint); stroke-width: 1; }
+.dt { font-family: var(--sans); font-size: 10px; fill: var(--muted); }
+.dt-title { font-family: var(--sans); font-size: 11px; font-weight: 600; fill: var(--ink); }
+.dhist { stroke: none; fill-opacity: .32; }
+.dkde { fill: none; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.dmu { stroke-width: 1.1; stroke-dasharray: 4 3; }
+.dser-g .dhist { fill: var(--d-g); } .dser-g .dkde, .dser-g .dmu { stroke: var(--d-g); }
+.dser-o .dhist { fill: var(--d-o); } .dser-o .dkde, .dser-o .dmu { stroke: var(--d-o); }
+.dser-r .dhist { fill: var(--d-r); } .dser-r .dkde, .dser-r .dmu { stroke: var(--d-r); }
+.dist-mus { display: flex; justify-content: center; flex-wrap: nowrap; white-space: nowrap; gap: 8px; margin: 2px 0 10px; font-family: var(--sans); font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dist-mus > span { display: inline-flex; align-items: center; gap: 4px; }
+.dist-mus .sw { width: 9px; height: 9px; border-radius: 2px; }
+.dist-stage.off-g .dser-g, .dist-stage.off-g .mu-g,
+.dist-stage.off-o .dser-o, .dist-stage.off-o .mu-o,
+.dist-stage.off-r .dser-r, .dist-stage.off-r .mu-r { display: none; }
+.dist-read { margin: 18px 0 0; max-width: 72ch; }
+@media (max-width: 940px) { .dist-hint { display: block; } }
+
+/* Citation */
+.bib-wrap { position: relative; margin-top: 16px; }
+pre.bib { font-family: var(--mono); font-size: 0.84rem; line-height: 1.55; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; overflow-x: auto; margin: 0; }
+.copy-btn { position: absolute; top: 10px; right: 10px; font-family: var(--sans); font-size: 0.82rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); cursor: pointer; }
+footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+
+@media (max-width: 820px) {
+  .fig-panel { padding: 32px 14px 16px; }
+  .fig-row, .fig-mid { grid-template-columns: minmax(0, 0.5fr) 28px minmax(0, 1.6fr); column-gap: 10px; }
+  .fig-mid { padding: 24px 15.5px 30px; }
+  .fig-go svg { width: 24px; height: 24px; }
+  .fig-query { padding: 10px 8px; font-size: 0.86rem; }
+  .fig-query b { font-size: 0.9rem; }
+  .fig-sets { gap: 12px; }
+  .set { padding: 0 8px 10px; }
+  .set-head { font-size: 0.8rem; padding: 2px 10px; margin-top: -12px; }
+  .set-docs { gap: 8px; }
+  .fdoc, .slot-box { flex-basis: 74px; height: 100px; }
+  .doc3 { width: 74px; height: 100px; }
+  .fig-center { height: 100px; }
+  .fdoc b, .fdoc span { font-size: 0.78rem; }
+  .fdoc.lines::before { top: 30px; left: 10px; right: 10px; }
+  .role-dot { width: 30px; height: 30px; font-size: 1.2rem; }
+  .fig-legend { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 12px; font-size: 0.82rem; }
+  .fig-quote { font-size: 1.15rem; }
+  .panels { grid-template-columns: 1fr; }
+  .readouts { grid-template-columns: 1fr 1fr; }
+  .slots-row { grid-template-columns: 1fr; gap: 6px; }
+  .simrow { grid-template-columns: 1fr; gap: 0; }
+  .stage { padding: 20px 16px; }
+  section { padding: 56px 0; }
+}
+@media (max-width: 560px) {
+  .fig-panel { padding: 32px 12px 14px; }
+  .fig-row { grid-template-columns: 1fr; row-gap: 6px; }
+  .fig-panel { padding: 32px 12px 14px; }
+  .fig-go svg { transform: rotate(90deg); width: 24px; height: 24px; }
+  .fig-mid { grid-template-columns: 1fr auto 1fr; column-gap: 10px; padding: 24px 13.5px 30px; }
+  .fig-legend { grid-column: auto; flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 10px; font-size: 0.78rem; }
+  .fig-arrows { display: none; }
+  .slot-doc { display: block; }
+  .fig-center { display: contents; }
+  .fig-center .doc3 { position: relative; left: auto; }
+  .fig-side { position: static; transform: none; min-width: 0; }
+  .fig-quote { margin: 0; font-size: 0.95rem; }
+  .fig-sets { gap: 10px; }
+  .set { padding: 0 6px 8px; }
+  .set-head { font-size: 0.76rem; padding: 2px 8px; }
+  .set-docs { gap: 6px; }
+  .fdoc, .slot-box { height: 96px; }
+  .doc3 { width: 80px; height: 96px; }
+  .fdoc b, .fdoc span { font-size: 0.78rem; }
+  .fdoc.lines::before { top: 30px; left: 10px; right: 10px; }
+  .role-dot { width: 28px; height: 28px; font-size: 1.15rem; }
+  .fig-query { padding: 10px 12px; font-size: 0.95rem; }
+  .fdoc, .slot-box { flex-basis: 92px; height: 96px; }
+}
+@media (max-width: 480px) {
+  body { font-size: 1rem; }
+  .topnav .brand { display: none; }
+  .bar-row { grid-template-columns: 96px 1fr 50px; gap: 8px; font-size: 0.84rem; }
+  .slot { width: 34px; height: 34px; }
+  dl.objs { grid-template-columns: 1fr; gap: 2px; }
+  dl.objs dd { margin-bottom: 10px; }
+  .eq { font-size: 0.8rem; }
+  .data-table.wrap-first td:first-child { white-space: normal; min-width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+/* key numbers */
+.keys{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:28px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.key{padding:16px 16px 16px 0; display:grid; gap:4px}
+.key + .key{padding-left:16px; border-left:1px solid var(--rule-2)}
+.key .v{font:600 28px/1 var(--f-mono); font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.key .d{font:600 13px/1 var(--f-mono); color:var(--ours-ink); margin-left:6px; letter-spacing:0}
+.key .l{font:500 13px/1.35 var(--f-display); color:var(--ink-3)}
+.keys-note{font:400 13px/1.4 var(--f-display); color:var(--ink-3); margin:10px 0 0}
+
+/* Shared research-page theme (Revisiting Promptriever). */
+html{scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.65 var(--f-body);font-optical-sizing:auto;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline-color:var(--accent)}
+.wrap{max-width:var(--wide);padding:0 1.5rem;margin:0 auto}
+.prose{max-width:var(--measure)}
+.hero{padding:4.5rem 0 3.5rem}
+.back{display:inline-block;font:500 .875rem/1 var(--f-display);color:var(--ink-2);text-decoration:none;margin:0 0 1.5rem}
+.back:hover{color:var(--ink)}
+.venue{font:500 .9375rem/1.3 var(--f-display);color:var(--ink-2);margin:0 0 1.25rem}
+h1{font-family:var(--f-body);font-weight:600;font-size:clamp(2.75rem,7vw,5rem);line-height:1;letter-spacing:-.022em;margin:0;font-variation-settings:"opsz" 72}
+.authors{font:400 1.0625rem/1.5 var(--f-display);margin:1.2rem 0 1.6rem}
+.authors .affil{display:block;color:var(--ink-3);font-size:.9375rem}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:500 .9375rem/1 var(--f-display);padding:.72rem 1.05rem;border-radius:9px;border:1px solid var(--rule);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--ink-3);text-decoration:none}
+.btn.primary{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.btn.primary:hover{opacity:.88}
+.btn.pending{border-style:dashed;color:var(--ink-3);cursor:default}
+.btn svg{width:1em;height:1em;flex:none}
+.th-lede{font:400 clamp(1.15rem,1.9vw,1.35rem)/1.55 var(--f-body);max-width:42rem;margin:2.6rem 0 0;color:var(--ink)}
+.keys{margin-top:.75rem}
+.key .v{font-size:1.75rem}
+.keys-note{max-width:72ch}
+.layout{border-top:1px solid var(--rule)}
+.content{min-width:0}
+.content > .sec:first-child{border-top:0}
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.toc-inner{display:flex;gap:1.4rem;align-items:center;height:3.1rem;overflow-x:auto;scrollbar-width:none;max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{font:500 .875rem/1 var(--f-display);color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:1rem 0 .9rem;border-bottom:2px solid transparent}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.toc .home{font-weight:600;color:var(--ink);margin-right:auto}
+@media (min-width:1024px){
+ html{scroll-padding-top:0}
+ .layout{display:grid;grid-template-columns:minmax(12.5rem,1fr) minmax(0,var(--wide)) minmax(0,1fr)}
+ .toc{grid-column:1;display:flex;justify-content:flex-end;position:static;z-index:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+ .toc-inner{position:sticky;top:0;align-self:flex-start;flex-direction:column;align-items:stretch;gap:0;width:11rem;height:auto;max-height:100vh;overflow-y:auto;margin:0;padding:4.75rem 0 2rem}
+ .toc a{white-space:normal;line-height:1.3;padding:.5rem 0 .5rem .9rem;border-bottom:0;border-left:2px solid var(--rule)}
+ .toc a.on{border-left-color:var(--accent)}
+ .toc .home{margin:0 0 .9rem;padding-left:0;border-left:0}
+ .content{grid-column:2;min-width:0}
+}
+.sec{padding:4.75rem 0;border-top:1px solid var(--rule)}
+h2{font:600 2.05rem/1.15 var(--f-body);letter-spacing:-.012em;margin:0 0 1rem;text-wrap:initial}
+h3{font:600 1.45rem/1.25 var(--f-body);margin:0 0 .8rem;text-wrap:initial}
+.eyebrow{font:500 .8125rem/1.3 var(--f-display);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase;margin:0 0 .65rem}
+.lede{font-size:1.2rem;line-height:1.55;color:var(--ink-2)}
+.card{min-width:0;border-radius:16px}
+.card-h{padding:1rem 1.25rem}
+.card-h .t{font:600 .9375rem/1.3 var(--f-display)}
+.ctl{gap:.25rem;padding:.25rem;background:var(--rule-2);border:0;border-radius:11px}
+.ctl button{font:500 .875rem/1.15 var(--f-display);padding:.5rem .8rem;border-radius:8px}
+.ctl button[aria-pressed="true"],.ctl button[aria-selected="true"]{box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(0,0,0,.06)}
+.chk input,input[type=range]{accent-color:var(--accent)}
+.small,figcaption,.keys-note{font:400 .8438rem/1.5 var(--f-display);color:var(--ink-3)}
+.bib{border-radius:12px}
+.bib pre{font:400 .8125rem/1.6 var(--f-mono);color:var(--ink-2);padding:1rem 1.2rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--rule);font:400 .8125rem/1.5 var(--f-display);color:var(--ink-3)}
+@media (max-width:1200px){.abl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+ .wrap{padding:0 1rem} body{font-size:1.0625rem} .hero{padding:3rem 0 2.5rem}
+ .sec{padding:3.5rem 0} h2{font-size:1.75rem} .toc-inner{padding:0 1rem} .toc .home{display:none}
+ .card-h{padding:.85rem .9rem} .key .v{font-size:1.5rem}
+}
+
+
+@media(min-width:1024px) and (max-width:1200px){
+ .fig-panel{padding:32px 14px 16px}.fig-row,.fig-mid{grid-template-columns:minmax(0,.5fr) 28px minmax(0,1.6fr);column-gap:10px}.fig-mid{padding:24px 15.5px 30px}.fig-sets{gap:12px}.set{padding:0 8px 10px}.set-docs{gap:8px}.fdoc,.slot-box{flex-basis:74px;height:100px}.doc3{width:74px;height:100px}.fig-center{height:100px}.fig-center .doc3{left:calc(50% - 37px)}.fig-side{left:calc(50% + 52px)}.fig-quote{font-size:1.15rem}.fig-legend{font-size:.82rem;gap:6px 12px}
+}
+/* Shared component styling, adapted to the existing interactive visualizations. */
+body{background:var(--bg);color:var(--ink)}
+.hero .wrap{padding-top:0;padding-bottom:0}
+.hero h1{color:var(--ink)}
+.prose p,.prose ul{margin:0 0 1em}
+.prose h3:not(:first-child){margin-top:2.5rem}
+.sec>.wrap>.prose>h3{margin-top:2.5rem}
+.demo{padding:0;margin-top:28px}
+.stage{min-width:0;border-radius:var(--r);padding:24px;background:var(--surface);border-color:var(--rule)}
+.seg{gap:.25rem;padding:.25rem;background:var(--rule-2);border:0;border-radius:11px}
+.seg button{font:500 .875rem/1.15 var(--f-display);padding:.5rem .8rem;border-radius:8px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 1px 2px var(--shadow)}
+.chip,.dist-key{border-radius:8px;font:500 .875rem/1.2 var(--f-display)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.kind-ours .bar-fill{background:var(--c-ours)}
+.kind-ours2 .bar-fill{background:repeating-linear-gradient(135deg,var(--c-ours) 0 4px,transparent 4px 7px);box-shadow:inset 0 0 0 1.5px var(--c-ours)}
+.kind-ours .bar-name,.kind-ours2 .bar-name{color:var(--ours-ink)}
+.data-table th,.data-table td{padding:8px 12px;border-bottom-color:var(--rule-2)}
+.data-table td:not(:first-child){font-family:var(--f-mono);font-size:.84375rem}
+.data-table tr.ours td{background:var(--ours-soft)}
+.data-table tr.ours td:first-child{color:var(--ours-ink)}
+.footnote,.dots-legend{font:400 .8438rem/1.5 var(--f-display);color:var(--ink-3)}
+.demo-caption,.stage-note,.chart-note,.variant-note{font:400 .90625rem/1.55 var(--f-display);color:var(--ink-2)}
+.bar-val,.readout-val,.readout-delta,.dist-mus{font-family:var(--f-mono)}
+.citation-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:var(--measure);margin-bottom:1rem}
+.citation-head h2{margin:0}
+.citation-head .btn{position:static}
+.citation-card{border:1px solid var(--rule);border-radius:12px;background:var(--surface);min-width:0}
+.citation-card pre{margin:0;padding:1rem 1.2rem;overflow-x:auto;font:400 .8125rem/1.6 var(--f-mono);color:var(--ink-2)}
+@media(max-width:820px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.key:nth-child(3){padding-left:0;border-left:0}.key:nth-child(n+3){border-top:1px solid var(--rule-2)}}
+@media(max-width:600px){.stage{padding:14px}.hero .key .v{font-size:1.5rem}.demo{padding:0}.prose h3:not(:first-child){margin-top:2rem}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <a class="back" href="{{ '/publications/' | relative_url }}">← Publications</a>
+    <p class="venue">Research manuscript · 2026</p>
+    <h1>One Document, Two Roles: Role-Aware Multi-Positive Learning for Instruction-Following Retrieval</h1>
+    <p class="authors">Hyewon Kim and Hyun-Je Song<span class="affil">Department of Computer Science &amp; Artificial Intelligence, Jeonbuk National University</span></p>
+    <div class="btns">
+      <a class="btn" href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> Paper</a>
+      <a class="btn" href="{{ page.code | escape }}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg> Code and data</a>
+      <a class="btn" href="#citation">BibTeX</a>
+    </div>
+    <p class="th-lede">A document can be relevant to a query but non-relevant when an instruction is added. <strong>We leverage these two supervision roles to improve both standard retrieval and instruction-following ability.</strong></p>
+    <p class="eyebrow" style="margin:30px 0 0">Key findings</p>
+    <div class="keys" style="margin-top:12px" aria-label="Key results compared with Promptriever">
+      <div class="key"><div class="v">11.2<span class="d">+2.0</span></div><div class="l">FollowIR p-MRR</div></div>
+      <div class="key"><div class="v">10.8<span class="d">+19.9</span></div><div class="l">InfoSearch WISE</div></div>
+      <div class="key"><div class="v">61.9<span class="d">+1.4</span></div><div class="l">MS MARCO Score</div></div>
+      <div class="key"><div class="v">54.6<span class="d">+0.4</span></div><div class="l">BEIR nDCG@10</div></div>
+    </div>
+    <p class="keys-note">Absolute score improvements over Promptriever using the same training data and Llama 2 7B backbone (Table 1).</p>
+  </div>
+</header>
+<main class="layout">
+  <nav aria-label="Sections" class="toc"><div class="toc-inner">
+    <a class="home" href="#top">One Document, Two Roles</a>
+    <a href="#overview">Motivation</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#conclusion">Takeaways</a>
+    <a href="#citation">Cite</a>
+  </div></nav>
+  <div class="content">
+  <!-- Overview -->
+  <section class="sec" id="overview">
+    <div class="wrap">
+      <p class="eyebrow">Motivation</p>
+      <h2>One Document, Two Supervision Roles</h2>
+      <div class="prose">
+      <p class="lede">Instruction-following retrieval extends standard retrieval by incorporating natural language instructions that specify additional constraints or preferences.</p>
+      <p>This introduces a fundamental distinction in relevance: a document that is relevant to the query may become non-relevant when an instruction is added. Such documents, referred to as <em>instruction negatives</em>, naturally serve two supervision roles: positives for standard retrieval and negatives for instruction-following retrieval.</p>
+      <p>However, Promptriever exploits only their negative role, overlooking two opportunities:</p>
+      <ul class="gaps">
+        <li><strong>Standard retrieval:</strong> Exploiting additional query-level relevance supervision already available in the training data.</li>
+        <li><strong>Instruction-following retrieval:</strong> Explicitly learning how the relevance of the same document changes depending on the instruction.</li>
+      </ul>
+      <p>We propose <strong>role-aware multi-positive learning</strong>, which explicitly incorporates both supervision roles into joint retrieval training. Instruction negatives are used as additional positives for standard retrieval while remaining hard negatives for instruction-following retrieval.</p>
+      <details class="abstract">
+        <summary>Read the abstract</summary>
+        <p>Instruction-following retrieval aims to satisfy user information needs by jointly considering a query and a natural language instruction that specifies additional constraints or preferences. Existing approaches jointly optimize standard retrieval and instruction-following retrieval, but do not fully exploit the objective-dependent supervision roles of instruction negatives, which are documents that are relevant to the query but violate the instruction. Such documents serve as positives for standard retrieval but negatives for instruction-following retrieval. To address this limitation, we propose role-aware multi-positive learning, which exploits these distinct roles across the two retrieval objectives. We incorporate instruction negatives as additional positives for standard retrieval while retaining them as negatives for instruction-following retrieval. Together with the original positive document, they form an expanded positive set optimized using a multi-positive objective. This approach makes fuller use of query-level relevance supervision while preserving the distinction between query-level and instruction-specific relevance. Experiments on text and table retrieval demonstrate improvements in both standard retrieval performance and instruction-following ability.</p>
+      </details>
+    </div>
+  <!-- Hero figure (Figure 1) -->
+  <div class="demo">
+    <div class="stage" id="demo">
+      <div class="control fig-control">
+        <span class="control-label" id="lbl-method">Training</span>
+        <div class="seg" role="group" aria-labelledby="lbl-method" id="seg-method">
+          <button type="button" data-value="prom" aria-pressed="false">Promptriever</button>
+          <button type="button" data-value="ours" aria-pressed="true">Ours</button>
+        </div>
+      </div>
+
+      <div class="fig" id="fig" data-mode="ours">
+        <svg class="fig-arrows" aria-hidden="true">
+          <defs>
+            <marker id="arrowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path class="ah" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+          <g class="flow-g" id="arrow-pos-g"><path class="flow" id="arrow-pos" marker-end="url(#arrowhead)"/></g>
+          <g class="flow-g" id="arrow-neg-g"><path class="flow" id="arrow-neg" marker-end="url(#arrowhead)"/></g>
+        </svg>
+
+        <div class="fig-panel">
+          <span class="fig-tab">Standard retrieval</span>
+          <div class="fig-row">
+            <div class="fig-query">
+              <b>Query <i>q</i></b>
+              <span>“electric vehicles”</span>
+            </div>
+            <span class="fig-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h10V4l9 8-9 8v-5H3z" fill="currentColor"/></svg></span>
+            <div class="fig-sets sets-std">
+              <div class="set set-pos">
+                <span class="set-head">Positive set</span>
+                <div class="set-docs">
+                  <div class="fdoc"><b>Doc 1</b><span>Electric sedan</span></div>
+                  <div class="slot-box" id="slot-pos"><span class="role-dot pos" aria-hidden="true">+</span><span class="slot-doc">Doc 3</span><span class="slot-note">Not used</span></div>
+                </div>
+              </div>
+              <div class="set set-neg">
+                <span class="set-head">Negative set</span>
+                <div class="set-docs">
+                  <div class="fdoc lines"><b>Doc 4</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fig-mid">
+          <div class="fig-legend">
+            <span><span class="role-dot pos" aria-hidden="true">+</span>Positive role</span>
+            <span><span class="role-dot neg" aria-hidden="true">−</span>Negative role</span>
+          </div>
+          <div class="fig-center" id="fig-center">
+            <div class="fdoc doc3" id="doc3"><b>Doc 3</b><span>Electric SUV</span></div>
+            <div class="fig-side" id="fig-side"><p class="fig-quote" id="fig-quote">“one document, two&nbsp;roles”</p></div>
+          </div>
+        </div>
+
+        <div class="fig-panel">
+          <span class="fig-tab">Instruction-following retrieval</span>
+          <div class="fig-row">
+            <div class="fig-query">
+              <b>Query <i>q</i> + Instruction <i>i</i></b>
+              <span><i>q</i>: “electric vehicles”</span>
+              <span><i>i</i>: “exclude SUVs”</span>
+            </div>
+            <span class="fig-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h10V4l9 8-9 8v-5H3z" fill="currentColor"/></svg></span>
+            <div class="fig-sets sets-if">
+              <div class="set set-pos">
+                <span class="set-head">Positive set</span>
+                <div class="set-docs">
+                  <div class="fdoc"><b>Doc 2</b><span>Electric coupe</span></div>
+                </div>
+              </div>
+              <div class="set set-neg">
+                <span class="set-head">Negative set</span>
+                <div class="set-docs">
+                  <div class="slot-box" id="slot-neg"><span class="role-dot neg" aria-hidden="true">−</span><span class="slot-doc">Doc 3</span></div>
+                  <div class="fdoc lines"><b>Doc 4</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-caption" id="demo-caption" aria-live="polite"></p>
+    </div>
+  </div>
+
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="sec" id="method">
+    <div class="wrap">
+      <p class="eyebrow">Method</p>
+      <h2>Role-Aware Multi-Positive Learning</h2>
+      <div class="prose">
+        <p>For a query <span data-tex="q"></span> and an instruction <span data-tex="i"></span>, the instruction-augmented query <span data-tex="q_i"></span> joins a query prefix, the query, and the instruction. The retriever embeds queries and documents and scores them by inner product, <span data-tex="s(x,d)=\langle e_x, e_d\rangle"></span>. In conventional joint training, both retrieval objectives are optimized using the InfoNCE loss:</p>
+        <div class="eq" data-display="1" data-tex="\ell(x, d^{+}, D^{-}) = -\log\frac{\exp(s(x,d^{+}))}{\exp(s(x,d^{+}))+\sum_{d^{-}\in D^{-}}\exp(s(x,d^{-}))}"></div>
+        <p>Conventional joint training combines the two retrieval losses. Our method modifies only the standard retrieval term: the instruction negatives <span data-tex="H_i^{-}"></span> join the original positive to form <span data-tex="P_q"></span>, and a multi-positive objective <span data-tex="\phi"></span> optimizes this expanded positive set. Instruction negatives remain in <span data-tex="D_i^{-}"></span> as hard negatives.</p>
+      </div>
+
+      <div class="stage method-stage" id="method-stage" data-mode="role">
+        <div class="control">
+          <span class="control-label" id="lbl-train">Training objective</span>
+          <div class="seg" role="group" aria-labelledby="lbl-train" id="seg-train">
+            <button type="button" data-value="joint" aria-pressed="false">Joint training (Promptriever)</button>
+            <button type="button" data-value="role" aria-pressed="true">Role-aware training (ours)</button>
+          </div>
+        </div>
+        <div class="eq" id="eq-joint" hidden data-display="1" data-tex="\mathcal{L}_{\text{joint}} = \htmlClass{term-std}{\underbrace{\ell(q,\, d_q^{+},\, D_q^{-})}_{\text{standard retrieval}}} + \underbrace{\ell(q_i,\, d_i^{+},\, D_i^{-})}_{\text{instruction-following retrieval}}"></div>
+        <div class="eq" id="eq-role" data-display="1" data-tex="\mathcal{L}_{\text{role}} = \htmlClass{term-std}{\underbrace{\phi(q,\, P_q,\, D_q^{-})}_{\text{standard retrieval}}} + \underbrace{\ell(q_i,\, d_i^{+},\, D_i^{-})}_{\text{instruction-following retrieval}}"></div>
+        <div class="eq" id="eq-pq" data-display="1" data-tex="P_q = \{d_q^{+}\} \cup H_i^{-}, \qquad H_i^{-} \subseteq D_i^{-}"></div>
+
+        <div class="slots-block" aria-label="Documents per training query">
+          <div class="slots-row">
+            <span class="slots-label">Query only, <span data-tex="q"></span></span>
+            <div class="slots" id="slots-std"></div>
+          </div>
+          <div class="slots-row">
+            <span class="slots-label">Query + instruction, <span data-tex="q_i"></span></span>
+            <div class="slots" id="slots-if"></div>
+          </div>
+          <p class="slots-legend">
+            <span><span class="mini h"></span>Instruction negative</span>
+            <span><span class="mini"></span>Other documents</span>
+            <span>Slot counts are illustrative.</span>
+          </p>
+        </div>
+        <p class="stage-note" id="method-note" aria-live="polite"></p>
+      </div>
+
+      <div class="prose">
+        <h3>Learning instruction-dependent relevance</h3>
+        <p>Our primary multi-positive objective is JointLH, which jointly optimizes all positives in <span data-tex="P_q"></span> in a single update:</p>
+        <div class="eq" data-display="1" data-tex="\phi(q, P_q, D_q^{-}) = -\frac{1}{|P_q|}\sum_{d^{+}\in P_q}\log\frac{\exp(s(q,d^{+}))}{\sum_{d'\in P_q\cup D_q^{-}}\exp(s(q,d'))}"></div>
+        <p>JointLH encourages all documents in the expanded positive set to receive high relevance scores under the original query. Meanwhile, the instruction-following objective encourages lower scores for instruction negatives under the instruction-augmented query.</p>
+        <p>By assigning contrasting supervision roles to the same document, our method encourages the retriever to distinguish query-level relevance from instruction-specific relevance.</p>
+        <p>The formulation is not tied to a specific multi-positive objective. We compare three objectives in the <a href="#analysis">analysis</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="sec" id="results">
+    <div class="wrap">
+      <p class="eyebrow">Results</p>
+      <h2>Experimental Results</h2>
+      <div class="prose">
+        <p>We fine-tune Llama 2 7B with LoRA, following Promptriever's training setup. Our primary baselines are RepLLaMA, its data-matched variant (RepLLaMA-DM), and Promptriever. RepLLaMA-DM uses the same number of training instances as Promptriever but removes the instructions from instruction-conditioned examples. A dagger (†) marks a statistically significant improvement over Promptriever (<span data-tex="p<0.05"></span>).</p>
+        <h3>Text retrieval</h3>
+        <p>We train on the same instruction-augmented MS MARCO data as Promptriever. Our method improves standard retrieval and instruction sensitivity while maintaining or improving instruction-following effectiveness.</p>
+      </div>
+
+      <div class="chip-groups" id="text-chips"></div>
+      <div class="stage chart-stage">
+        <div class="chart-top">
+          <span class="chart-title" id="text-title"></span>
+          <button type="button" class="link-btn" id="text-sort">Show in paper order</button>
+        </div>
+        <div class="bars" id="text-chart"></div>
+        <div class="chart-note">
+          <p id="text-insight"></p>
+          <p class="desc" id="text-desc"></p>
+        </div>
+      </div>
+      <p class="footnote">DualView results are taken from its paper, which reports FollowIR only; its data and model are not public.</p>
+      <details class="full">
+        <summary>Show the full table</summary>
+        <div class="table-scroll"><table class="data-table" id="text-table"></table></div>
+      </details>
+
+      <div class="prose">
+        <h3>Table retrieval (FollowTable)</h3>
+        <p>In the zero-shot setting, models trained on MS MARCO are evaluated directly on FollowTable. In the fine-tuning setting, the compared methods are trained on WQT from the vanilla Llama 2 backbone and evaluated on WQT and three out-of-domain collections (WTR, TArX, and IndusTR). We also compare two and four positives per query in the fine-tuning setting.</p>
+      </div>
+      <div class="prose"><p>In zero-shot retrieval, our method improves instruction-following effectiveness and IRS over Promptriever across all four domains. With WQT fine-tuning, increasing the number of positives primarily benefits standard retrieval.</p></div>
+      <div class="controls">
+        <div class="control">
+          <span class="control-label" id="lbl-setting">Setting</span>
+          <div class="seg" role="group" aria-labelledby="lbl-setting" id="seg-setting">
+            <button type="button" data-value="zs" aria-pressed="true">Zero-shot</button>
+            <button type="button" data-value="ft" aria-pressed="false">Fine-tuning on WQT</button>
+          </div>
+        </div>
+        <div class="control">
+          <span class="control-label" id="lbl-tmetric">Metric</span>
+          <div class="seg" role="group" aria-labelledby="lbl-tmetric" id="seg-tmetric">
+            <button type="button" data-value="0" aria-pressed="false">nDCG, query only</button>
+            <button type="button" data-value="1" aria-pressed="false">nDCG, query + instruction</button>
+            <button type="button" data-value="2" aria-pressed="true">IRS</button>
+          </div>
+        </div>
+      </div>
+      <div class="stage chart-stage">
+        <div class="panels" id="table-panels"></div>
+        <div class="chart-note"><p class="desc" id="table-desc"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Analysis -->
+  <section class="sec" id="analysis">
+    <div class="wrap">
+      <p class="eyebrow">Analysis</p>
+      <h2>Understanding Role-Aware Supervision</h2>
+      <div class="prose">
+        <h3 style="margin-top:1.2rem">Does the choice of multi-positive objective matter?</h3>
+        <p>We compare three multi-positive objectives for the standard retrieval term, all using the same positive set <span data-tex="P_q"></span>.</p>
+        <dl class="objs">
+          <dt>RandLH</dt><dd>Samples one positive from <span data-tex="P_q"></span> per update, retaining the conventional single-positive loss.</dd>
+          <dt>Sample-Add</dt><dd>Treats each positive as a separate training instance, increasing the number of training instances by 1.5×.</dd>
+          <dt>JointLH</dt><dd>Jointly optimizes all positives in <span data-tex="P_q"></span> in one update without increasing the number of training instances. Our primary objective.</dd>
+        </dl>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th rowspan="2">Method</th><th class="grp" colspan="2">FollowIR</th><th class="grp" colspan="3">FollowTable (zero-shot, 4-domain avg.)</th><th>MS MARCO</th><th>BEIR</th><th rowspan="2">Relative training instances</th></tr>
+            <tr><th>Score</th><th>p-MRR</th><th>nDCG, Q</th><th>nDCG, +I</th><th>IRS</th><th>Score</th><th>nDCG@10</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ref"><td>Promptriever</td><td>26.8</td><td>9.2</td><td>75.8</td><td>73.3</td><td>26.9</td><td>60.5</td><td>54.2</td><td>1.0×</td></tr>
+            <tr><td>RandLH</td><td>26.9</td><td>10.0</td><td>76.9</td><td>73.7</td><td>27.1</td><td>60.9</td><td>54.9</td><td>1.0×</td></tr>
+            <tr><td>Sample-Add</td><td><strong>27.4</strong></td><td>9.4</td><td>77.0</td><td>74.0</td><td>27.3</td><td>61.3</td><td><strong>55.0</strong></td><td>1.5×</td></tr>
+            <tr class="ours"><td>JointLH</td><td>27.0</td><td><strong>11.2</strong></td><td><strong>77.9</strong></td><td><strong>74.2</strong></td><td><strong>28.6</strong></td><td><strong>61.9</strong></td><td>54.6</td><td>1.0×</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p style="margin-top:1.2em">All three objectives consistently improve upon Promptriever across the reported metrics, suggesting that the benefits of role-aware supervision are not limited to a particular multi-positive objective.</p>
+        <p>Notably, RandLH improves performance even with the original single-positive loss, highlighting the importance of supervision role assignment itself.</p>
+        <p>Sample-Add achieves the highest FollowIR Score and BEIR nDCG among these variants but uses 1.5× as many training instances. We adopt JointLH as our primary objective because it achieves the highest instruction sensitivity and MS MARCO score among these variants without increasing the number of training instances.</p>
+
+        <h3>How do the two supervision roles complement each other?</h3>
+        <p>We independently enable the positive and negative supervision roles of instruction negatives. JointLH is used whenever the positive role is enabled, with all other training settings unchanged. Toggle each role to explore the four ablation variants.</p>
+      </div>
+      <div class="stage">
+        <div class="switches">
+          <button type="button" class="switch sw-pos" role="switch" aria-checked="true" id="sw-pos">
+            <span class="sw-track"><span class="sw-knob"></span></span>
+            <span class="sw-label">Positive role<small>in standard retrieval (query only)</small></span>
+          </button>
+          <button type="button" class="switch sw-neg" role="switch" aria-checked="true" id="sw-neg">
+            <span class="sw-track"><span class="sw-knob"></span></span>
+            <span class="sw-label">Negative role<small>in instruction-following retrieval (query + instruction)</small></span>
+          </button>
+        </div>
+        <div class="variant" aria-live="polite">
+          <p class="variant-name" id="variant-name"></p>
+          <p class="variant-note" id="variant-note"></p>
+        </div>
+        <div class="readouts" id="readouts"></div>
+        <p class="dots-legend">Each line shows all four variants; the large dot marks the selected variant. Deltas use the neither-role variant as the reference.</p>
+      </div>
+
+      <div class="prose">
+        <p style="margin-top:1.2em">The positive role strengthens query-level relevance learning, while the negative role promotes instruction sensitivity. Combining both provides complementary supervision for the two retrieval objectives.</p>
+        <h3>Similarity distributions across retrieval objectives</h3>
+        <p>We compare the cosine similarity distributions of three document types under two retrieval objectives: instruction positives, query-relevant instruction negatives, and query-irrelevant negatives. The top row uses instruction-augmented queries, as in Figure 2 (150 sampled training instances), and the bottom row uses the original queries. Select a document type to show or hide its distribution in all four panels.</p>
+      </div>
+      <div class="stage dist-stage" id="dist">
+        <div class="dist-legend" role="group" aria-label="Document types to show">
+          <button type="button" class="dist-key" data-s="g" aria-pressed="true"><i class="sw sw-g"></i>Instruction positive</button>
+          <button type="button" class="dist-key" data-s="o" aria-pressed="true"><i class="sw sw-o"></i>Instruction negative (query-relevant)</button>
+          <button type="button" class="dist-key" data-s="r" aria-pressed="true"><i class="sw sw-r"></i>Query-irrelevant negative</button>
+        </div>
+        <p class="dist-hint">Scroll sideways to compare both models.</p>
+        <div class="dist-scroll">
+          <div class="dist-grid" id="dist-grid"></div>
+        </div>
+        <p class="footnote">Top row: reconstruction of Figure 2 of the paper. Bottom row: supplementary query-only distributions retained from the original project page, not reported in Figure 2. Dashed lines indicate means (μ). The histograms and density curves use the original page’s distribution data; the underlying raw samples have not been independently verified. All panels share the same axis scales.</p>
+      </div>
+      <div class="prose" style="margin-top: 24px;">
+        <p class="dist-read"><strong>Instruction-following retrieval.</strong> Under Promptriever, instruction negatives and query-irrelevant negatives exhibit substantial overlap, despite their different relevance to the original query. Our method more clearly separates these two document types while maintaining lower similarity for instruction negatives than for instruction positives. This suggests that the retriever better distinguishes instruction violations from query irrelevance, potentially explaining the observed improvements in instruction sensitivity.</p>
+        <p><strong>Standard retrieval.</strong> Under the original query, instruction positives and instruction negatives are both query-relevant. Our method brings the similarity distributions of these two document types closer together, suggesting that role-aware supervision better captures their shared query-level relevance.</p>
+        <p>Together, these patterns suggest that role-aware supervision helps distinguish instruction-specific relevance from query-level relevance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conclusion -->
+  <section class="sec" id="conclusion">
+    <div class="wrap"><div class="prose">
+      <h2>Takeaways</h2>
+      <p>Our work highlights the importance of objective-dependent relevance in instruction-following retrieval.</p>
+      <p>By explicitly exploiting the positive and negative supervision roles of the same document, role-aware multi-positive learning improves standard retrieval and instruction sensitivity while maintaining or improving instruction-following effectiveness, without increasing the number of training instances in our primary setting.</p>
+      <p><strong>How existing training documents are used can be as important as which documents are used.</strong></p>
+    </div></div>
+  </section>
+
+  <!-- Citation -->
+  <section class="sec" id="citation">
+    <div class="wrap">
+      <div class="citation-head"><h2>Cite</h2><button type="button" class="btn" id="copy-bib">Copy BibTeX</button></div>
+      <div class="citation-card">
+<pre id="bibtex">@unpublished{kim2026onedocument,
+  title     = {One Document, Two Roles: Role-Aware Multi-Positive
+               Learning for Instruction-Following Retrieval},
+  author    = {Kim, Hyewon and Song, Hyun-Je},
+  note      = {Research manuscript},
+  year      = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer><div class="wrap">One Document, Two Roles · 2026</div></footer>
+
+<script>
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const fmt = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+  const signed = d => (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1);
+
+  function renderTex(root) {
+    $$('[data-tex]', root || document).forEach(el => {
+      const tex = el.dataset.tex;
+      if (window.katex) {
+        try {
+          window.katex.render(tex, el, {
+            displayMode: el.dataset.display === '1', throwOnError: false, strict: 'ignore',
+            trust: ctx => ctx.command === '\\htmlClass'
+          });
+        } catch (e) { el.textContent = tex; }
+      } else {
+        el.textContent = tex;
+      }
+    });
+  }
+
+  function bindSeg(el, cb) {
+    const btns = $$('button', el);
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      cb(b.dataset.value);
+    }));
+  }
+
+  /* ---------- Hero figure ---------- */
+  const FIG_TEXT = {
+    ours: {
+      quote: '“one document, two\u00a0roles”',
+      caption: 'Ours. The electric SUV matches the query but violates the instruction, so it plays two roles: a positive for standard retrieval and a hard negative for instruction-following retrieval.'
+    },
+    prom: {
+      quote: '“one document, one\u00a0role”',
+      caption: 'Promptriever. The electric SUV is used only as a hard negative for instruction-following retrieval. Its positive role for the original query is not explicitly exploited.'
+    }
+  };
+  function drawArrows() {
+    const fig = $('#fig');
+    if (!fig) return;
+    const fr = fig.getBoundingClientRect();
+    const d3 = $('#doc3').getBoundingClientRect();
+    const sp = $('#slot-pos').getBoundingClientRect();
+    const sn = $('#slot-neg').getBoundingClientRect();
+    const r = $('#slot-neg .role-dot').offsetWidth / 2;
+    const cx = d3.left + d3.width / 2 - fr.left;
+    // Into the positive slot from below; the tip stops just under the + circle.
+    const y1 = d3.top - fr.top - 6;
+    const x2 = sp.left + sp.width / 2 - fr.left, y2 = sp.top + sp.height / 2 - fr.top + r + 9;
+    const m = (y1 + y2) / 2;
+    $('#arrow-pos').setAttribute('d', 'M' + cx + ',' + y1 + ' C' + cx + ',' + m + ' ' + x2 + ',' + m + ' ' + x2 + ',' + y2);
+    // Into the negative slot from the left; the tip stops just left of the − circle.
+    const y3 = d3.bottom - fr.top + 6;
+    const x4 = sn.left + sn.width / 2 - fr.left - r - 9, y4 = sn.top + sn.height / 2 - fr.top;
+    $('#arrow-neg').setAttribute('d', 'M' + cx + ',' + y3 + ' C' + cx + ',' + (y3 + (y4 - y3) * 0.75) + ' ' + (x4 - (x4 - cx) * 0.55) + ',' + y4 + ' ' + x4 + ',' + y4);
+  }
+  const narrowFig = window.matchMedia('(max-width: 560px)');
+  function layoutFig() {
+    const doc = $('#doc3'), side = $('#fig-side');
+    if (narrowFig.matches) { doc.style.left = ''; side.style.left = ''; return; }
+    const c = $('#fig-center').getBoundingClientRect();
+    const sp = $('#slot-pos').getBoundingClientRect(), sn = $('#slot-neg').getBoundingClientRect();
+    const posIF = $('.sets-if .set-pos').getBoundingClientRect();
+    const negHead = $('.sets-if .set-neg .set-head').getBoundingClientRect();
+    const w = doc.offsetWidth;
+    // Doc 3 drops between the instruction-following positive set and the negative-set label,
+    // as close as possible to straight below the positive slot.
+    const lo = posIF.right + 14, hi = Math.min(sn.left - 14, negHead.left - 10);
+    const want = sp.left + sp.width / 2 + 14;
+    let center = lo <= hi ? Math.min(hi, Math.max(lo, want)) : (lo + hi) / 2;
+    center = Math.max(w / 2, Math.min(c.width - w / 2, center - c.left));
+    doc.style.left = (center - w / 2) + 'px';
+    side.style.left = (center + w / 2 + 22) + 'px';
+    drawArrows();
+  }
+  function renderFig(mode, first) {
+    const fig = $('#fig');
+    fig.dataset.mode = mode;
+    $('#fig-quote').textContent = FIG_TEXT[mode].quote;
+    $('#demo-caption').textContent = FIG_TEXT[mode].caption;
+    if (!first && mode === 'ours') {
+      const dot = $('#slot-pos .role-dot');
+      dot.classList.remove('pop'); void dot.offsetWidth; dot.classList.add('pop');
+    }
+  }
+  bindSeg($('#seg-method'), v => { renderFig(v, false); layoutFig(); });
+  if (window.ResizeObserver) new ResizeObserver(layoutFig).observe($('#fig'));
+  else window.addEventListener('resize', layoutFig);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutFig);
+
+  /* ---------- Method toggle ---------- */
+  const SLOTS = {
+    joint: { std: ['pos', 'neg', 'neg', 'neg', 'neg'], if: ['pos', 'hneg', 'neg', 'neg', 'neg'] },
+    role:  { std: ['pos', 'hpos', 'neg', 'neg', 'neg'], if: ['pos', 'hneg', 'neg', 'neg', 'neg'] }
+  };
+  const SLOT_LABEL = { pos: 'positive', neg: 'negative', hpos: 'instruction negative used as a positive', hneg: 'instruction negative used as a negative' };
+  const METHOD_NOTES = {
+    joint: 'Joint training (Promptriever): the instruction negative appears only under the instruction-augmented query, as a hard negative.',
+    role: 'Role-aware training (ours): under the original query, one instruction negative is added as a second positive in place of a negative. The number of documents per query and the number of training instances remain unchanged.'
+  };
+  function fillSlots(el, list) {
+    el.innerHTML = '';
+    list.forEach(t => {
+      const s = document.createElement('span');
+      const isPos = t === 'pos' || t === 'hpos';
+      s.className = 'slot ' + (isPos ? 'pos' : 'neg') + (t[0] === 'h' ? ' h' : '');
+      s.setAttribute('role', 'img');
+      s.setAttribute('aria-label', SLOT_LABEL[t]);
+      s.innerHTML = '<span>' + (isPos ? '+' : '−') + '</span>';
+      el.appendChild(s);
+    });
+  }
+  function renderMethod(mode) {
+    $('#method-stage').dataset.mode = mode;
+    $('#eq-joint').hidden = mode !== 'joint';
+    $('#eq-role').hidden = mode !== 'role';
+    $('#eq-pq').hidden = mode !== 'role';
+    fillSlots($('#slots-std'), SLOTS[mode].std);
+    fillSlots($('#slots-if'), SLOTS[mode].if);
+    $('#method-note').textContent = METHOD_NOTES[mode];
+  }
+  bindSeg($('#seg-train'), renderMethod);
+
+  /* ---------- Bar chart ---------- */
+  class BarChart {
+    constructor(el) { this.el = el; this.rows = new Map(); }
+    update(data, scale) {
+      const span = (scale.max - scale.min) || 1;
+      const pct = x => (x - scale.min) / span * 100;
+      const keep = new Set(data.map(d => d.name));
+      for (const [k, row] of this.rows) if (!keep.has(k)) { row.remove(); this.rows.delete(k); }
+      data.forEach((d, i) => {
+        let row = this.rows.get(d.name);
+        if (!row) {
+          row = document.createElement('div');
+          row.className = 'bar-row kind-' + d.kind;
+          row.innerHTML = '<span class="bar-name"></span><span class="bar-track"><span class="bar-zero"></span><span class="bar-fill"></span><span class="bar-na">not reported</span></span><span class="bar-val"></span>';
+          const nm = $('.bar-name', row); nm.textContent = d.name; nm.title = d.name;
+          this.el.appendChild(row); this.rows.set(d.name, row);
+        }
+        row.style.order = i;
+        const fill = $('.bar-fill', row), zero = $('.bar-zero', row), na = $('.bar-na', row), val = $('.bar-val', row);
+        zero.style.left = pct(0) + '%';
+        zero.style.display = scale.min < 0 ? '' : 'none';
+        if (d.value == null) {
+          fill.style.width = '0'; na.style.display = ''; val.textContent = '–';
+        } else {
+          const a = pct(Math.min(0, d.value)), b = pct(Math.max(0, d.value));
+          fill.style.left = a + '%';
+          fill.style.width = Math.max(b - a, 0.4) + '%';
+          na.style.display = 'none';
+          val.textContent = fmt(d.value) + (d.sig ? '†' : '');
+        }
+      });
+    }
+  }
+
+  /* ---------- Text retrieval (Table 1) ---------- */
+  const TEXT_METRICS = [
+    { key: 'fir', group: 'if', bench: 'FollowIR', label: 'Score', title: 'FollowIR Score',
+      desc: 'Retrieval effectiveness on FollowIR, averaged over three collections.',
+      insight: 'Our method achieves a slight improvement over Promptriever (26.8 → 27.0). GRIT achieves the highest score on this metric.' },
+    { key: 'pmrr', group: 'if', bench: 'FollowIR', label: 'p-MRR', title: 'FollowIR p-MRR',
+      desc: 'Instruction sensitivity: whether rankings shift correctly when the instruction changes. Above zero means the model follows the change.',
+      insight: 'Our method achieves the highest p-MRR among the evaluated models, improving from 9.2 to 11.2.' },
+    { key: 'isn', group: 'if', bench: 'InfoSearch', label: 'nDCG@10', title: 'InfoSearch nDCG@10',
+      desc: 'Retrieval effectiveness on InfoSearch, on the Keyword and Audience dimensions (the instruction types seen in training).',
+      insight: 'Our method improves instruction-following retrieval effectiveness from 62.3 to 65.2.' },
+    { key: 'wise', group: 'if', bench: 'InfoSearch', label: 'WISE', title: 'InfoSearch WISE',
+      desc: 'Instruction sensitivity on InfoSearch, an improved version of p-MRR.',
+      insight: 'Our method substantially improves instruction sensitivity, increasing WISE from −9.1 to 10.8, the highest among the evaluated models.' },
+    { key: 'irn', group: 'if', bench: 'InstructIR', label: 'nDCG@10', title: 'InstructIR nDCG@10',
+      desc: 'Retrieval effectiveness on the paraphrased-instruction subset of InstructIR.',
+      insight: 'Our method achieves a slight improvement over Promptriever (88.9 → 89.0).' },
+    { key: 'rob', group: 'if', bench: 'InstructIR', label: 'Robustness@10', title: 'InstructIR Robustness@10',
+      desc: 'Retrieval robustness on the paraphrased-instruction subset of InstructIR.',
+      insight: 'Robustness remains comparable to Promptriever, increasing slightly from 82.9 to 83.2.' },
+    { key: 'msm', group: 'std', bench: 'MS MARCO', label: 'Score', title: 'MS MARCO Score',
+      desc: 'Standard retrieval: the average of MRR@10 on the MS MARCO dev set and nDCG@10 on TREC DL’19 and DL’20.',
+      insight: 'Promptriever underperforms RepLLaMA-DM (60.5 vs. 61.4). Our method improves standard retrieval, achieving the highest MS MARCO score of 61.9.' },
+    { key: 'beir', group: 'std', bench: 'BEIR', label: 'nDCG@10', title: 'BEIR nDCG@10',
+      desc: 'Zero-shot standard retrieval on BEIR, out of domain.',
+      insight: 'Our method improves out-of-domain standard retrieval over Promptriever (54.2 → 54.6).' }
+  ];
+  const TEXT_ROWS = [
+    { name: 'BM25', kind: 'other', v: [13.2, -2.1, 54.4, -22.5, 61.6, 41.1, 39.0, 40.9] },
+    { name: 'E5-Mistral', kind: 'other', v: [23.1, -3.5, 71.4, -25.9, 86.3, 80.0, 60.8, 59.0] },
+    { name: 'GRIT', kind: 'other', v: [28.6, -1.7, 68.1, 1.7, 85.1, 78.7, 59.0, 59.2] },
+    { name: 'InF-Embed 7B', kind: 'other', v: [20.8, 3.2, 76.6, 10.4, 77.2, 62.7, 53.4, 37.0] },
+    { name: 'DualView', kind: 'other', v: [21.4, 8.3, null, null, null, null, null, null] },
+    { name: 'RepLLaMA', kind: 'other', v: [22.8, -2.5, 32.5, -27.8, 72.7, 62.0, 60.1, 54.5] },
+    { name: 'RepLLaMA-DM', kind: 'other', v: [24.1, -2.8, 33.2, -20.2, 79.0, 72.5, 61.4, 54.9] },
+    { name: 'Promptriever', kind: 'base', v: [26.8, 9.2, 62.3, -9.1, 88.9, 82.9, 60.5, 54.2] },
+    { name: 'Ours', kind: 'ours', v: [27.0, 11.2, 65.2, 10.8, 89.0, 83.2, 61.9, 54.6], sig: [0, 1, 1, 1, 0, 0, 1, 0] }
+  ];
+  const textState = { metric: 'pmrr', sorted: true };
+  const textChart = new BarChart($('#text-chart'));
+
+  (function buildTextChips() {
+    const groups = [['if', 'Instruction following'], ['std', 'Standard retrieval']];
+    const host = $('#text-chips');
+    groups.forEach(([g, label]) => {
+      const wrap = document.createElement('div'); wrap.className = 'chip-group';
+      wrap.innerHTML = '<span class="chip-group-label">' + label + '</span><div class="chips" role="group" aria-label="' + label + ' metrics"></div>';
+      const chips = $('.chips', wrap);
+      TEXT_METRICS.filter(m => m.group === g).forEach(m => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.dataset.value = m.key;
+        b.textContent = m.title;
+        b.setAttribute('aria-pressed', String(m.key === textState.metric));
+        b.addEventListener('click', () => {
+          $$('.chip', host).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          textState.metric = m.key; renderText();
+        });
+        chips.appendChild(b);
+      });
+      host.appendChild(wrap);
+    });
+  })();
+
+  function renderText() {
+    const mi = TEXT_METRICS.findIndex(m => m.key === textState.metric);
+    const m = TEXT_METRICS[mi];
+    const vals = TEXT_ROWS.map(r => r.v[mi]).filter(v => v != null);
+    const scale = { min: Math.min(0, ...vals), max: Math.max(0, ...vals) };
+    let data = TEXT_ROWS.map(r => ({ name: r.name, kind: r.kind, value: r.v[mi], sig: r.sig ? r.sig[mi] : 0 }));
+    if (textState.sorted) {
+      data = data.slice().sort((a, b) => (b.value == null ? -Infinity : b.value) - (a.value == null ? -Infinity : a.value));
+    }
+    textChart.update(data, scale);
+    $('#text-title').textContent = m.title;
+    $('#text-insight').textContent = m.insight;
+    $('#text-desc').textContent = m.desc;
+    $('#text-sort').textContent = textState.sorted ? 'Show in paper order' : 'Sort by score';
+  }
+  $('#text-sort').addEventListener('click', () => { textState.sorted = !textState.sorted; renderText(); });
+
+  (function buildTextTable() {
+    const t = $('#text-table');
+    const benches = [];
+    TEXT_METRICS.forEach(m => {
+      const last = benches[benches.length - 1];
+      if (last && last.name === m.bench) last.n++; else benches.push({ name: m.bench, n: 1 });
+    });
+    let h = '<thead><tr><th rowspan="2">Method</th>' + benches.map(b => '<th class="grp" colspan="' + b.n + '">' + b.name + '</th>').join('') + '</tr>';
+    h += '<tr>' + TEXT_METRICS.map(m => '<th>' + m.label + '</th>').join('') + '</tr></thead><tbody>';
+    const best = TEXT_METRICS.map((m, i) => Math.max(...TEXT_ROWS.map(r => r.v[i]).filter(v => v != null)));
+    TEXT_ROWS.forEach(r => {
+      h += '<tr class="' + (r.kind === 'ours' ? 'ours' : '') + '"><td>' + r.name + '</td>';
+      r.v.forEach((v, i) => {
+        if (v == null) { h += '<td>–</td>'; return; }
+        const s = fmt(v) + (r.sig && r.sig[i] ? '†' : '');
+        h += '<td>' + (v === best[i] ? '<strong>' + s + '</strong>' : s) + '</td>';
+      });
+      h += '</tr>';
+    });
+    t.innerHTML = h + '</tbody>';
+  })();
+
+  /* ---------- Table retrieval (Table 2) ---------- */
+  const DOMAINS = [
+    { name: 'WQT', note: { zs: '', ft: 'in domain' } },
+    { name: 'WTR', note: { zs: '', ft: 'out of domain' } },
+    { name: 'TArX', note: { zs: '', ft: 'out of domain' } },
+    { name: 'IndusTR', note: { zs: '', ft: 'out of domain' } }
+  ];
+  // per row: 12 values = 4 domains x [nDCG Q, nDCG +I, IRS]
+  const TBL = {
+    zs: [
+      { name: 'BM25', kind: 'other', v: [65.3, 30.3, -1.7, 52.5, 12.2, 2.5, 60.7, 44.4, 5.7, 62.7, 36.9, 8.3] },
+      { name: 'E5-Mistral', kind: 'other', v: [76.2, 58.6, 6.2, 87.2, 69.3, 9.0, 87.4, 68.0, 14.1, 74.3, 57.1, 17.1] },
+      { name: 'GRIT', kind: 'other', v: [76.3, 58.0, 6.7, 86.0, 66.7, 10.7, 85.5, 69.5, 14.7, 77.3, 60.3, 19.3] },
+      { name: 'InF-Embed 7B', kind: 'other', v: [71.2, 50.8, 9.0, 61.9, 51.1, 8.9, 66.1, 60.0, 18.7, 65.6, 54.6, 15.8] },
+      { name: 'Table-DPR', kind: 'other', v: [77.0, 54.2, -1.6, 53.3, 20.0, -9.1, 73.2, 51.4, -2.5, 70.6, 45.6, -5.6] },
+      { name: 'Birdie', kind: 'other', v: [79.3, 63.1, 2.1, 74.2, 57.3, 1.5, 67.2, 55.6, 2.8, 64.1, 49.6, 2.3] },
+      { name: 'RepLLaMA', kind: 'other', v: [74.8, 46.1, 0.2, 78.2, 48.7, 1.4, 83.5, 58.3, 7.0, 68.3, 47.8, 10.0] },
+      { name: 'RepLLaMA-DM', kind: 'other', v: [75.2, 46.9, 0.6, 80.4, 52.9, 3.8, 84.6, 59.5, 7.7, 68.5, 45.3, 7.1] },
+      { name: 'Promptriever', kind: 'base', v: [75.1, 68.5, 18.4, 78.2, 76.3, 25.7, 83.1, 76.6, 29.4, 66.7, 71.8, 34.0] },
+      { name: 'Ours', kind: 'ours', v: [75.8, 69.2, 20.2, 81.6, 78.1, 26.8, 85.1, 77.4, 30.7, 69.2, 72.2, 36.7],
+        sig: [0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1] }
+    ],
+    ft: [
+      { name: 'RepLLaMA', kind: 'other', v: [69.8, 29.8, -5.0, 73.6, 29.2, -0.2, 48.3, 41.8, 5.4, 48.0, 21.7, 3.2] },
+      { name: 'RepLLaMA-DM', kind: 'other', v: [69.9, 35.1, -2.7, 82.2, 38.8, -3.2, 66.2, 51.5, 7.3, 62.9, 36.2, 6.6] },
+      { name: 'Promptriever', kind: 'base', v: [68.0, 59.9, 19.4, 68.9, 74.7, 25.0, 64.3, 66.9, 25.0, 62.7, 64.2, 30.3] },
+      { name: 'Ours (2 pos.)', kind: 'ours', v: [71.7, 62.9, 23.5, 80.1, 75.9, 26.3, 71.1, 66.2, 24.7, 64.3, 64.4, 30.6],
+        sig: [1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0] },
+      { name: 'Ours (4 pos.)', kind: 'ours2', v: [71.9, 61.4, 20.1, 81.0, 75.7, 25.4, 72.4, 67.3, 25.3, 65.0, 64.4, 30.8],
+        sig: [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0] }
+    ]
+  };
+  const TBL_DESC = [
+    'nDCG@10 with the query alone, i.e., standard retrieval.',
+    'nDCG@10 with the query and the instruction, i.e., instruction-following retrieval.',
+    'Instruction Responsiveness Score (IRS): how strongly rankings respond to the instruction.'
+  ];
+  const tblState = { setting: 'zs', metric: 2 };
+  const panels = DOMAINS.map(d => {
+    const el = document.createElement('div');
+    el.innerHTML = '<div class="panel-head"><span class="panel-name"></span><span class="panel-delta"></span></div><div class="bars"></div>';
+    $('#table-panels').appendChild(el);
+    return { el, chart: new BarChart($('.bars', el)) };
+  });
+  function renderTable() {
+    const rows = TBL[tblState.setting], m = tblState.metric;
+    const all = [];
+    rows.forEach(r => DOMAINS.forEach((_, di) => all.push(r.v[di * 3 + m])));
+    const scale = { min: Math.min(0, ...all), max: Math.max(0, ...all) };
+    const base = rows.find(r => r.kind === 'base'), ours = rows.find(r => r.kind === 'ours');
+    DOMAINS.forEach((d, di) => {
+      const idx = di * 3 + m;
+      const data = rows.map(r => ({ name: r.name, kind: r.kind, value: r.v[idx], sig: r.sig ? r.sig[idx] : 0 }))
+        .sort((a, b) => b.value - a.value);
+      panels[di].chart.update(data, scale);
+      const note = d.note[tblState.setting];
+      $('.panel-name', panels[di].el).innerHTML = d.name + (note ? '<small>' + note + '</small>' : '');
+      const delta = ours.v[idx] - base.v[idx];
+      $('.panel-delta', panels[di].el).innerHTML = 'Ours − Promptriever: <b class="' + (delta < 0 ? 'down' : '') + '">' + signed(delta) + (ours.sig[idx] ? '†' : '') + '</b>';
+    });
+    $('#table-desc').textContent = TBL_DESC[m] + (tblState.setting === 'ft' ? ' The delta uses the two-positive variant.' : '');
+  }
+  bindSeg($('#seg-setting'), v => { tblState.setting = v; renderTable(); });
+  bindSeg($('#seg-tmetric'), v => { tblState.metric = Number(v); renderTable(); });
+
+  /* ---------- Ablation (Table 4) ---------- */
+  const ABL_METRICS = ['FollowIR Score', 'FollowIR p-MRR', 'MS MARCO Score', 'BEIR nDCG@10'];
+  const ABL = {
+    '00': { name: 'Neither role', note: 'Instruction negatives are left out of both objectives.', v: [26.1, 6.3, 60.8, 54.3] },
+    '01': { name: 'Negative role only (Promptriever)', note: 'Instruction negatives act only as hard negatives under the instruction. Instruction-following performance improves relative to neither role, but standard retrieval does not.', v: [26.8, 9.2, 60.5, 54.2] },
+    '10': { name: 'Positive role only', note: 'Instruction negatives act only as extra positives under the query. Standard retrieval improves, but instruction following drops below the no-role baseline.', v: [25.1, 4.4, 61.2, 54.6] },
+    '11': { name: 'Both roles (ours)', note: 'Combining both roles achieves the highest FollowIR and MS MARCO scores among the ablation variants while retaining the BEIR improvement.', v: [27.0, 11.2, 61.9, 54.6] }
+  };
+  const readouts = ABL_METRICS.map((name, mi) => {
+    const el = document.createElement('div');
+    el.className = 'readout';
+    const vals = Object.values(ABL).map(a => a.v[mi]);
+    const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.12 || 1;
+    const pos = x => (x - (lo - pad)) / ((hi + pad) - (lo - pad)) * 100;
+    let dots = '';
+    Object.entries(ABL).forEach(([k, a]) => {
+      dots += '<span class="dot" data-k="' + k + '" style="left:' + pos(a.v[mi]) + '%" title="' + a.name + ': ' + a.v[mi].toFixed(1) + '"></span>';
+    });
+    el.innerHTML = '<div class="readout-name">' + name + '</div><div class="readout-val"></div><div class="readout-delta"></div><div class="dots" aria-hidden="true">' + dots + '</div>';
+    $('#readouts').appendChild(el);
+    return el;
+  });
+  function renderAbl() {
+    const pos = $('#sw-pos').getAttribute('aria-checked') === 'true';
+    const neg = $('#sw-neg').getAttribute('aria-checked') === 'true';
+    const key = (pos ? '1' : '0') + (neg ? '1' : '0');
+    const a = ABL[key], ref = ABL['00'];
+    $('#variant-name').textContent = a.name;
+    $('#variant-note').textContent = a.note;
+    readouts.forEach((el, mi) => {
+      $('.readout-val', el).textContent = a.v[mi].toFixed(1);
+      const d = $('.readout-delta', el);
+      if (key === '00') { d.textContent = 'reference'; d.className = 'readout-delta'; }
+      else {
+        const diff = a.v[mi] - ref.v[mi];
+        d.textContent = signed(diff) + ' vs. neither role';
+        d.className = 'readout-delta ' + (diff > 0.05 ? 'up' : diff < -0.05 ? 'down' : '');
+      }
+      $$('.dot', el).forEach(dot => dot.classList.toggle('cur', dot.dataset.k === key));
+    });
+  }
+  $$('.switch').forEach(sw => sw.addEventListener('click', () => {
+    sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true'));
+    renderAbl();
+  }));
+
+  /* ---------- Similarity distributions (Figure 2) ---------- */
+  // DIST[Promptriever, Ours][qi = query + instruction, q = query only][g = instruction positive, o = instruction negative, r = query-irrelevant negative]
+  // kde: density on a grid from 0.2 in steps of 0.005, drawn between lo and hi; hist: [x0, x1, density]
+  const DIST = [{"qi":{"g":{"mu":0.691,"lo":0.482,"hi":0.818,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.02,0.03,0.04,0.06,0.09,0.12,0.16,0.19,0.23,0.26,0.29,0.32,0.35,0.38,0.42,0.47,0.54,0.64,0.75,0.88,1.03,1.2,1.38,1.6,1.85,2.14,2.47,2.82,3.19,3.55,3.88,4.17,4.41,4.6,4.75,4.88,5.02,5.18,5.38,5.6,5.86,6.11,6.34,6.51,6.6,6.58,6.44,6.21,5.9,5.54,5.19,4.86,4.59,4.37,4.2,4.06,3.92,3.75,3.56,3.32,3.05,2.76,2.46,2.17,1.9,1.65,1.41,1.2,1.0,0.82,0.65,0.51,0.38,0.27,0.19,0.12],"hist":[[0.521,0.534,1.12],[0.559,0.572,0.54],[0.572,0.576,1.12],[0.576,0.583,1.27],[0.583,0.596,2.3],[0.609,0.613,3.13],[0.613,0.62,3.23],[0.62,0.632,5.24],[0.632,0.646,6.95],[0.646,0.669,3.47],[0.669,0.684,7.53],[0.684,0.694,3.47],[0.694,0.708,12.18],[0.708,0.721,6.95],[0.721,0.732,2.89],[0.732,0.744,1.76],[0.744,0.758,5.77],[0.758,0.77,5.24],[0.77,0.783,3.47],[0.783,0.793,0.54],[0.793,0.8,1.91],[0.8,0.819,1.76]]},"o":{"mu":0.523,"lo":0.336,"hi":0.675,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.01,0.02,0.03,0.04,0.06,0.08,0.11,0.14,0.17,0.2,0.24,0.28,0.31,0.36,0.4,0.45,0.51,0.59,0.68,0.78,0.9,1.04,1.2,1.37,1.55,1.75,1.94,2.14,2.34,2.53,2.7,2.85,2.98,3.09,3.17,3.25,3.34,3.45,3.61,3.84,4.15,4.52,4.96,5.42,5.88,6.29,6.61,6.83,6.93,6.9,6.76,6.54,6.25,5.92,5.59,5.25,4.93,4.63,4.34,4.06,3.79,3.52,3.26,2.99,2.73,2.47,2.22,1.98,1.75,1.53,1.32,1.13,0.94,0.77,0.62,0.49,0.37,0.27,0.19,0.13,0.09,0.06,0.04,0.02,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.337,0.344,0.73],[0.344,0.351,0.56],[0.363,0.374,0.54],[0.374,0.387,0.69],[0.399,0.412,2.3],[0.412,0.423,0.54],[0.423,0.427,3.57],[0.427,0.436,3.47],[0.436,0.447,1.71],[0.447,0.46,4.06],[0.46,0.472,4.65],[0.472,0.486,2.3],[0.486,0.49,1.12],[0.49,0.497,1.22],[0.497,0.51,4.65],[0.51,0.521,8.17],[0.521,0.526,11.25],[0.526,0.535,11.06],[0.535,0.541,6.41],[0.541,0.547,6.61],[0.547,0.552,5.77],[0.552,0.561,6.02],[0.561,0.572,4.65],[0.572,0.582,4.06],[0.582,0.596,4.65],[0.596,0.603,2.89],[0.603,0.609,3.08],[0.609,0.614,2.3],[0.614,0.621,2.5],[0.621,0.627,1.76],[0.627,0.632,1.91],[0.632,0.639,1.12],[0.639,0.645,1.32],[0.645,0.658,1.12]]},"r":{"mu":0.492,"lo":0.336,"hi":0.713,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.01,0.02,0.03,0.05,0.07,0.1,0.15,0.21,0.28,0.37,0.48,0.6,0.73,0.87,1.02,1.17,1.32,1.47,1.61,1.76,1.91,2.07,2.23,2.4,2.57,2.75,2.94,3.13,3.32,3.51,3.7,3.89,4.08,4.27,4.47,4.67,4.86,5.05,5.23,5.38,5.5,5.59,5.64,5.64,5.61,5.54,5.44,5.3,5.14,4.96,4.76,4.54,4.32,4.08,3.83,3.59,3.34,3.1,2.86,2.64,2.43,2.24,2.07,1.92,1.78,1.65,1.52,1.41,1.29,1.17,1.05,0.93,0.81,0.7,0.59,0.49,0.41,0.33,0.26,0.21,0.16,0.12,0.09,0.06,0.05,0.03,0.02,0.01,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.337,0.343,0.71],[0.343,0.348,0.78],[0.348,0.357,1.12],[0.357,0.361,1.27],[0.361,0.375,2.3],[0.375,0.385,0.69],[0.385,0.399,2.89],[0.399,0.41,1.71],[0.41,0.423,3.47],[0.423,0.437,4.65],[0.437,0.447,3.47],[0.447,0.46,4.06],[0.46,0.468,5.24],[0.468,0.472,5.48],[0.472,0.485,6.41],[0.485,0.49,6.95],[0.49,0.495,7.24],[0.495,0.499,6.95],[0.499,0.51,5.77],[0.51,0.521,4.65],[0.521,0.526,7.19],[0.526,0.534,6.95],[0.534,0.545,2.3],[0.545,0.559,5.24],[0.559,0.571,2.3],[0.571,0.585,2.89],[0.585,0.596,0.54],[0.596,0.602,2.3],[0.602,0.609,2.64],[0.609,0.621,1.12],[0.621,0.634,1.76],[0.634,0.646,0.54],[0.658,0.662,0.69],[0.662,0.669,0.54]]}},"q":{"g":{"mu":0.533,"lo":0.384,"hi":0.749,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.01,0.02,0.04,0.07,0.12,0.18,0.27,0.39,0.56,0.76,1.02,1.32,1.67,2.05,2.46,2.88,3.29,3.69,4.06,4.39,4.68,4.93,5.14,5.29,5.39,5.43,5.41,5.34,5.23,5.08,4.93,4.79,4.69,4.63,4.62,4.66,4.75,4.86,4.99,5.12,5.23,5.3,5.33,5.31,5.22,5.08,4.87,4.61,4.3,3.95,3.57,3.18,2.77,2.37,1.98,1.62,1.29,0.99,0.74,0.54,0.38,0.25,0.17,0.1,0.07,0.04,0.03,0.03,0.03,0.04,0.06,0.07,0.09,0.11,0.12,0.13,0.13,0.12,0.11,0.1,0.08,0.06,0.05,0.03,0.02,0.01,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.412,0.424,0.59],[0.424,0.437,1.22],[0.437,0.443,3.08],[0.443,0.448,3.52],[0.448,0.455,5.58],[0.455,0.461,5.87],[0.461,0.465,4.8],[0.465,0.469,4.94],[0.469,0.482,4.36],[0.482,0.496,7.44],[0.496,0.51,6.17],[0.51,0.519,5.58],[0.519,0.528,3.08],[0.528,0.533,3.92],[0.533,0.541,3.72],[0.541,0.552,4.36],[0.552,0.564,6.8],[0.564,0.576,4.36],[0.576,0.582,7.44],[0.582,0.588,7.58],[0.588,0.6,5.58],[0.6,0.604,4.94],[0.604,0.611,5.09],[0.611,0.616,3.08],[0.616,0.621,3.77],[0.621,0.628,2.79],[0.628,0.634,2.45],[0.634,0.639,1.76],[0.639,0.645,1.47],[0.738,0.75,0.59]]},"o":{"mu":0.552,"lo":0.356,"hi":0.694,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.02,0.03,0.05,0.08,0.11,0.14,0.17,0.2,0.22,0.24,0.28,0.32,0.38,0.43,0.47,0.48,0.46,0.43,0.41,0.43,0.52,0.72,1.04,1.51,2.12,2.83,3.59,4.34,5.03,5.62,6.12,6.55,6.95,7.34,7.72,8.04,8.25,8.33,8.3,8.19,8.06,7.94,7.84,7.73,7.56,7.28,6.89,6.39,5.8,5.18,4.52,3.86,3.19,2.55,1.94,1.41,0.97,0.64,0.41,0.27,0.2,0.17,0.16,0.15,0.13,0.11,0.08,0.06,0.04,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.391,0.402,0.59],[0.426,0.437,1.22],[0.437,0.448,0.59],[0.472,0.483,0.59],[0.483,0.488,3.03],[0.488,0.495,2.45],[0.495,0.506,6.85],[0.506,0.519,8.07],[0.519,0.53,3.08],[0.53,0.542,11.79],[0.542,0.551,8.25],[0.551,0.565,8.66],[0.565,0.575,4.94],[0.575,0.588,11.21],[0.588,0.599,6.21],[0.599,0.604,4.94],[0.604,0.61,5.38],[0.61,0.614,4.6],[0.614,0.623,4.36],[0.623,0.627,1.81],[0.627,0.632,2.45],[0.669,0.679,0.59]]},"r":{"mu":0.412,"lo":0.296,"hi":0.706,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.02,0.04,0.07,0.13,0.22,0.35,0.5,0.69,0.89,1.09,1.28,1.45,1.59,1.73,1.87,2.06,2.3,2.63,3.04,3.53,4.05,4.59,5.11,5.61,6.08,6.55,7.03,7.51,7.99,8.43,8.76,8.92,8.89,8.67,8.31,7.85,7.36,6.87,6.37,5.87,5.34,4.78,4.2,3.61,3.03,2.5,2.03,1.65,1.35,1.11,0.93,0.79,0.65,0.52,0.4,0.29,0.2,0.13,0.08,0.04,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.296,0.309,1.22],[0.309,0.327,1.86],[0.327,0.332,2.01],[0.332,0.346,1.86],[0.346,0.356,1.22],[0.356,0.372,5.58],[0.372,0.378,4.94],[0.378,0.392,7.44],[0.392,0.401,6.85],[0.401,0.41,7.44],[0.41,0.426,13.65],[0.426,0.436,6.21],[0.436,0.443,7.73],[0.443,0.448,7.44],[0.448,0.461,6.85],[0.461,0.469,4.94],[0.469,0.475,4.21],[0.475,0.483,3.72],[0.483,0.496,1.22],[0.496,0.506,0.59],[0.506,0.519,1.22],[0.519,0.523,0.78],[0.523,0.53,0.64]]}}},{"qi":{"g":{"mu":0.663,"lo":0.508,"hi":0.793,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.02,0.03,0.05,0.08,0.12,0.17,0.23,0.32,0.43,0.58,0.76,0.97,1.19,1.41,1.63,1.85,2.09,2.39,2.75,3.2,3.71,4.27,4.83,5.37,5.86,6.28,6.65,6.97,7.27,7.54,7.8,8.03,8.21,8.31,8.31,8.2,7.98,7.67,7.26,6.78,6.23,5.66,5.07,4.48,3.91,3.37,2.84,2.35,1.89,1.48,1.14,0.87,0.68,0.54,0.45,0.37,0.31,0.25,0.19,0.14,0.1,0.06,0.04,0.02,0.01,0.0,0.0,0.0,0.0,0.0],"hist":[[0.535,0.549,0.45],[0.563,0.571,2.16],[0.571,0.582,2.01],[0.582,0.592,2.23],[0.592,0.606,1.41],[0.606,0.618,5.51],[0.618,0.623,5.99],[0.623,0.629,6.25],[0.629,0.634,6.03],[0.634,0.65,7.96],[0.65,0.662,6.48],[0.662,0.678,10.5],[0.678,0.688,7.44],[0.688,0.706,8.49],[0.706,0.714,4.47],[0.714,0.721,4.91],[0.721,0.73,3.8],[0.73,0.736,3.5],[0.736,0.746,2.31],[0.746,0.75,1.94],[0.764,0.772,0.67],[0.772,0.793,0.45]]},"o":{"mu":0.537,"lo":0.363,"hi":0.686,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.02,0.02,0.04,0.06,0.09,0.12,0.17,0.23,0.3,0.4,0.51,0.65,0.81,1.01,1.22,1.45,1.7,1.96,2.23,2.49,2.77,3.05,3.34,3.66,4.0,4.35,4.7,5.04,5.34,5.6,5.81,5.97,6.1,6.21,6.3,6.38,6.44,6.47,6.45,6.36,6.22,6.0,5.74,5.45,5.14,4.82,4.52,4.23,3.97,3.72,3.5,3.3,3.11,2.93,2.74,2.54,2.32,2.07,1.8,1.52,1.24,0.98,0.74,0.53,0.37,0.25,0.16,0.1,0.06,0.03,0.02,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.392,0.404,0.45],[0.419,0.43,1.41],[0.43,0.434,1.64],[0.434,0.448,0.97],[0.448,0.453,4.91],[0.453,0.463,4.47],[0.463,0.477,1.41],[0.477,0.481,4.91],[0.481,0.491,5.06],[0.491,0.505,6.48],[0.505,0.521,7.0],[0.521,0.535,3.94],[0.535,0.549,9.01],[0.549,0.563,6.48],[0.563,0.57,5.7],[0.57,0.577,5.51],[0.577,0.592,3.94],[0.592,0.598,4.24],[0.598,0.606,4.02],[0.606,0.62,2.46],[0.62,0.65,2.98],[0.65,0.662,0.45]]},"r":{"mu":0.45,"lo":0.231,"hi":0.713,"kde":[0.04,0.06,0.07,0.09,0.11,0.12,0.15,0.17,0.19,0.22,0.26,0.29,0.34,0.39,0.45,0.51,0.58,0.65,0.74,0.83,0.92,1.03,1.15,1.28,1.42,1.58,1.74,1.91,2.08,2.24,2.4,2.54,2.67,2.79,2.89,2.98,3.05,3.13,3.21,3.29,3.38,3.5,3.63,3.79,3.97,4.17,4.38,4.61,4.82,5.02,5.19,5.32,5.39,5.4,5.35,5.24,5.08,4.88,4.64,4.4,4.15,3.9,3.68,3.48,3.3,3.15,3.03,2.91,2.81,2.71,2.6,2.48,2.34,2.19,2.02,1.83,1.64,1.44,1.24,1.05,0.87,0.71,0.57,0.44,0.35,0.27,0.21,0.17,0.14,0.13,0.12,0.12,0.12,0.12,0.12,0.11,0.11,0.1,0.09,0.08,0.07,0.06,0.05,0.04,0.03,0.02,0.01,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.231,0.25,0.45],[0.276,0.285,0.63],[0.285,0.29,0.74],[0.29,0.304,0.97],[0.304,0.318,1.41],[0.334,0.346,2.46],[0.346,0.363,3.94],[0.363,0.376,2.46],[0.376,0.392,3.5],[0.392,0.404,2.46],[0.404,0.42,4.47],[0.42,0.433,1.94],[0.433,0.448,3.94],[0.448,0.463,9.01],[0.463,0.478,7.0],[0.478,0.492,5.14],[0.492,0.497,3.94],[0.497,0.507,4.32],[0.507,0.521,2.46],[0.521,0.533,0.97],[0.533,0.538,5.43],[0.538,0.549,4.99],[0.549,0.563,1.41],[0.563,0.577,3.5],[0.577,0.582,1.94],[0.582,0.592,1.41],[0.664,0.67,0.74],[0.67,0.676,0.52],[0.692,0.697,0.15]]}},"q":{"g":{"mu":0.37,"lo":0.304,"hi":0.683,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.09,0.24,0.55,1.1,1.94,3.09,4.5,6.02,7.54,8.96,10.26,11.46,12.56,13.5,14.22,14.63,14.64,14.11,12.97,11.25,9.18,7.11,5.31,3.9,2.86,2.1,1.54,1.12,0.81,0.56,0.36,0.21,0.11,0.05,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.01,0.03,0.06,0.1,0.14,0.17,0.17,0.14,0.1,0.06,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.32,0.326,4.23],[0.326,0.332,3.49],[0.332,0.348,10.62],[0.348,0.352,9.73],[0.352,0.363,15.97],[0.363,0.368,16.64],[0.368,0.379,15.38],[0.379,0.386,18.5],[0.386,0.393,17.75],[0.393,0.406,4.68],[0.406,0.411,2.9],[0.411,0.419,4.16],[0.419,0.428,0.59],[0.428,0.441,1.19],[0.673,0.683,0.59]]},"o":{"mu":0.378,"lo":0.283,"hi":0.672,"kde":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.06,0.13,0.23,0.35,0.48,0.63,0.87,1.28,1.95,2.92,4.25,6.01,8.2,10.69,13.18,15.3,16.78,17.48,17.36,16.45,14.83,12.68,10.25,7.83,5.69,3.98,2.75,1.93,1.4,1.03,0.74,0.48,0.27,0.13,0.05,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.07,0.12,0.18,0.22,0.22,0.18,0.13,0.07,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.31,0.32,1.19],[0.332,0.337,3.34],[0.337,0.343,3.79],[0.343,0.356,4.68],[0.356,0.368,17.16],[0.368,0.381,20.72],[0.381,0.393,19.54],[0.393,0.406,11.81],[0.406,0.411,2.9],[0.411,0.419,4.68],[0.419,0.428,0.59],[0.428,0.441,1.71],[0.648,0.659,0.59]]},"r":{"mu":0.31,"lo":0.209,"hi":0.681,"kde":[0.13,0.2,0.3,0.43,0.62,0.89,1.23,1.67,2.17,2.73,3.34,3.99,4.69,5.41,6.13,6.79,7.35,7.83,8.27,8.71,9.2,9.69,10.12,10.37,10.37,10.11,9.6,8.92,8.11,7.23,6.31,5.4,4.52,3.71,2.98,2.34,1.81,1.38,1.04,0.78,0.58,0.42,0.29,0.19,0.12,0.07,0.03,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.02,0.03,0.06,0.09,0.12,0.15,0.16,0.16,0.14,0.11,0.08,0.05,0.03,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"hist":[[0.211,0.224,0.63],[0.235,0.241,2.3],[0.241,0.247,2.82],[0.247,0.252,3.49],[0.252,0.258,4.16],[0.258,0.263,4.61],[0.263,0.271,4.08],[0.271,0.285,9.43],[0.285,0.291,8.54],[0.291,0.297,8.84],[0.297,0.307,7.13],[0.307,0.321,14.19],[0.321,0.332,11.22],[0.332,0.337,9.14],[0.337,0.343,9.51],[0.343,0.351,8.02],[0.351,0.357,5.87],[0.357,0.365,3.86],[0.365,0.37,3.49],[0.37,0.381,2.15],[0.381,0.39,0.59],[0.39,0.397,0.89],[0.397,0.401,0.67],[0.401,0.409,0.59],[0.527,0.538,0.59]]}}}];
+  // Shared axis ranges for comparison.
+  const DAXES = [{"xmin": 0.2, "xmax": 0.85, "xticks": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], "rows": {"qi": {"ymax": 22.5, "yticks": [0, 5, 10, 15, 20]}, "q": {"ymax": 22.5, "yticks": [0, 5, 10, 15, 20]}}}, {"xmin": 0.2, "xmax": 0.85, "xticks": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], "rows": {"qi": {"ymax": 22.5, "yticks": [0, 5, 10, 15, 20]}, "q": {"ymax": 22.5, "yticks": [0, 5, 10, 15, 20]}}}];
+  const DG0 = 0.2, DGS = 0.005, SER = ['g', 'o', 'r'], ROWS = ['qi', 'q'];
+  const ROWNAME = { qi: 'Query + instruction', q: 'Query only' };
+  const VCAP = [['Promptriever', 'Negative role only'], ['Ours', 'Both roles']];
+  const SNAMES = { g: 'instruction positives', o: 'instruction negatives', r: 'query-irrelevant negatives' };
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const kdeAt = (s, x) => {
+    const i = (x - DG0) / DGS, i0 = Math.max(0, Math.min(s.kde.length - 2, Math.floor(i))), f = i - i0;
+    return s.kde[i0] * (1 - f) + s.kde[i0 + 1] * f;
+  };
+  function kdePath(s, sx, sy) {
+    const pts = [[s.lo, kdeAt(s, s.lo)]];
+    for (let i = 0; i < s.kde.length; i++) {
+      const x = DG0 + i * DGS;
+      if (x > s.lo && x < s.hi) pts.push([x, s.kde[i]]);
+    }
+    pts.push([s.hi, kdeAt(s, s.hi)]);
+    return 'M' + pts.map(p => sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join(' L');
+  }
+  const histPath = (s, sx, sy) => s.hist.map(([a, b, h]) =>
+    'M' + sx(a).toFixed(1) + ',' + sy(0).toFixed(1) + 'V' + sy(h).toFixed(1) + 'H' + sx(b).toFixed(1) + 'V' + sy(0).toFixed(1) + 'Z').join('');
+  const fmtTick = v => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+
+  function drawPanel(host, v, row) {
+    const W = Math.max(180, Math.round(host.clientWidth)), H = Math.round(W * 0.74);
+    const ax = DAXES[v], yr = ax.rows[row];
+    const m = { l: 42, r: 12, t: 22, b: 34 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const sx = x => m.l + (x - ax.xmin) / (ax.xmax - ax.xmin) * pw;
+    const sy = y => m.t + ph - y / yr.ymax * ph;
+    host.innerHTML = '';
+    const svg = mk('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+      'aria-label': VCAP[v][0] + ', ' + ROWNAME[row].toLowerCase() + ': mean cosine similarity ' +
+        SER.map(k => DIST[v][row][k].mu.toFixed(3) + ' for ' + SNAMES[k]).join(', ') + '.' }, host);
+    mk('text', { class: 'dt-title', x: m.l + pw / 2, y: 13, 'text-anchor': 'middle' }, svg).textContent = ROWNAME[row];
+    yr.yticks.forEach(t => {
+      mk('line', { class: 'dtickmark', x1: m.l - 3, x2: m.l, y1: sy(t), y2: sy(t) }, svg);
+      mk('text', { class: 'dt', x: m.l - 5, y: sy(t) + 3.5, 'text-anchor': 'end' }, svg).textContent = fmtTick(t);
+    });
+    ax.xticks.forEach(t => {
+      mk('line', { class: 'dtickmark', x1: sx(t), x2: sx(t), y1: m.t + ph, y2: m.t + ph + 3 }, svg);
+      mk('text', { class: 'dt', x: sx(t), y: m.t + ph + 14, 'text-anchor': 'middle' }, svg).textContent = t.toFixed(1);
+    });
+    mk('text', { class: 'dt', x: m.l + pw / 2, y: H - 4, 'text-anchor': 'middle' }, svg).textContent = 'Cosine similarity';
+    {
+      const yl = mk('text', { class: 'dt', x: 0, y: 0, 'text-anchor': 'middle', transform: 'translate(9,' + (m.t + ph / 2) + ') rotate(-90)' }, svg);
+      yl.textContent = 'Density';
+    }
+    SER.forEach(k => {
+      const s = DIST[v][row][k], g = mk('g', { class: 'dser dser-' + k }, svg);
+      mk('path', { class: 'dhist', d: histPath(s, sx, sy) }, g);
+      mk('path', { class: 'dkde', d: kdePath(s, sx, sy) }, g);
+      mk('line', { class: 'dmu', x1: sx(s.mu), x2: sx(s.mu), y1: sy(0), y2: m.t }, g);
+    });
+    mk('rect', { class: 'dframe', x: m.l, y: m.t, width: pw, height: ph }, svg);
+    // Means sit under the panel so they never cover the distributions.
+    const mus = document.createElement('div');
+    mus.className = 'dist-mus';
+    mus.style.paddingLeft = Math.max(0, m.l - 14) + 'px';
+    mus.setAttribute('aria-hidden', 'true');
+    mus.innerHTML = SER.map(k => '<span class="mu-' + k + '"><i class="sw sw-' + k + '"></i>μ ' + DIST[v][row][k].mu.toFixed(3) + '</span>').join('');
+    host.appendChild(mus);
+  }
+
+  const distCells = [];
+  function renderDist() {
+    const grid = $('#dist-grid');
+    if (!distCells.length) {
+      VCAP.forEach(([name, sub]) => {
+        const cap = document.createElement('p'); cap.className = 'dist-cap';
+        cap.innerHTML = name + (sub ? '<small>' + sub + '</small>' : '');
+        grid.appendChild(cap);
+      });
+      ROWS.forEach(row => [0, 1].forEach(v => {
+        const c = document.createElement('div'); c.className = 'dist-cell';
+        grid.appendChild(c); distCells.push({ el: c, v, row, w: 0 });
+      }));
+    }
+    distCells.forEach(c => {
+      const w = Math.round(c.el.clientWidth);
+      if (w && w !== c.w) { c.w = w; drawPanel(c.el, c.v, c.row); }
+    });
+  }
+  $$('.dist-key').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    $('#dist').classList.toggle('off-' + b.dataset.s, !on);
+  }));
+  if (window.ResizeObserver) new ResizeObserver(renderDist).observe($('#dist-grid'));
+  else window.addEventListener('resize', renderDist);
+
+  /* ---------- BibTeX copy ---------- */
+  $('#copy-bib').addEventListener('click', async () => {
+    const btn = $('#copy-bib');
+    try {
+      await navigator.clipboard.writeText($('#bibtex').textContent);
+      btn.textContent = 'Copied';
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents($('#bibtex'));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+    }
+    setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 1600);
+  });
+
+  /* ---------- active section in navigation ---------- */
+  const navLinks = $$('.toc a:not(.home)');
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  function updateNav(){
+    let current = -1;
+    sections.forEach((sec,i) => { if(sec.getBoundingClientRect().top < innerHeight * .35) current = i; });
+    navLinks.forEach((a,i) => { a.classList.toggle('on', i === current); if(i === current) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll',updateNav,{passive:true});
+  addEventListener('resize',updateNav,{passive:true});
+  updateNav();
+
+  /* ---------- Init ---------- */
+  function init() {
+    renderFig('ours', true);
+    layoutFig();
+    renderMethod('role');
+    renderText();
+    renderTable();
+    renderAbl();
+    renderDist();
+    renderTex();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

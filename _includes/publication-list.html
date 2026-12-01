@@ -1,9 +1,8 @@
 <style>
   h2.academic-heading { clear: both; margin: 2.5rem 0 1.25rem; padding-top: 1.75rem; border-top: 1px solid var(--global-divider-color, #ddd); font-weight: 700; }
-  .paper-row { display: flex; align-items: flex-start; gap: 1rem; margin: 1rem 0 1.6rem; }
+  .paper-row { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 1.6rem; }
   .paper-preview { width: 9rem; max-width: 34%; flex: none; }
-  .paper-preview .publication-badge { box-sizing: border-box; width: 100%; }
-  .paper-preview img { display: block; width: 100%; height: auto; margin-top: .35rem; border-radius: .3rem; }
+  .paper-preview img { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; padding: .45rem; background: #fff; border-radius: .3rem; }
   .paper-row p { margin: .25rem 0; }
 </style>
 {% assign publications_page = site.pages | where: 'permalink', '/publications/' | first %}
@@ -12,10 +11,11 @@
   {% assign papers = site.pages | where: 'publication_group', group | sort: 'publication_order' %}
   {% for paper in papers %}
     <article class="paper-row">
+      {% if paper.preview %}
       <div class="paper-preview">
-        {% include publication-badge.html label=paper.badge %}
-        {% if paper.preview %}<img src="{{ paper.preview | relative_url }}" alt="" width="240" height="104">{% endif %}
+        <img src="{{ paper.preview | relative_url }}" alt="" width="240" height="180">
       </div>
+      {% endif %}
       <div>
         <a href="{{ paper.url | relative_url }}"><strong>{{ paper.title | escape }}</strong></a>
         {% include publication-info.html paper=paper %}

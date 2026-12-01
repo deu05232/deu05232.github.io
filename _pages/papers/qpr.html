@@ -1,0 +1,1191 @@
+---
+# Standalone project page: rendered without the site layout.
+# The Publications/About panels read the fields below, and this page reuses them,
+# so edit title, badge, authors and links here only.
+layout: null
+title: Improving Instruction-Aware Retrieval with Query-Preserving Regularization
+permalink: /publications/query-preserving-regularization/
+publication_group: International
+publication_order: 2
+badge: ECIR 2026
+venue: In Proceedings of the 48th European Conference on Information Retrieval (ECIR 2026), pp. 172–187
+authors: Hyewon Kim and Hyun-Je Song
+affiliation: Division of Electronics and Information Engineering, Jeonbuk National University
+pdf: /assets/pdf/qpr.pdf
+doi: 10.1007/978-3-032-21300-6_11
+code: https://github.com/deu05232/Inst_IR_QPR
+preview: /assets/img/publication_preview/qpr.png
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.title | escape }} ({{ page.badge | escape }}). {{ page.authors | escape }}, Jeonbuk National University.">
+<style>body{margin:0} img{max-width:100%} [hidden]{display:none !important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+/* Shared research-page typography and navigation. Gold = query; blue = instruction. Model comparisons use blue (Promptriever) and green (QPR). */
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --sunk:#ECEFF3; --ink:#16202C; --ink-2:#465263; --ink-3:#6F7A8B;
+  --rule:#DCE1E8; --rule-2:#ECEFF3; --shadow:rgba(20,24,32,.08);
+  --accent:#2A47C2; --accent-soft:#E6EAFA; --ours-ink:#138468; --ours-soft:#E3F3ED; --ours-line:#B5DECF;
+  --q:#B07A00; --q-ink:#835900; --q-tint:#FAF0D6; --q-soft:#F1DDA8;
+  --i:#2C64A8; --i-ink:#28589A; --i-tint:#E3EBF6;
+  --c-ours:#138468; --c-base:#2A47C2; --ref:#8B95A3;
+  --f-display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Newsreader","Iowan Old Style",Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:16px; --measure:40rem; --wide:66rem; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151B; --surface:#181D25; --sunk:#212731; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+    --rule:#2B323D; --rule-2:#212731; --shadow:rgba(0,0,0,.35);
+    --accent:#8FA3FF; --accent-soft:rgba(143,163,255,.15); --ours-ink:#45C9A2; --ours-soft:rgba(69,201,162,.12); --ours-line:#355B50;
+    --q:#E0AC3A; --q-ink:#EDC166; --q-tint:#2A2314; --q-soft:#4A3C1C;
+    --i:#7AAAE3; --i-ink:#97BDEB; --i-tint:#172130;
+    --c-ours:#45C9A2; --c-base:#8FA3FF; --ref:#8C97A6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151B; --surface:#181D25; --sunk:#212731; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+  --rule:#2B323D; --rule-2:#212731; --shadow:rgba(0,0,0,.35);
+    --accent:#8FA3FF; --accent-soft:rgba(143,163,255,.15); --ours-ink:#45C9A2; --ours-soft:rgba(69,201,162,.12); --ours-line:#355B50;
+  --q:#E0AC3A; --q-ink:#EDC166; --q-tint:#2A2314; --q-soft:#4A3C1C;
+  --i:#7AAAE3; --i-ink:#97BDEB; --i-tint:#172130;
+  --c-ours:#45C9A2; --c-base:#8FA3FF; --ref:#8C97A6;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+a{color:var(--i-ink)}
+:focus-visible{outline:2px solid var(--i); outline-offset:2px; border-radius:4px}
+.wrap{max-width:1080px; margin:0 auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+.prose{max-width:68ch}
+.prose p{margin:0 0 1em}
+.m{font-family:var(--f-body); font-style:italic}
+sub,sup{font-size:.7em; line-height:0}
+
+/* thesis figure: same candidates D_q, scored by q alone vs by q' inside q+instruction */
+.th-lede{font-size:18px; line-height:1.6; color:var(--ink-2); max-width:74ch; margin:32px 0 16px}
+.th-lede strong{color:var(--ink); font-weight:600}
+.thesis{margin:0}
+.th-in{display:grid; gap:10px; padding:16px; border-bottom:1px solid var(--rule-2)}
+.th-in-row{display:grid; grid-template-columns:150px minmax(0,1fr); gap:12px; align-items:start}
+.th-tag{font:500 13.5px/1.3 var(--f-display); color:var(--ink-3); padding-top:6px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start; min-width:0}
+.chip-wrap{display:flex; flex-direction:column; gap:5px; flex:none}
+.chip{display:block; font:400 13.5px/1.45 var(--f-mono); padding:5px 9px; border-radius:6px; border-bottom:3px solid; color:var(--ink); white-space:nowrap}
+.chip.q{background:var(--q-tint); border-color:var(--q)}
+.chip.i{background:var(--i-tint); border-color:var(--i); flex:1 1 200px; min-width:0; overflow:hidden; text-overflow:ellipsis; transition:opacity .3s}
+.chip-lab{font:500 12px/1 var(--f-display); color:var(--q-ink); padding-left:2px}
+.thesis[data-focus="pr"] .th-row > :nth-child(3){background:var(--accent-soft); border-radius:5px; box-shadow:0 0 0 4px var(--accent-soft)}
+.thesis[data-focus="qpr"] .th-row > :nth-child(4){background:var(--ours-soft); border-radius:5px; box-shadow:0 0 0 4px var(--ours-soft)}
+.thesis[data-focus="pr"] .th-row > :nth-child(3){background:var(--i-tint); box-shadow:0 0 0 4px var(--i-tint)}
+.thesis .chip.i{white-space:normal; overflow:visible; text-overflow:clip}
+.thesis .chip.q{white-space:normal}
+.thesis .chip-wrap{min-width:0; max-width:100%}
+.th-focus-note{padding:10px 16px 14px; margin:0; font:400 14.5px/1.55 var(--f-display); color:var(--ink-2)}
+.cs-type{font:600 13px/1.4 var(--f-display); color:var(--ink-2); margin:0; padding:12px 16px; border-bottom:1px solid var(--rule-2)}
+.th-grid{padding:12px 16px 10px}
+.th-row{display:grid; grid-template-columns:150px repeat(3,minmax(0,1fr)); gap:0 20px; align-items:center; padding:5px 8px; margin:0 -8px; border-radius:6px}
+.th-row > *{min-width:0}
+.th-grp .grp{grid-column:3 / 5; font:600 12.5px/1.3 var(--f-display); color:var(--ink-2); padding-bottom:7px; border-bottom:1px solid var(--rule); text-align:center}
+.th-head{padding-bottom:9px; border-bottom:1px solid var(--rule-2); border-radius:0; margin-bottom:4px}
+.th-head .ch{display:flex; flex-direction:column; gap:3px}
+.th-head .h{font:600 13.5px/1.25 var(--f-display); display:flex; align-items:center; gap:7px}
+.th-head .p{font:italic 14px/1.3 var(--f-body); color:var(--ink-3)}
+.th-c0{font:500 13px/1.3 var(--f-display); color:var(--ink-3)}
+.swb{width:10px; height:10px; border-radius:2px; flex:none}
+.swb.ref{background:var(--ref)} .swb.pr{background:var(--c-base)} .swb.qpr{background:var(--c-ours)}
+.th-row.body:hover{background:var(--sunk)}
+.th-doc{display:flex; align-items:baseline; gap:8px; font:500 13px/1.25 var(--f-display); color:var(--ink-2)}
+.th-doc i.m{font-size:17px; color:var(--ink); font-weight:400}
+.th-doc .role{font-size:12px; font-weight:400; color:var(--ink-3)}
+.cell{display:flex; align-items:center; gap:8px}
+.htrack{position:relative; flex:1 1 auto; min-width:0; height:18px}
+.hb{position:absolute; left:0; top:3px; height:12px; width:0; border-radius:0 3px 3px 0; transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.hb.ref{background:var(--ref)} .hb.pr{background:var(--c-base)} .hb.qpr{background:var(--c-ours)}
+.ghost{position:absolute; left:0; top:0; height:18px; border:1.5px dashed var(--ink-3); border-left:0; border-radius:0 4px 4px 0; z-index:1; pointer-events:none}
+.hv{flex:none; width:34px; text-align:right; font:500 12.5px/1 var(--f-mono); font-variant-numeric:tabular-nums; color:var(--ink-2)}
+.th-foot{border-radius:0}
+.th-foot.first{margin-top:8px; border-top:1px solid var(--rule); padding-top:11px}
+.fv{font:600 14px/1.2 var(--f-mono); font-variant-numeric:tabular-nums; color:var(--ink)}
+.th-key{display:flex; flex-wrap:wrap; gap:6px 16px; padding:0 16px 14px; font:500 12.5px/1.3 var(--f-display); color:var(--ink-3)}
+.th-key .gh{display:inline-block; width:18px; height:11px; border:1.5px dashed var(--ink-3); border-left:0; border-radius:0 3px 3px 0; vertical-align:-1px; margin-right:6px}
+
+/* key numbers */
+.keys{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin-top:28px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.key{padding:16px 16px 16px 0; display:grid; gap:4px}
+.key + .key{padding-left:16px; border-left:1px solid var(--rule-2)}
+.key .v{font:600 28px/1 var(--f-mono); font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.key .d{font:600 13px/1 var(--f-mono); color:var(--ours-ink); margin-left:6px; letter-spacing:0}
+.key .l{font:500 13px/1.35 var(--f-display); color:var(--ink-3)}
+.keys-note{font:400 13px/1.4 var(--f-display); color:var(--ink-3); margin:10px 0 0}
+
+/* sections */
+.sec{padding-block:64px 8px}
+.eyebrow{font:600 12px/1 var(--f-display); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin:0 0 12px}
+h2{font-family:var(--f-display); font-stretch:106%; font-weight:700; font-size:clamp(1.55rem,2.6vw,2rem); line-height:1.15; letter-spacing:-.01em; margin:0 0 16px; text-wrap:balance}
+h3{font-family:var(--f-display); font-weight:650; font-size:18px; line-height:1.3; margin:0 0 8px; text-wrap:balance}
+.lede{font-size:18px; color:var(--ink-2)}
+.card{background:var(--surface); border:1px solid var(--rule); border-radius:var(--r)}
+.card-h{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-bottom:1px solid var(--rule-2)}
+.card-h .t{font:600 14px/1.3 var(--f-display)}
+.card-b{padding:18px 16px}
+.small{font:400 13.5px/1.5 var(--f-display); color:var(--ink-3)}
+
+/* controls */
+.ctl{display:inline-flex; flex-wrap:wrap; gap:2px; padding:3px; border-radius:8px; background:var(--sunk); border:1px solid var(--rule-2)}
+.ctl button{font:500 13px/1 var(--f-display); padding:8px 11px; border-radius:6px; border:0; background:transparent; color:var(--ink-2); cursor:pointer}
+.ctl button:hover{color:var(--ink)}
+.ctl button[aria-pressed="true"], .ctl button[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px var(--shadow), 0 0 0 1px var(--rule)}
+.chk{display:inline-flex; align-items:center; gap:7px; font:500 13px/1 var(--f-display); color:var(--ink-2); cursor:pointer; user-select:none}
+.chk input{accent-color:var(--q); width:15px; height:15px; margin:0}
+
+/* case study */
+.cs-meta{display:grid; grid-template-columns:110px 1fr; gap:10px 16px; padding:18px 16px; border-bottom:1px solid var(--rule-2)}
+.cs-meta dt{font:600 12px/1.6 var(--f-display); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
+.cs-meta dd{margin:0; min-width:0}
+.cs-meta .qtext{font:650 19px/1.35 var(--f-display)}
+.cs-res{display:grid; grid-template-columns:1fr 1fr}
+.cs-col{padding:18px 16px; min-width:0}
+.cs-col + .cs-col{border-left:1px solid var(--rule-2)}
+.cs-who{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+.cs-who b{font:650 14px/1 var(--f-display)}
+.cs-col.ours .cs-who b{color:var(--ours-ink)}
+.cs-pass{font-size:16px; line-height:1.6}
+.verdict{display:flex; gap:6px; flex-wrap:wrap}
+.pill{font:500 12px/1 var(--f-display); padding:5px 8px; border-radius:999px; border:1px solid var(--rule); color:var(--ink-3); display:inline-flex; gap:5px; align-items:center}
+.pill .dot{width:7px; height:7px; border-radius:50%; border:1.5px solid currentColor}
+.pill.yes.q{color:var(--q-ink); border-color:var(--q-soft)} .pill.yes.q .dot{background:var(--q); border-color:var(--q)}
+.pill.yes.i{color:var(--i-ink); border-color:var(--i)} .pill.yes.i .dot{background:var(--i); border-color:var(--i)}
+.cs-read{padding:14px 16px; border-top:1px solid var(--rule-2); font:400 14.5px/1.55 var(--f-display); color:var(--ink-2); margin:0}
+.cs.show-q .hq{background:var(--q-tint); color:var(--ink); font-weight:620; border-radius:3px; box-shadow:0 0 0 2px var(--q-tint)}
+.cs.show-i .hi{text-decoration:underline; text-decoration-color:var(--i); text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-skip-ink:none}
+.legend-mark{display:inline-block; padding:0 4px; border-radius:3px}
+.lm-q{background:var(--q-tint); font-weight:620}
+.lm-i{text-decoration:underline 2px var(--i); text-underline-offset:4px}
+
+/* figure */
+.fig .card-b{padding:12px 8px 4px}
+.fig-scroll{overflow-x:auto}
+.fig-svg{display:block; width:100%; min-width:560px; max-width:880px; height:auto; margin:0 auto; color:var(--ink-2)}
+.f-title{font:600 13px var(--f-display); fill:var(--ink)}
+.f-set{font:italic 15px var(--f-body); fill:var(--ink)}
+.f-in{font:italic 18px var(--f-body); fill:var(--ink)}
+.f-sub{font-size:10.5px} .f-sub2{font-size:8.5px} .f-sup{font-size:10px}
+.f-box{fill:var(--sunk); stroke:var(--rule); stroke-width:1}
+.f-box-t{font:500 12.5px var(--f-display); fill:var(--ink-2)}
+.f-doc{fill:var(--surface); stroke:var(--ink-3); stroke-width:1.2}
+.f-doc-t{font:italic 14px var(--f-body); fill:var(--ink)}
+.f-q{fill:var(--q-tint); stroke:var(--q); stroke-width:1.5}
+.f-qp{fill:var(--q-tint); stroke:var(--q); stroke-width:1.5; stroke-dasharray:4 3}
+.f-qi{fill:var(--i-tint); stroke:var(--i); stroke-width:1.5}
+.f-qt{font:italic 15px var(--f-body); fill:var(--ink)}
+.f-arrow{stroke:var(--ink-3); stroke-width:1.4; fill:none}
+.f-score{stroke:var(--ink-3); stroke-width:1.4; stroke-dasharray:2 3; fill:none}
+.f-brk{stroke:var(--ink-3); stroke-width:1.2; fill:none}
+.f-link{stroke:var(--q); stroke-width:1.8; stroke-dasharray:3 3; fill:none}
+.f-kl{stroke:var(--q); stroke-width:2; fill:none}
+.f-note{font:500 11px var(--f-display); fill:var(--ink-3)}
+.f-kl-t{font:600 12px var(--f-display); fill:var(--q-ink)}
+.f-kl-m{font:italic 13px var(--f-body); fill:var(--q-ink)}
+.mk{fill:var(--ink-3)} .mk-q{fill:var(--q)}
+.only-b{transition:opacity .35s ease}
+.fig[data-state="a"] .only-b{opacity:0; visibility:hidden}
+figcaption{font:400 14px/1.55 var(--f-display); color:var(--ink-2); padding:12px 16px 16px; border-top:1px solid var(--rule-2)}
+
+.steps{list-style:none; counter-reset:s; padding:0; margin:0; display:grid; gap:14px}
+.steps li{counter-increment:s; display:grid; grid-template-columns:28px 1fr; gap:10px}
+.steps li::before{content:counter(s); font:600 13px/26px var(--f-mono); width:26px; height:26px; text-align:center; border-radius:50%; border:1px solid var(--rule); color:var(--ink-2)}
+.steps li > div{min-width:0}
+.grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; margin-top:24px}
+.eq{overflow-x:auto; overflow-y:hidden; padding:10px 0; font-size:16px}
+.eq + .eq{border-top:1px dashed var(--rule-2)}
+.eq-lab{font:600 11.5px/1 var(--f-display); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
+mjx-container[display="true"]{margin:.5em 0 .2em !important}
+
+/* KL toy */
+.toy-rows{display:grid; gap:10px; margin:14px 0 6px}
+.toy-row{display:grid; grid-template-columns:42px 1fr 92px; gap:12px; align-items:center}
+.toy-lab{font:italic 16px var(--f-body)}
+.toy-bars{display:grid; gap:3px}
+.tb{height:10px; border-radius:0 3px 3px 0; transition:width .15s linear}
+.tb.q{background:var(--q)}
+.tb.qp{background:var(--surface); box-shadow:inset 0 0 0 1.6px var(--q); background-image:repeating-linear-gradient(135deg, var(--q-soft) 0 3px, transparent 3px 6px)}
+.toy-val{font:400 12.5px/1.25 var(--f-mono); font-variant-numeric:tabular-nums; color:var(--ink-2); text-align:right}
+.toy-legend{display:flex; gap:16px; flex-wrap:wrap; font:500 13px/1 var(--f-display); color:var(--ink-2)}
+.sw{display:inline-block; width:16px; height:10px; border-radius:2px; vertical-align:-1px; margin-right:6px}
+.sw.q{background:var(--q)} .sw.qp{box-shadow:inset 0 0 0 1.6px var(--q); background-image:repeating-linear-gradient(135deg, var(--q-soft) 0 3px, transparent 3px 6px)}
+.toy-ctl{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; align-items:center; margin-top:6px}
+.toy-ctl label{font:500 13.5px/1.3 var(--f-display); color:var(--ink-2)}
+input[type=range]{width:100%; accent-color:var(--q)}
+.readout{display:flex; gap:24px; flex-wrap:wrap; margin-top:14px; padding-top:14px; border-top:1px solid var(--rule-2)}
+.readout div{display:grid; gap:3px}
+.readout .n{font:600 22px/1 var(--f-mono); font-variant-numeric:tabular-nums}
+.readout .l{font:500 12px/1.3 var(--f-display); color:var(--ink-3)}
+
+/* results */
+.res-ctl{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--rule-2)}
+.res-ctl .grp{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center}
+.tbl-wrap{overflow-x:auto}
+table.res{border-collapse:collapse; width:100%; min-width:680px; font-family:var(--f-display); font-size:14px}
+table.res th, table.res td{padding:8px 12px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--rule-2); vertical-align:top}
+table.res th:first-child, table.res td:first-child{text-align:left; padding-left:16px}
+table.res td.size, table.res th.size{text-align:left; color:var(--ink-3); font-size:12.5px}
+table.res thead th{font-weight:600; font-size:12.5px; color:var(--ink-2); background:var(--surface); vertical-align:bottom}
+table.res thead tr.hg th{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--rule); text-align:center}
+table.res .dir{color:var(--ink-3); font-weight:400; margin-left:2px}
+table.res td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; font-size:13.5px; color:var(--ink-2)}
+table.res td.best{color:var(--ink); font-weight:600}
+table.res tr.gr td{font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); padding-top:16px; border-bottom:1px solid var(--rule)}
+table.res tr.ours td{background:var(--ours-soft)}
+table.res tr.ours td:first-child{font-weight:700; color:var(--ours-ink)}
+table.res tr.ours td.num{color:var(--ink)}
+table.res tr.base td:first-child{font-weight:600}
+.sig{color:var(--ours-ink); font-size:11px; margin-left:1px}
+.dl{display:block; font:500 11px/1.3 var(--f-mono); color:var(--ours-ink)}
+.dl.dn{color:var(--c-base)}
+.dl.eq0{color:var(--ink-3)}
+.res-note{padding:14px 16px; font:400 14.5px/1.55 var(--f-display); color:var(--ink-2); margin:0; border-top:1px solid var(--rule-2)}
+.bar-cell{width:200px}
+.bar{position:relative; height:12px; margin-top:3px; background:linear-gradient(var(--rule),var(--rule)) center/1px 100% no-repeat}
+.bar i{position:absolute; top:1px; height:10px}
+.bar i.up{left:50%; background:var(--c-ours); border-radius:0 3px 3px 0}
+.bar i.dn{right:50%; background:var(--c-base); border-radius:3px 0 0 3px}
+table.res tr.avg td{border-top:1px solid var(--rule); font-weight:600}
+details.metrics{border-top:1px solid var(--rule-2)}
+details.metrics summary{cursor:pointer; padding:12px 16px; font:600 13.5px/1.3 var(--f-display); color:var(--ink-2)}
+details.metrics .mbody{padding:0 16px 16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px 24px}
+details.metrics .mbody div{font:400 14px/1.5 var(--f-display); color:var(--ink-2); min-width:0}
+details.metrics .mbody b{display:block; color:var(--ink); font-weight:600}
+
+/* ablations */
+.abl{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px}
+.abl .card-b{padding:0}
+table.mini{border-collapse:collapse; width:100%; font-family:var(--f-display); font-size:14px}
+table.mini th, table.mini td{padding:9px 14px; text-align:right; border-bottom:1px solid var(--rule-2); white-space:nowrap}
+table.mini th:first-child, table.mini td:first-child{text-align:left; white-space:normal}
+table.mini thead th{font-size:12.5px; font-weight:600; color:var(--ink-2)}
+table.mini td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; font-size:13.5px}
+table.mini code{font:400 12.5px var(--f-mono); color:var(--ink-2)}
+table.mini tr.kl td{background:var(--ours-soft)}
+table.mini tr.kl td:first-child{color:var(--ours-ink); font-weight:600}
+table.mini tr.sep td{border-top:1px solid var(--rule)}
+.abl-txt{padding:14px 16px; font:400 14.5px/1.55 var(--f-display); color:var(--ink-2); margin:0}
+.chart-wrap{position:relative; padding:8px 16px 4px}
+.chart-wrap svg{display:block; width:100%; height:auto}
+.ch-grid{stroke:var(--rule-2); stroke-width:1}
+.ch-tick{font:400 11.5px var(--f-mono); fill:var(--ink-3)}
+.ch-row{font:500 12.5px var(--f-display); fill:var(--ink-2)}
+.ch-conn{stroke:var(--ours-line); stroke-width:4; stroke-linecap:round}
+.ch-base{fill:var(--surface); stroke:var(--c-base); stroke-width:2.2}
+.ch-ours{fill:var(--c-ours); stroke:var(--surface); stroke-width:2}
+.ch-dl{font:600 12px var(--f-mono); fill:var(--ours-ink)}
+.ch-hit{fill:transparent; cursor:default}
+.ch-hit:hover{fill:var(--sunk); fill-opacity:.5}
+.ch-legend{display:flex; gap:16px; flex-wrap:wrap; font:500 13px/1 var(--f-display); color:var(--ink-2); padding:12px 16px 0}
+.lg-dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px}
+.lg-dot.base{border:2.2px solid var(--c-base)} .lg-dot.ours{background:var(--c-ours)}
+.tip{position:absolute; pointer-events:none; background:var(--ink); color:var(--bg); font:500 12.5px/1.4 var(--f-display); padding:7px 9px; border-radius:6px; transform:translate(-50%,-100%); white-space:nowrap; z-index:2}
+
+/* recipe */
+.recipe{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0; margin-top:24px; border-top:1px solid var(--rule)}
+.recipe div{padding:12px 16px 12px 0; border-bottom:1px solid var(--rule-2); min-width:0}
+.recipe dt{font:600 11.5px/1.3 var(--f-display); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
+.recipe dd{margin:4px 0 0; font:400 14.5px/1.45 var(--f-display)}
+.recipe dd code{font:400 13px var(--f-mono)}
+
+/* cite */
+.bib{position:relative}
+.bib pre{margin:0; padding:18px 16px; overflow-x:auto; font:400 13px/1.6 var(--f-mono); color:var(--ink)}
+.bib .btn{position:absolute; top:10px; right:10px; padding:8px 11px; font-size:13px}
+footer{padding-block:56px 48px; color:var(--ink-3); font:400 13.5px/1.6 var(--f-display)}
+footer p{margin:0 0 6px; max-width:80ch}
+
+@media (max-width:820px){
+  .grid2,.abl{grid-template-columns:minmax(0,1fr)}
+  .keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .key:nth-child(3){padding-left:0; border-left:0}
+  .key:nth-child(n+3){border-top:1px solid var(--rule-2)}
+  .cs-res{grid-template-columns:minmax(0,1fr)}
+  .cs-col + .cs-col{border-left:0; border-top:1px solid var(--rule-2)}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .th-in-row{grid-template-columns:minmax(0,1fr); gap:4px}
+  .th-tag{padding-top:0}
+  .th-grid{padding:10px 12px 8px}
+  .th-row{grid-template-columns:52px repeat(3,minmax(0,1fr)); gap:0 8px; padding:5px 4px; margin:0 -4px}
+  .th-doc .role{display:none}
+  .th-head .h{font-size:12px; gap:5px}
+  .th-head .p{font-size:12.5px}
+  .th-c0{font-size:13px}
+  .c0-long{display:none}
+  .hv{width:27px; font-size:11px}
+  .th-foot .th-doc{font-size:11px}
+  .fv{font-size:12.5px}
+  .th-grp .grp{font-size:11.5px}
+  .th-lede{font-size:16.5px}
+  .cs-meta{grid-template-columns:minmax(0,1fr); gap:4px}
+  .cs-meta dd{margin-bottom:8px}
+  .key .v{font-size:24px}
+  .toy-row{grid-template-columns:34px 1fr 78px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; scroll-behavior:auto !important}
+}
+
+/* Shared research-page theme (Revisiting Promptriever). */
+html{scroll-padding-top:4rem;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.65 var(--f-body);font-optical-sizing:auto;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline-color:var(--accent)}
+.wrap{max-width:var(--wide);padding:0 1.5rem;margin:0 auto}
+.prose{max-width:var(--measure)}
+.hero{padding:4.5rem 0 3.5rem}
+.back{display:inline-block;font:500 .875rem/1 var(--f-display);color:var(--ink-2);text-decoration:none;margin:0 0 1.5rem}
+.back:hover{color:var(--ink)}
+.venue{font:500 .9375rem/1.3 var(--f-display);color:var(--ink-2);margin:0 0 1.25rem}
+h1{font-family:var(--f-body);font-weight:600;font-size:clamp(2.75rem,7vw,5rem);line-height:1;letter-spacing:-.022em;margin:0;font-variation-settings:"opsz" 72}
+.authors{font:400 1.0625rem/1.5 var(--f-display);margin:1.2rem 0 1.6rem}
+.authors .affil{display:block;color:var(--ink-3);font-size:.9375rem}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:500 .9375rem/1 var(--f-display);padding:.72rem 1.05rem;border-radius:9px;border:1px solid var(--rule);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--ink-3);text-decoration:none}
+.btn.primary{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.btn.primary:hover{opacity:.88}
+.btn.pending{border-style:dashed;color:var(--ink-3);cursor:default}
+.btn svg{width:1em;height:1em;flex:none}
+.th-lede{font:400 clamp(1.15rem,1.9vw,1.35rem)/1.55 var(--f-body);max-width:42rem;margin:2.6rem 0 0;color:var(--ink)}
+.keys{margin-top:.75rem}
+.key .v{font-size:1.75rem}
+.keys-note{max-width:72ch}
+.layout{border-top:1px solid var(--rule)}
+.content{min-width:0}
+.content > .sec:first-child{border-top:0}
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.toc-inner{display:flex;gap:1.4rem;align-items:center;height:3.1rem;overflow-x:auto;scrollbar-width:none;max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{font:500 .875rem/1 var(--f-display);color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:1rem 0 .9rem;border-bottom:2px solid transparent}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.toc .home{font-weight:600;color:var(--ink);margin-right:auto}
+@media (min-width:1024px){
+ html{scroll-padding-top:0}
+ .layout{display:grid;grid-template-columns:minmax(12.5rem,1fr) minmax(0,var(--wide)) minmax(0,1fr)}
+ .toc{grid-column:1;display:flex;justify-content:flex-end;position:static;z-index:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+ .toc-inner{position:sticky;top:0;align-self:flex-start;flex-direction:column;align-items:stretch;gap:0;width:11rem;height:auto;max-height:100vh;overflow-y:auto;margin:0;padding:4.75rem 0 2rem}
+ .toc a{white-space:normal;line-height:1.3;padding:.5rem 0 .5rem .9rem;border-bottom:0;border-left:2px solid var(--rule)}
+ .toc a.on{border-left-color:var(--accent)}
+ .toc .home{margin:0 0 .9rem;padding-left:0;border-left:0}
+ .content{grid-column:2;min-width:0}
+}
+.sec{padding:4.75rem 0;border-top:1px solid var(--rule)}
+h2{font:600 2.05rem/1.15 var(--f-body);letter-spacing:-.012em;margin:0 0 1rem;text-wrap:initial}
+h3{font:600 1.45rem/1.25 var(--f-body);margin:0 0 .8rem;text-wrap:initial}
+.eyebrow{font:500 .8125rem/1.3 var(--f-display);letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase;margin:0 0 .65rem}
+.lede{font-size:1.2rem;line-height:1.55;color:var(--ink-2)}
+.card{min-width:0;border-radius:16px}
+.card-h{padding:1rem 1.25rem}
+.card-h .t{font:600 .9375rem/1.3 var(--f-display)}
+.ctl{gap:.25rem;padding:.25rem;background:var(--rule-2);border:0;border-radius:11px}
+.ctl button{font:500 .875rem/1.15 var(--f-display);padding:.5rem .8rem;border-radius:8px}
+.ctl button[aria-pressed="true"],.ctl button[aria-selected="true"]{box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(0,0,0,.06)}
+.chk input,input[type=range]{accent-color:var(--accent)}
+.small,figcaption,.keys-note{font:400 .8438rem/1.5 var(--f-display);color:var(--ink-3)}
+.bib{border-radius:12px}
+.bib pre{font:400 .8125rem/1.6 var(--f-mono);color:var(--ink-2);padding:1rem 1.2rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--rule);font:400 .8125rem/1.5 var(--f-display);color:var(--ink-3)}
+@media (max-width:1200px){.abl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+ .wrap{padding:0 1rem} body{font-size:1.0625rem} .hero{padding:3rem 0 2.5rem}
+ .sec{padding:3.5rem 0} h2{font-size:1.75rem} .toc-inner{padding:0 1rem} .toc .home{display:none}
+ .card-h{padding:.85rem .9rem} .key .v{font-size:1.5rem}
+}
+
+</style>
+
+<script>
+window.MathJax = { tex:{ inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]] }, svg:{ fontCache:"global" } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <a class="back" href="{{ '/publications/' | relative_url }}">← Publications</a>
+    <p class="venue">{{ page.badge | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="authors">{{ page.authors | escape }}{% if page.affiliation %}<span class="affil">{{ page.affiliation | escape }}</span>{% endif %}</p>
+    <div class="btns">
+      {% if page.pdf %}<a class="btn" href="{{ page.pdf | relative_url }}">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5l3 3v10H4z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        Paper
+      </a>{% endif %}
+      {% if page.doi %}<a class="btn" href="https://doi.org/{{ page.doi }}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M13.5 2.5 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M11.5 9.5v4h-9v-9h4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        DOI
+      </a>{% endif %}
+      {% if page.code %}<a class="btn" href="{{ page.code | escape }}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 .2z"/></svg>
+        Code
+      </a>{% endif %}
+      <a class="btn" href="#cite">BibTeX</a>
+    </div>
+
+    <p class="th-lede"><strong>Instructions should refine the user’s information need, not replace it.</strong> Existing instruction-aware retrievers learn to follow instructions without explicitly preserving the semantics of the original query. We introduce Query-Preserving Regularization (QPR) to preserve the original query semantics while incorporating instruction-specific constraints, without modifying the inference procedure.</p>
+
+
+
+    <p class="eyebrow" style="margin:30px 0 0">Key findings</p>
+    <div class="keys" style="margin-top:12px">
+      <div class="key"><div class="v">91.5<span class="d">+0.7</span></div><div class="l">InstructIR nDCG@10</div></div>
+      <div class="key"><div class="v">62.6<span class="d">+2.5</span></div><div class="l">InstructIR Robustness@10</div></div>
+      <div class="key"><div class="v">0.03<span class="d">−50%</span></div><div class="l">InstructIR QPD@1000 ↓</div></div>
+      <div class="key"><div class="v">+4.6<span class="d">+1.9</span></div><div class="l">FollowIR average p-MRR</div></div>
+    </div>
+    <p class="keys-note">Compared with Promptriever using the same Llama 3.2 1B backbone, training data and hyperparameters. InstructIR values are from the Original split; the QPD reduction is based on the reported rounded scores. Standard retrieval also improves: the MS MARCO in-domain average rises from 60.1 to 60.5.</p>
+  </div>
+</header>
+<main class="layout">
+<nav aria-label="Sections" class="toc"><div class="toc-inner">
+<a class="home" href="#top">QPR</a>
+<a href="#problem">Motivation</a>
+<a href="#method">Method</a>
+<a href="#regularization">Regularization</a>
+<a href="#results">Results</a>
+<a href="#ablations">Ablation Study</a>
+<a href="#cite">Cite</a>
+</div></nav>
+<div class="content">
+<section class="sec" id="problem">
+  <div class="wrap">
+    <p class="eyebrow">Motivation</p>
+    <h2>Preserving Query Semantics in Instruction-Aware Retrieval</h2>
+    <div class="prose lede">
+      <p>Instruction-aware retrieval extends conventional retrieval by incorporating fine-grained constraints expressed through natural language instructions.</p>
+      <p>However, existing instruction-aware retrievers optimize instruction-augmented queries based on document relevance signals without explicitly preserving the semantics of the original query. This makes it difficult to distinguish the underlying information need from the additional constraints specified by the instruction.</p>
+      <p>Consequently, retrieved documents may satisfy only the query or only the instruction, rather than both.</p>
+    </div>
+
+    <div class="card cs show-q show-i" id="cs" style="margin-top:28px">
+      <div class="card-h">
+        <div class="ctl" role="tablist" aria-label="Example">
+          <button role="tab" id="cs-t0" aria-selected="true" data-case="0">Efficient market</button>
+          <button role="tab" id="cs-t1" aria-selected="false" data-case="1">Blood pressure by age</button>
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap">
+          <label class="chk"><input type="checkbox" id="hl-q" checked> <span class="legend-mark lm-q">addresses the query</span></label>
+          <label class="chk"><input type="checkbox" id="hl-i" checked> <span class="legend-mark lm-i">addresses the instruction</span></label>
+        </div>
+      </div>
+      <p class="cs-type" id="cs-type" aria-live="polite"></p>
+      <dl class="cs-meta">
+        <dt>Query</dt><dd class="qtext" id="cs-q"></dd>
+        <dt>Instruction</dt><dd id="cs-inst" style="font-size:15.5px; color:var(--ink-2)"></dd>
+      </dl>
+      <div class="cs-res">
+        <div class="cs-col">
+          <div class="cs-who"><b>Promptriever</b><span class="verdict" id="cs-pv"></span></div>
+          <div class="cs-pass" id="cs-pr"></div>
+        </div>
+        <div class="cs-col ours">
+          <div class="cs-who"><b>QPR (ours)</b><span class="verdict" id="cs-ov"></span></div>
+          <div class="cs-pass" id="cs-ours"></div>
+        </div>
+      </div>
+      <p class="cs-read" id="cs-read"></p>
+    </div>
+    <p class="small" style="margin-top:10px">Representative retrieved passages on InstructIR (Table 8). Highlights follow the paper’s qualitative annotations.</p>
+  </div>
+</section>
+
+<section class="sec" id="method">
+  <div class="wrap">
+    <p class="eyebrow">Method</p>
+    <h2>Query-Preserving Regularization</h2>
+    <div class="prose lede">
+      <p>QPR explicitly encourages the preservation of original query semantics within an instruction-augmented query. To achieve this, we extract the internal query representation from the instruction-augmented input and align its document relevance distribution with that of the original query using KL divergence.</p>
+      <p>This regularization encourages the model to preserve the underlying information need while allowing the instruction to refine relevance estimation.</p>
+    </div>
+
+    <figure class="card fig" id="fig" data-state="b" style="margin:28px 0 0">
+      <div class="card-h">
+        <span class="t">Training procedure</span>
+        <div class="ctl" aria-label="Training procedure">
+          <button type="button" id="fig-a" aria-pressed="false" data-state="a">(a) Without QPR</button>
+          <button type="button" id="fig-b" aria-pressed="true" data-state="b">(b) With QPR</button>
+        </div>
+      </div>
+      <div class="card-b fig-scroll">
+        <svg class="fig-svg" viewBox="0 0 760 384" role="img" id="fig-svg" aria-label="With QPR, the query span inside the instruction-augmented query is scored against the standard query's documents, and a KL term aligns its relevance distribution with the original query's.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
+            <marker id="arq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-q"/></marker>
+          </defs>
+
+          <!-- column A: standard retrieval -->
+          <text x="170" y="24" text-anchor="middle" class="f-title">Standard retrieval</text>
+          <text x="170" y="52" text-anchor="middle" class="f-set">D<tspan dy="4" class="f-sub">q</tspan></text>
+          <line x1="170" y1="58" x2="170" y2="72" class="f-arrow" marker-end="url(#ar)"/>
+          <rect x="110" y="74" width="120" height="28" rx="5" class="f-box"/>
+          <text x="170" y="92" text-anchor="middle" class="f-box-t">Decoder</text>
+          <line x1="136" y1="102" x2="136" y2="116" class="f-arrow" marker-end="url(#ar)"/>
+          <line x1="204" y1="102" x2="204" y2="116" class="f-arrow" marker-end="url(#ar)"/>
+          <rect x="108" y="118" width="56" height="30" rx="5" class="f-doc"/>
+          <text x="136" y="138" text-anchor="middle" class="f-doc-t">d<tspan dy="-6" class="f-sup">+</tspan></text>
+          <rect x="176" y="118" width="56" height="30" rx="5" class="f-doc"/>
+          <text x="204" y="138" text-anchor="middle" class="f-doc-t">D<tspan dy="-6" class="f-sup">−</tspan></text>
+          <path d="M112,152 V156 H228 V152" class="f-brk"/>
+          <line x1="170" y1="158" x2="170" y2="227" class="f-score" marker-end="url(#ar)" marker-start="url(#ar)"/>
+          <text x="178" y="182" class="f-note">InfoNCE</text>
+          <rect x="135" y="230" width="70" height="32" rx="6" class="f-q"/>
+          <text x="170" y="251" text-anchor="middle" class="f-qt">e<tspan dy="4" class="f-sub">q</tspan></text>
+          <line x1="170" y1="290" x2="170" y2="265" class="f-arrow" marker-end="url(#ar)"/>
+          <rect x="110" y="290" width="120" height="28" rx="5" class="f-box"/>
+          <text x="170" y="308" text-anchor="middle" class="f-box-t">Decoder</text>
+          <line x1="170" y1="346" x2="170" y2="321" class="f-arrow" marker-end="url(#ar)"/>
+          <text x="170" y="368" text-anchor="middle" class="f-in">q</text>
+
+          <!-- column B: instruction-augmented retrieval -->
+          <text x="560" y="24" text-anchor="middle" class="f-title">Instruction-augmented retrieval</text>
+          <text x="600" y="52" text-anchor="middle" class="f-set">D<tspan dy="4" class="f-sub">q</tspan><tspan dy="2" class="f-sub2">inst</tspan></text>
+          <line x1="600" y1="58" x2="600" y2="72" class="f-arrow" marker-end="url(#ar)"/>
+          <rect x="540" y="74" width="120" height="28" rx="5" class="f-box"/>
+          <text x="600" y="92" text-anchor="middle" class="f-box-t">Decoder</text>
+          <line x1="566" y1="102" x2="566" y2="116" class="f-arrow" marker-end="url(#ar)"/>
+          <line x1="634" y1="102" x2="634" y2="116" class="f-arrow" marker-end="url(#ar)"/>
+          <rect x="538" y="118" width="56" height="30" rx="5" class="f-doc"/>
+          <text x="566" y="138" text-anchor="middle" class="f-doc-t">d<tspan dy="-6" class="f-sup">+</tspan></text>
+          <rect x="606" y="118" width="56" height="30" rx="5" class="f-doc"/>
+          <text x="634" y="138" text-anchor="middle" class="f-doc-t">D<tspan dy="-6" class="f-sup">−</tspan></text>
+          <path d="M542,152 V156 H658 V152" class="f-brk"/>
+          <line x1="600" y1="158" x2="600" y2="227" class="f-score" marker-end="url(#ar)" marker-start="url(#ar)"/>
+          <text x="608" y="196" class="f-note">InfoNCE</text>
+          <rect x="560" y="230" width="80" height="32" rx="6" class="f-qi"/>
+          <text x="600" y="251" text-anchor="middle" class="f-qt">e<tspan dy="4" class="f-sub">q</tspan><tspan dy="2" class="f-sub2">inst</tspan></text>
+          <line x1="600" y1="290" x2="600" y2="265" class="f-arrow" marker-end="url(#ar)"/>
+          <rect x="450" y="290" width="200" height="28" rx="5" class="f-box"/>
+          <text x="550" y="308" text-anchor="middle" class="f-box-t">Decoder</text>
+          <line x1="550" y1="346" x2="550" y2="321" class="f-arrow" marker-end="url(#ar)"/>
+          <text x="550" y="368" text-anchor="middle" class="f-in">q<tspan dy="5" class="f-sub" style="font-size:12px">inst</tspan></text>
+
+          <!-- QPR additions -->
+          <g class="only-b">
+            <rect x="466" y="230" width="68" height="32" rx="6" class="f-qp"/>
+            <text x="500" y="251" text-anchor="middle" class="f-qt">e<tspan dy="4" class="f-sub">q′</tspan></text>
+            <line x1="500" y1="290" x2="500" y2="265" class="f-arrow" marker-end="url(#ar)"/>
+            <text x="508" y="282" class="f-note">last query token</text>
+            <line x1="494" y1="228" x2="236" y2="158" class="f-link" marker-end="url(#arq)"/>
+            <text x="300" y="177" class="f-note" style="fill:var(--q-ink)">also scores D<tspan dy="3" style="font-size:9px">q</tspan></text>
+            <line x1="178" y1="206" x2="400" y2="206" class="f-kl" marker-end="url(#arq)" marker-start="url(#arq)"/>
+            <text x="286" y="198" text-anchor="middle" class="f-kl-t">query-preserving</text>
+            <text x="286" y="224" text-anchor="middle" class="f-kl-m">λ · KL( p(·|q) ‖ p(·|q′) )</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption id="fig-cap"></figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><span class="t">Training procedure in four steps</span></div>
+        <div class="card-b">
+          <ol class="steps">
+            <li><div><h3>Encode the original and instruction-augmented queries</h3><span class="small" style="font-size:14.5px">The decoder reads <i class="m">q</i> and <i class="m">q</i><sub>inst</sub> = <code style="font-family:var(--f-mono);font-size:13px">query: {q} {inst}</code>. Each full-input embedding is the last hidden state at <code style="font-family:var(--f-mono);font-size:13px">&lt;/s&gt;</code>.</span></div></li>
+            <li><div><h3>Extract the internal query representation</h3><span class="small" style="font-size:14.5px"><i class="m">e</i><sub>q′</sub> is the hidden state of the last token of <i class="m">q</i> within <i class="m">q</i><sub>inst</sub>, taken from the same forward pass.</span></div></li>
+            <li><div><h3>Compute relevance distributions</h3><span class="small" style="font-size:14.5px">Both <i class="m">e</i><sub>q</sub> and <i class="m">e</i><sub>q′</sub> score <i class="m">D</i><sub>q</sub> = {<i class="m">d</i><sup>+</sup><sub>q</sub>} ∪ <i class="m">D</i><sup>−</sup><sub>q</sub>. A softmax turns each score list into a relevance distribution.</span></div></li>
+            <li><div><h3>Align the distributions via KL divergence</h3><span class="small" style="font-size:14.5px">The KL term encourages consistency between the two distributions and is added to the contrastive objective with weight λ = 0.1. The inference procedure remains unchanged.</span></div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><span class="t">Objective</span></div>
+        <div class="card-b" style="padding-top:8px">
+          <div class="eq"><div class="eq-lab">Base loss · Eq. 2</div>\[\mathcal{L} = \ell\big(q,\, d^{+}_{q},\, D^{-}_{q}\big) + \ell\big(q_{\text{inst}},\, d^{+}_{q_{\text{inst}}},\, D^{-}_{q}\cup D^{-}_{q_{\text{inst}}}\big)\]</div>
+          <div class="eq"><div class="eq-lab">Query-preserving term</div>\[\mathrm{KL}(q, q_{\text{inst}}, D_q) = \sum_{d\in D_q} p(d\mid q)\,\log\frac{p(d\mid q)}{p(d\mid q')}\]\[p(d\mid q)=\frac{\exp s(q,d)}{\sum_{d'\in D_q}\exp s(q,d')}\]</div>
+          <div class="eq"><div class="eq-lab">Total · Eq. 3</div>\[\mathcal{L}_{\text{total}} = \mathcal{L} + \lambda\,\mathrm{KL}(q, q_{\text{inst}}, D_q),\qquad \lambda = 0.1\]</div>
+          <p class="small" style="margin:6px 0 0">ℓ is InfoNCE with dot-product similarity. λ was picked by grid search over [0.1, 0.5] on validation data.</p>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<section class="sec" id="regularization">
+  <div class="wrap">
+    <p class="eyebrow">Interactive explanation</p>
+    <h2>Preserving Query Relevance Distributions</h2>
+    <div class="prose lede"><p>QPR aligns the relevance distributions of the original query and the internal query representation over the same set of standard retrieval training documents. The full instruction-augmented representation remains free to incorporate instruction-specific constraints through the contrastive objective.</p></div>
+    <figure class="card thesis" id="thesis" data-focus="qpr" style="margin-top:24px">
+      <div class="card-h">
+        <span class="t">Illustrative relevance distributions over the same training documents</span>
+        <div class="ctl" aria-label="Training objective to highlight">
+          <button type="button" id="th-off" aria-pressed="false" data-focus="pr">Without QPR</button>
+          <button type="button" id="th-on" aria-pressed="true" data-focus="qpr">With QPR</button>
+        </div>
+      </div>
+      <div class="th-in">
+        <div class="th-in-row">
+          <span class="th-tag">Query <i class="m">q</i></span>
+          <div class="chips"><span class="chip q">what is an efficient market</span></div>
+        </div>
+        <div class="th-in-row">
+          <span class="th-tag">Query + instruction</span>
+          <div class="chips">
+            <span class="chip-wrap"><span class="chip q">what is an efficient market</span><span class="chip-lab"><i class="m">q</i>′ = query token sequence</span></span>
+            <span class="chip i" title="I am a consultant for a fintech startup that aims to democratize financial information. … I need resources that explain the efficient market hypothesis in a way that would be clear to people without a financial background.">I am a consultant for a fintech startup … I need resources that explain the efficient market hypothesis in a way that would be clear to people without a financial background.</span>
+          </div>
+        </div>
+      </div>
+      <div class="th-grid" id="th-grid" role="table" aria-label="Relevance distributions over the standard retrieval training document set">
+        <div class="th-row th-grp" aria-hidden="true"><span></span><span></span><span class="grp" id="th-grp"></span></div>
+        <div class="th-row th-head" role="row">
+          <span class="th-c0" role="columnheader"><span class="c0-long">Training set </span><i class="m">D</i><sub>q</sub></span>
+          <span class="ch" role="columnheader"><span class="h"><span class="swb ref"></span>Query alone</span><span class="p">p(d | q)</span></span>
+          <span class="ch" role="columnheader"><span class="h"><span class="swb pr"></span>Without QPR</span><span class="p">p(d | q′)</span></span>
+          <span class="ch" role="columnheader"><span class="h"><span class="swb qpr"></span>With QPR</span><span class="p">p(d | q′)</span></span>
+        </div>
+      </div>
+      <div class="th-key"><span><span class="gh"></span>Query-alone distribution, repeated for comparison</span></div>
+      <p class="th-focus-note" id="th-focus-note" aria-live="polite"></p>
+      <figcaption>QPR aligns the relevance distributions induced by the original query and the internal query representation over the same set of training documents. The probabilities are illustrative, not measured model outputs; the two hypothetical training objectives share a reference distribution for simplicity. The comparison illustrates alignment during training, not a change in earlier token states caused by appending an instruction.</figcaption>
+    </figure>
+    <div class="card" style="margin-top:24px">
+      <div class="card-h"><span class="t">Explore Query-Preserving Regularization</span><span class="small">Illustrative relevance scores · not model outputs</span></div>
+      <div class="card-b">
+        <div class="toy-legend"><span><span class="sw q"></span><i class="m">p</i>(<i class="m">d</i> | <i class="m">q</i>) from <i class="m">e</i><sub>q</sub></span><span><span class="sw qp"></span><i class="m">p</i>(<i class="m">d</i> | <i class="m">q</i>′) from <i class="m">e</i><sub>q′</sub></span></div>
+        <div class="toy-rows" id="toy-rows"></div>
+        <div class="toy-ctl">
+          <label for="drift">Relevance distribution discrepancy (illustrative)</label>
+          <input type="range" id="drift" min="0" max="100" value="60">
+        </div>
+        <p class="small" style="margin:10px 0 0">Move the slider to vary the hypothetical scores of the internal query representation. It illustrates the KL penalty, not the effect of adding an instruction or changing the training weight.</p>
+        <div class="readout">
+          <div><span class="n" id="toy-kl">0.000</span><span class="l">KL(p(·|q) ‖ p(·|q′))</span></div>
+          <div><span class="n" id="toy-pen">0.000</span><span class="l">added to the loss (λ = 0.1)</span></div>
+          <div><span class="n" id="toy-top">d⁺</span><span class="l">top document under q′</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="results">
+  <div class="wrap">
+    <p class="eyebrow">Results</p>
+    <h2>Improving Instruction Following while Preserving Retrieval Effectiveness</h2>
+    <div class="prose lede">
+      <p>We evaluate QPR on both instruction-aware and standard retrieval benchmarks. RepLLaMA, Promptriever and QPR use the same Llama 3.2 1B backbone and hyperparameters. RepLLaMA is trained on standard MS MARCO, while Promptriever and QPR use the same instruction-augmented MS MARCO training data to isolate the effect of the proposed regularization.</p>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <div class="card-h">
+        <div class="ctl" role="tablist" aria-label="Benchmark">
+          <button role="tab" id="rt-instructir" aria-selected="true" data-tab="instructir">InstructIR</button>
+          <button role="tab" id="rt-followir" aria-selected="false" data-tab="followir">FollowIR</button>
+          <button role="tab" id="rt-msmarco" aria-selected="false" data-tab="msmarco">MS MARCO</button>
+          <button role="tab" id="rt-beir" aria-selected="false" data-tab="beir">BEIR</button>
+        </div>
+        <span class="small" id="res-kind">Instruction following</span>
+      </div>
+      <div class="res-ctl">
+        <div class="grp" id="res-filters">
+          <div class="ctl" aria-label="Models shown" id="flt">
+            <button type="button" id="flt-all" aria-pressed="true" data-f="all">All models</button>
+            <button type="button" id="flt-bi" aria-pressed="false" data-f="bi">Bi-encoders</button>
+            <button type="button" id="flt-1b" aria-pressed="false" data-f="1b">Llama 3.2 1B</button>
+          </div>
+        </div>
+        <div class="grp" id="beir-ctl" hidden>
+          <div class="ctl" aria-label="BEIR setting">
+            <button type="button" id="bs-none" aria-pressed="true" data-b="0">No prompt</button>
+            <button type="button" id="bs-prompt" aria-pressed="false" data-b="1">+ Generic prompt</button>
+          </div>
+          <div class="ctl" aria-label="Row order">
+            <button type="button" id="bo-paper" aria-pressed="true" data-o="paper">Paper order</button>
+            <button type="button" id="bo-gain" aria-pressed="false" data-o="gain">By Δ</button>
+          </div>
+        </div>
+        <label class="chk" id="dl-wrap"><input type="checkbox" id="show-dl" checked> Show Δ vs Promptriever</label>
+      </div>
+      <div class="tbl-wrap"><table class="res" id="res-table"></table></div>
+      <p class="res-note" id="res-note"></p>
+      <details class="metrics">
+        <summary>How to read the metrics</summary>
+        <div class="mbody">
+          <div><b>nDCG@10 · MAP@1000</b>Overall ranking quality. Scaled to 0–100.</div>
+          <div><b>Robustness@10</b>Worst-case nDCG@10 across instructions for each query, averaged across queries (InstructIR).</div>
+          <div><b>p-MRR</b>Pairwise MRR from FollowIR. Measures whether rankings respond to changed instructions. Ranges from −100 to 100; above 0 means the model follows the change.</div>
+          <div><b>InstFol</b>Compares retrieval effectiveness with and without instructions to assess the effect of adding instructions; higher is better.</div>
+          <div style="grid-column:1/-1"><b>QPD@K (introduced in this paper)</b>Query-Preserving Degradation: the average drop in nDCG when an instruction is attached, counting only drops. Lower is better. K = 1000, α = 100.
+            <div class="eq" style="padding:4px 0 0">\[\mathrm{QPD}@K = \frac{1}{N}\sum_{q}\max\{0,\ \mathrm{nDCG}@K(q) - \mathrm{nDCG}@K(q_{\text{inst}})\}\cdot\alpha\]</div>
+          </div>
+          <div style="grid-column:1/-1"><b>Significance</b><span class="sig" style="font-size:13px">†</span> marks p &lt; 0.05 against both RepLLaMA and Promptriever: two-sided t-test for nDCG and MAP, Wilcoxon signed-rank for p-MRR and Robustness@10.</div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ablations">
+  <div class="wrap">
+    <p class="eyebrow">Ablations</p>
+    <h2>Understanding the Effectiveness of QPR</h2>
+
+    <div class="abl" style="margin-top:20px">
+      <div class="card">
+        <div class="card-h"><span class="t">Effect of Input Formulation</span></div>
+        <div class="card-b">
+          <div class="tbl-wrap">
+            <table class="mini">
+              <thead><tr><th>Input format</th><th>nDCG</th><th>Robust.</th><th>MS MARCO</th></tr></thead>
+              <tbody>
+                <tr><td><code>query: {q} {inst}</code></td><td class="num">90.8</td><td class="num">60.1</td><td class="num">60.1</td></tr>
+                <tr class="kl"><td>+ KL (QPR)</td><td class="num">91.5</td><td class="num">62.6</td><td class="num">60.5</td></tr>
+                <tr class="sep"><td><code>query: {q} instruction: {inst}</code></td><td class="num">90.5</td><td class="num">60.3</td><td class="num">60.1</td></tr>
+                <tr class="kl"><td>+ KL</td><td class="num">91.3</td><td class="num">62.4</td><td class="num">60.5</td></tr>
+                <tr class="sep"><td><code>query: {q} &lt;/s&gt; {inst}</code></td><td class="num">90.1</td><td class="num">58.8</td><td class="num">59.8</td></tr>
+                <tr class="kl"><td>+ KL</td><td class="num">90.8</td><td class="num">58.9</td><td class="num">60.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="abl-txt">Input delimiters alone yield limited or inconsistent gains. Adding QPR improves retrieval performance across all three input formulations. nDCG and Robust. are InstructIR; MS MARCO is the in-domain average.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="t">Distribution Alignment vs. Representation Matching</span></div>
+        <div class="card-b">
+          <div class="tbl-wrap">
+            <table class="mini">
+              <thead><tr><th>Variant</th><th>nDCG</th><th>Robust.</th><th>MS MARCO</th></tr></thead>
+              <tbody>
+                <tr><td>Promptriever</td><td class="num">90.8</td><td class="num">60.1</td><td class="num">60.1</td></tr>
+                <tr><td>+ DRM (align <i class="m">e</i><sub>q′</sub> to <i class="m">e</i><sub>q</sub>)</td><td class="num">91.0</td><td class="num">61.8</td><td class="num">60.6</td></tr>
+                <tr class="kl"><td>+ KL (QPR)</td><td class="num">91.5</td><td class="num">62.6</td><td class="num">60.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="abl-txt">Both direct representation matching (DRM) and QPR improve over Promptriever. QPR achieves higher InstructIR scores, while DRM is marginally better on the MS MARCO average (60.6 vs. 60.5).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <div class="card-h">
+        <span class="t">Effectiveness across Backbone Models</span>
+        <div class="ctl" aria-label="Metric" id="sc-ctl">
+          <button type="button" id="sc-ndcg" aria-pressed="false" data-m="ndcg">InstructIR nDCG</button>
+          <button type="button" id="sc-rob" aria-pressed="true" data-m="rob">Robustness@10</button>
+          <button type="button" id="sc-msm" aria-pressed="false" data-m="msm">MS MARCO avg</button>
+        </div>
+      </div>
+      <div class="ch-legend"><span><span class="lg-dot base"></span>Promptriever</span><span><span class="lg-dot ours"></span>+ KL (QPR)</span><span style="color:var(--ink-3)">Right column: gain</span></div>
+      <div class="chart-wrap" id="sc-wrap">
+        <svg id="sc-svg" viewBox="0 0 900 170" role="img" aria-label=""></svg>
+        <div class="tip" id="sc-tip" hidden></div>
+      </div>
+      <div class="tbl-wrap" style="border-top:1px solid var(--rule-2)">
+        <table class="mini" id="sc-table" aria-label="Backbone results as a table"></table>
+      </div>
+    </div>
+
+    <dl class="recipe">
+      <div><dt>Backbone</dt><dd>Llama 3.2 1B, LoRA rank 16, α 64, lr 1e-4</dd></div>
+      <div><dt>Training data</dt><dd>Promptriever's instruction-augmented MS MARCO</dd></div>
+      <div><dt>Negative filtering</dt><dd>Positive-aware filtering (NV-Retriever), relative threshold 0.95, scored with e5-Mistral-7B-Instruct, applied to query-only pairs</dd></div>
+      <div><dt>Contrastive setup</dt><dd>Temperature 0.01, group size 16, batch 128</dd></div>
+      <div><dt>Lengths</dt><dd>Query 304 tokens, passage 196 tokens</dd></div>
+      <div><dt>Hardware</dt><dd>4 × RTX 3090, 16 per device, 2 accumulation steps, bf16, 100 warm-up steps</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="cite">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:var(--measure);margin-bottom:1rem"><h2 style="margin:0">Cite</h2><button class="btn" type="button" id="copy-bib">Copy BibTeX</button></div>
+    <div class="card bib">
+<pre id="bib-text">@inproceedings{kim2026qpr,
+  title     = {Improving Instruction-Aware Retrieval with Query-Preserving Regularization},
+  author    = {Kim, Hyewon and Song, Hyun-Je},
+  booktitle = {Advances in Information Retrieval (ECIR 2026)},
+  pages     = {172--187},
+  publisher = {Springer},
+  year      = {2026},
+  doi       = {10.1007/978-3-032-21300-6_11}
+}</pre>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This work was supported by the National Research Foundation of Korea (NRF) grant funded by the Korea government (MSIT) (No. RS-2025-02263810).</p>
+    <p>Contact: deu05232@jbnu.ac.kr · Code: github.com/deu05232/Inst_IR_QPR</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+  /* ---------- thesis figure ---------- */
+  const TH_DOCS = [['d⁺','relevant'],['d₁⁻','negative'],['d₂⁻','negative'],['d₃⁻','negative'],['d₄⁻','negative']];
+  const smx = s => { const m = Math.max(...s), e = s.map(x => Math.exp(x - m)), z = e.reduce((a,b) => a + b, 0); return e.map(x => x / z); };
+  const TP = { ref:smx([3.0,1.6,1.2,0.6,0.2]), pr:smx([1.8,2.32,1.08,0.6,0.32]), qpr:smx([2.85,1.7,1.2,0.6,0.25]) };
+  const klv = (p,q) => p.reduce((a,v,i) => a + v * Math.log(v / q[i]), 0);
+  const rankPos = p => 1 + p.filter(v => v > p[0]).length;
+  const ordn = n => ['1st','2nd','3rd','4th','5th'][n - 1];
+  const TSCALE = 0.7, KEYS = ['ref','pr','qpr'];
+  $('#th-grid').insertAdjacentHTML('beforeend',
+    TH_DOCS.map(([d,role],i) => `<div class="th-row body" role="row"><span class="th-doc" role="rowheader"><i class="m">${d}</i><span class="role">${role}</span></span>` +
+      KEYS.map(k => `<span class="cell" role="cell"><span class="htrack">${k === 'ref' ? '' : `<span class="ghost" style="width:${(TP.ref[i] / TSCALE * 100).toFixed(1)}%"></span>`}<span class="hb ${k}" id="hb-${k}${i}"></span></span><span class="hv" id="hv-${k}${i}"></span></span>`).join('') + '</div>').join('') +
+    `<div class="th-row th-foot first" role="row"><span class="th-doc" role="rowheader">Rank of d⁺</span>${KEYS.map(k => `<span class="fv" role="cell" id="rk-${k}"></span>`).join('')}</div>` +
+    `<div class="th-row th-foot" role="row"><span class="th-doc" role="rowheader">KL from reference</span>${KEYS.map(k => `<span class="fv" role="cell" id="kl-${k}"></span>`).join('')}</div>`);
+  function setFocus(k){
+    $('#thesis').dataset.focus = k;
+    $$('#thesis button[data-focus]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.focus === k)));
+    $('#th-grp').textContent = 'Internal query representation (q′)';
+    $('#th-focus-note').textContent = k === 'pr'
+      ? 'Without QPR: the contrastive objective does not explicitly align these two relevance distributions. The illustrative discrepancy is larger.'
+      : 'With QPR: KL regularization encourages the internal query distribution to align with the original query distribution, as illustrated by the closer bars.';
+    KEYS.forEach(key => {
+      const p = TP[key];
+      p.forEach((v,i) => {
+        $('#hb-' + key + i).style.width = (v / TSCALE * 100).toFixed(1) + '%';
+        $('#hv-' + key + i).textContent = Math.round(v * 100) + '%';
+      });
+      $('#rk-' + key).textContent = ordn(rankPos(p));
+      $('#kl-' + key).textContent = key === 'ref' ? '–' : Math.max(0, klv(TP.ref, p)).toFixed(2);
+    });
+  }
+  $$('#thesis button[data-focus]').forEach(b => b.addEventListener('click', () => setFocus(b.dataset.focus)));
+  setFocus('qpr');
+
+  /* ---------- case study ---------- */
+  const CASES = [
+    { q:'What is an efficient market',
+      inst:'I am a consultant for a fintech startup that aims to democratize financial information. Our latest project involves creating educational content that <span class="hi">explains complex financial theories in simple terms</span>. For this project, I need resources that explain the efficient market hypothesis in a way that would be clear to people without a financial background.',
+      pr:'The theory commonly referred to as <span class="hq">the efficient market hypothesis (EMH)</span> posits that asset prices in the financial markets incorporate and mirror all existing information relating to the asset’s fundamental value. The hypothesis supports the prudence of portfolio diversification …',
+      prV:[true,false],
+      ours:'<span class="hq">An efficient market is</span> one where the prices of things like stocks or bonds are an accurate representation of all the known details that could affect their worth. <span class="hi">It’s like a fruit market where every buyer and seller knows exactly how fresh and tasty every apple or orange is – that knowledge is included in the price they agree upon.</span> … time.',
+      oursV:[true,true],
+      type:'Failure mode 1 · Query satisfied, instruction ignored',
+      read:'Promptriever retrieves a technical definition that is relevant to the query but does not satisfy the request for an accessible explanation. QPR retrieves a passage that addresses both the query and the instruction through an everyday analogy.' },
+    { q:'What normal blood pressure by age',
+      inst:'I am a fitness coach specializing in senior health. My search has to <span class="hi">reflect exercises that are advisable for different age groups</span> taking into account their normal blood pressure levels, so my exercise programs can enhance cardiovascular health without undue risk.',
+      pr:'<span class="hi">As a wellness professional devising exercise routines for the older demographic</span>, incorporating gentle yet effective activities is paramount for enhancing circulatory health, particularly in facilitating the expansion of arterial walls, crucial for robust blood flow. … well-being of those you guide.',
+      prV:[false,true],
+      ours:'To utilize <span class="hq">a blood pressure reference table</span>, identify the age span of interest to observe standard upper (systolic) and lower (diastolic) values, as indicated by Disabled World. … This knowledge is crucial for <span class="hi">tailoring physical activity plans that promote cardiac wellness</span> while …',
+      oursV:[true,true],
+      type:'Failure mode 2 · Instruction followed, query ignored',
+      read:'Promptriever retrieves exercise-focused guidance without addressing normal blood pressure by age. QPR retrieves a passage that discusses age-specific blood pressure references and connects them to exercise planning.' }
+  ];
+  const pills = v => `<span class="pill ${v[0]?'yes':''} q"><span class="dot"></span>Query ${v[0]?'covered':'missed'}</span><span class="pill ${v[1]?'yes':''} i"><span class="dot"></span>Instruction ${v[1]?'covered':'missed'}</span>`;
+  function showCase(i){
+    const c = CASES[i];
+    $('#cs-q').innerHTML = `<span class="hq">${c.q}</span>`;
+    $('#cs-inst').innerHTML = c.inst;
+    $('#cs-pr').innerHTML = c.pr; $('#cs-ours').innerHTML = c.ours;
+    $('#cs-pv').innerHTML = pills(c.prV); $('#cs-ov').innerHTML = pills(c.oursV);
+    $('#cs-type').textContent = c.type;
+    $('#cs-read').textContent = c.read;
+    $$('#cs [data-case]').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.case === i)));
+  }
+  $$('#cs [data-case]').forEach(b => b.addEventListener('click', () => showCase(+b.dataset.case)));
+  $('#hl-q').addEventListener('change', e => $('#cs').classList.toggle('show-q', e.target.checked));
+  $('#hl-i').addEventListener('change', e => $('#cs').classList.toggle('show-i', e.target.checked));
+  showCase(0);
+
+  /* ---------- figure toggle ---------- */
+  const CAPS = {
+    a: '(a) Without QPR. Standard and instruction-augmented retrieval are optimized with contrastive objectives, without explicitly aligning the internal query representation with the original query. For simplicity, the diagram omits the standard negatives also used in instruction-augmented InfoNCE (see Eq. 2).',
+    b: '(b) With QPR. The hidden state at the last query token within q_inst (e_q′) is used to score the standard training set D_q. KL divergence encourages consistency with the original query’s relevance distribution. The gold connection denotes the added regularization term; the two contrastive objectives remain unchanged. As in (a), the diagram omits the standard negatives also used in instruction-augmented InfoNCE (Eq. 2).'
+  };
+  function setFig(s){
+    $('#fig').dataset.state = s;
+    $$('#fig [data-state]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.state === s)); });
+    $('#fig-cap').textContent = CAPS[s];
+    $('#fig-svg').setAttribute('aria-label', CAPS[s]);
+  }
+  $$('#fig button[data-state]').forEach(b => b.addEventListener('click', () => setFig(b.dataset.state)));
+  setFig('b');
+
+  /* ---------- KL toy ---------- */
+  const DOCS = ['d⁺','d₁⁻','d₂⁻','d₃⁻','d₄⁻'];
+  const SQ = [3.0,1.6,1.2,0.6,0.2];
+  const SD = [1.0,2.8,1.0,0.6,0.4];
+  const softmax = s => { const m = Math.max(...s); const e = s.map(x => Math.exp(x - m)); const z = e.reduce((a,b)=>a+b,0); return e.map(x => x/z); };
+  const rowsEl = $('#toy-rows');
+  rowsEl.innerHTML = DOCS.map((d,i) => `<div class="toy-row"><span class="toy-lab">${d}</span><div class="toy-bars"><div class="tb q" id="tq${i}"></div><div class="tb qp" id="tp${i}"></div></div><span class="toy-val" id="tv${i}"></span></div>`).join('');
+  function toy(){
+    const t = +$('#drift').value / 100;
+    const p = softmax(SQ), sp = SQ.map((v,i) => (1-t)*v + t*SD[i]), pp = softmax(sp);
+    let kl = 0; p.forEach((v,i) => { kl += v * Math.log(v/pp[i]); });
+    p.forEach((v,i) => {
+      $('#tq'+i).style.width = (v*100).toFixed(1)+'%';
+      $('#tp'+i).style.width = (pp[i]*100).toFixed(1)+'%';
+      $('#tv'+i).textContent = `${(v*100).toFixed(0)}% · ${(pp[i]*100).toFixed(0)}%`;
+    });
+    $('#toy-kl').textContent = Math.max(0,kl).toFixed(3);
+    $('#toy-pen').textContent = (0.1*Math.max(0,kl)).toFixed(3);
+    const top = pp.indexOf(Math.max(...pp));
+    $('#toy-top').textContent = DOCS[top];
+    $('#toy-top').style.color = top === 0 ? 'var(--ink)' : 'var(--c-base)';
+  }
+  $('#drift').addEventListener('input', toy); toy();
+
+  /* ---------- results tables ---------- */
+  const R = (n,s,t,b1,v,extra={}) => ({n,s,t,b1,v,...extra});
+  const DATA = {
+    instructir: {
+      kind:'Instruction following',
+      groups:[['Original',4],['Subset (paraphrased instructions)',2]],
+      cols:[{l:'nDCG@10',b:'hi'},{l:'Robust@10',b:'hi'},{l:'QPD',b:'lo',d:2},{l:'InstFol',b:'hi'},{l:'nDCG@10',b:'hi'},{l:'Robust@10',b:'hi'}],
+      rows:[
+        R('MonoT5','T5 3B','cross',0,[76.6,40.2,null,null,73.5,66.1]),
+        R('Mistral','Mistral 7B Instruct','cross',0,[63.1,35.3,null,null,55.1,50.1]),
+        R('FollowIR','Mistral 7B Instruct','cross',0,[81.3,71.5,null,null,61.3,56.9]),
+        R('BM25','–','lexical',0,[76.0,26.9,0.80,17.1,61.6,41.0]),
+        R('TART-Contriever','110M','bi',0,[84.8,47.5,0.12,9.9,85.6,76.4]),
+        R('Instructor XL','GTR 1.5B','bi',0,[85.8,44.7,0.63,5.2,47.8,43.0]),
+        R('E5-Mistral','Mistral 7B','bi',0,[86.6,56.1,0.04,2.8,86.3,80.0]),
+        R('NV-Retriever','Mistral 7B','bi',0,[85.3,51.5,0.01,2.8,84.1,79.2]),
+        R('GRIT','Mistral 7B','bi',0,[85.6,54.1,0.04,4.1,85.1,78.7]),
+        R('RepLLaMA','Llama 3.2 1B','bi',1,[81.5,44.6,0.09,2.3,79.5,70.9]),
+        R('Promptriever','Llama 3.2 1B','bi',1,[90.8,60.1,0.06,4.1,89.9,83.5],{base:1}),
+        R('QPR (ours)','Llama 3.2 1B','bi',1,[91.5,62.6,0.03,4.3,90.1,83.7],{ours:1,sig:[0,1,4,5]})
+      ],
+      note:'Same backbone, data and hyperparameters as Promptriever. QPR raises Robustness@10 by 2.5 on the Original split and halves query-preserving degradation (QPD 0.06 → 0.03). Among bi-encoders, QPR is best on nDCG and Robustness@10. BM25 has the highest InstFol and NV-Retriever the lowest QPD.'
+    },
+    followir: {
+      kind:'Instruction following',
+      groups:[['Robust04',2],['News21',2],['Core17',2],['Average',2]],
+      cols:[{l:'MAP',b:'hi'},{l:'p-MRR',b:'hi',s:1},{l:'nDCG',b:'hi'},{l:'p-MRR',b:'hi',s:1},{l:'MAP',b:'hi'},{l:'p-MRR',b:'hi',s:1},{l:'Score',b:'hi'},{l:'p-MRR',b:'hi',s:1}],
+      rows:[
+        R('MonoT5','T5 3B','cross',0,[27.3,4.0,16.5,1.8,18.2,1.8,20.7,2.5]),
+        R('Mistral','Mistral 7B Instruct','cross',0,[23.2,12.6,27.2,4.8,19.7,13.0,23.4,10.1]),
+        R('FollowIR','Mistral 7B Instruct','cross',0,[24.8,13.7,29.6,6.3,20.0,16.5,24.8,12.2]),
+        R('BM25','–','lexical',0,[12.1,-3.1,19.3,-2.1,8.1,-1.1,13.2,-2.1]),
+        R('TART-Contriever','110M','bi',0,[14.3,-9.0,21.8,-3.0,13.3,-3.0,16.5,-5.0]),
+        R('Instructor XL','GTR 1.5B','bi',0,[19.7,-8.1,26.1,-0.9,16.8,0.7,20.9,-2.8]),
+        R('E5-Mistral','Mistral 7B','bi',0,[23.1,-9.6,27.8,-0.9,18.3,0.1,23.1,-3.5]),
+        R('Google Gecko','1.2B','bi',0,[23.3,-2.4,29.5,3.9,23.2,5.4,25.3,2.3]),
+        R('NV-Retriever','Mistral 7B','bi',0,[25.5,-3.7,24.6,-0.5,20.1,1.7,23.4,-0.8]),
+        R('GRIT','Mistral 7B','bi',0,[28.6,-1.7,24.4,-1.0,20.8,2.6,24.6,-0.0]),
+        R('InF-IR','Llama 3.2 1B','bi',1,[16.8,6.0,20.8,0.7,13.9,3.8,17.2,3.5]),
+        R('RepLLaMA','Llama 3.2 1B','bi',1,[22.2,-7.9,24.8,-0.8,18.2,0.4,21.7,-2.7]),
+        R('Promptriever','Llama 3.2 1B','bi',1,[25.9,1.0,26.4,2.3,20.8,5.0,24.3,2.7],{base:1}),
+        R('QPR (ours)','Llama 3.2 1B','bi',1,[26.8,3.1,29.7,4.7,20.7,6.1,25.8,4.6],{ours:1,sig:[2]})
+      ],
+      note:'QPR achieves the highest average retrieval score among the listed models and improves average p-MRR by 1.9 points over Promptriever. The FollowIR cross-encoder achieves higher p-MRR, while QPR retains the efficiency of a bi-encoder architecture.'
+    },
+    msmarco: {
+      kind:'Standard retrieval · in domain',
+      cols:[{l:"DL’19 nDCG@10",b:'hi'},{l:"DL’20 nDCG@10",b:'hi'},{l:'Dev MRR@10',b:'hi'},{l:'Average',b:'hi'}],
+      rows:[
+        R('RepLLaMA','Llama 3.2 1B','bi',1,[71.2,67.1,38.9,59.0]),
+        R('Promptriever','Llama 3.2 1B','bi',1,[73.0,68.8,38.9,60.1],{base:1}),
+        R('QPR (ours)','Llama 3.2 1B','bi',1,[73.9,68.9,38.9,60.5],{ours:1})
+      ],
+      note:'QPR improves standard retrieval on DL’19 and DL’20 while maintaining the same MRR@10 on the MS MARCO Dev set.'
+    }
+  };
+  const BEIR = [
+    ['FiQA',43.28,39.45,42.17,42.07,42.48,42.26],['NFCorpus',37.72,33.85,37.61,36.46,37.80,36.86],
+    ['SCIDOCS',19.56,19.40,19.01,19.81,19.38,19.87],['SciFact',75.93,76.66,74.57,75.57,75.21,75.80],
+    ['TREC-COVID',85.21,80.89,84.32,84.22,86.40,83.91],['Touché-2020',31.84,30.99,31.24,30.50,29.90,29.19],
+    ['Quora',87.59,87.00,87.73,87.61,87.84,87.99],['NQ',59.07,54.37,59.88,58.82,59.63,58.97],
+    ['ArguAna',57.85,57.80,56.02,57.28,54.85,57.21],['HotpotQA',67.71,66.46,67.51,67.00,67.15,66.57],
+    ['FEVER',82.32,84.14,82.51,84.04,83.64,84.49],['Climate-FEVER',17.29,26.37,26.68,28.75,25.68,27.72],
+    ['DBPedia',42.10,38.48,41.75,40.91,42.75,42.06]
+  ];
+  const BEIR_AVG = ['Average',54.42,53.53,54.69,54.84,54.82,54.84];
+  const NOTE_BEIR = ['Without a prompt, QPR slightly improves average nDCG@10 over Promptriever (54.82 vs. 54.69). Improvements vary by dataset, with the largest gains on TREC-COVID and FEVER, and declines on Touché-2020, ArguAna and Climate-FEVER.',
+                     'With a generic prompt, QPR and Promptriever achieve the same average nDCG@10 (54.84), with mixed changes across datasets.'];
+
+  const st = { tab:'instructir', f:'all', dl:true, b:0, o:'paper' };
+  const fmt = (v, c={}) => {
+    if (v == null) return '–';
+    const neg = v < 0 || Object.is(v,-0);
+    const s = Math.abs(v).toFixed(c.d ?? 1);
+    return c.s ? (neg ? '−' : '+') + s : (neg ? '−' : '') + s;
+  };
+  const delta = (a, b, c) => {
+    const d = +(a - b).toFixed(c.d ?? 1);
+    const good = c.b === 'lo' ? d < 0 : d > 0;
+    const cls = d === 0 ? 'eq0' : (good ? '' : 'dn');
+    const txt = d === 0 ? '±0' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(c.d ?? 1);
+    return `<span class="dl ${cls}">${txt}</span>`;
+  };
+
+  function renderStd(){
+    const D = DATA[st.tab];
+    const rows = D.rows.filter(r => st.f === 'all' || (st.f === 'bi' && r.t === 'bi') || (st.f === '1b' && r.b1));
+    const best = D.cols.map((c,i) => {
+      const vs = rows.map(r => r.v[i]).filter(v => v != null);
+      return vs.length ? (c.b === 'lo' ? Math.min(...vs) : Math.max(...vs)) : null;
+    });
+    const base = D.rows.find(r => r.base);
+    let h = '<thead>';
+    if (D.groups) {
+      h += '<tr class="hg"><th rowspan="2" style="text-align:left;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--ink-2)">Model</th><th rowspan="2" class="size" style="text-align:left;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--ink-2)">Backbone</th>' + D.groups.map(([g,n]) => `<th colspan="${n}">${g}</th>`).join('') + '</tr><tr>';
+    } else {
+      h += '<tr><th>Model</th><th class="size">Backbone</th>';
+    }
+    h += D.cols.map(c => `<th>${c.l}<span class="dir">${c.b === 'lo' ? '↓' : '↑'}</span></th>`).join('') + '</tr></thead><tbody>';
+    const types = new Set(rows.map(r => r.t));
+    let last = null;
+    rows.forEach(r => {
+      if (types.size > 1 && r.t !== last) { h += `<tr class="gr"><td colspan="${D.cols.length + 2}">${r.t === 'cross' ? 'Cross-encoders' : r.t === 'lexical' ? 'Lexical retrieval' : 'Bi-encoders'}</td></tr>`; last = r.t; }
+      h += `<tr class="${r.ours ? 'ours' : ''}${r.base ? ' base' : ''}"><td>${r.n}</td><td class="size">${r.s}</td>`;
+      r.v.forEach((v,i) => {
+        const c = D.cols[i];
+        const isBest = v != null && v === best[i];
+        const sig = r.sig && r.sig.includes(i) ? '<span class="sig">†</span>' : '';
+        const dl = r.ours && st.dl && v != null && base.v[i] != null ? delta(v, base.v[i], c) : '';
+        h += `<td class="num${isBest ? ' best' : ''}">${fmt(v,c)}${sig}${dl}</td>`;
+      });
+      h += '</tr>';
+    });
+    $('#res-table').innerHTML = h + '</tbody>';
+    $('#res-note').textContent = D.note;
+    $('#res-kind').textContent = D.kind;
+  }
+
+  function renderBeir(){
+    const o = st.b, MAX = 2.5;
+    let rows = BEIR.map(r => ({ n:r[0], rep:r[1+o], pr:r[3+o], ours:r[5+o] }));
+    rows.forEach(r => r.d = +(r.ours - r.pr).toFixed(2));
+    if (st.o === 'gain') rows = rows.slice().sort((a,b) => b.d - a.d);
+    const cell = (v, best) => `<td class="num${v === best ? ' best' : ''}">${v.toFixed(2)}</td>`;
+    const bar = d => {
+      const w = Math.min(Math.abs(d), MAX) / MAX * 50;
+      return `<td class="bar-cell"><div class="bar" role="img" aria-label="${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(2)}"><i class="${d >= 0 ? 'up' : 'dn'}" style="width:${w}%"></i></div></td>`;
+    };
+    const dtxt = d => `<td class="num" style="color:${d > 0 ? 'var(--ours-ink)' : d < 0 ? 'var(--c-base)' : 'var(--ink-3)'}">${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d).toFixed(2)}</td>`;
+    let h = '<thead><tr><th>Dataset</th><th>RepLLaMA</th><th>Promptriever</th><th>QPR (ours)</th><th>Δ vs Promptriever</th><th class="bar-cell" style="text-align:center"><span style="color:var(--c-base)">Promptriever better</span> · <span style="color:var(--ours-ink)">QPR better</span></th></tr></thead><tbody>';
+    rows.forEach(r => {
+      const best = Math.max(r.rep, r.pr, r.ours);
+      h += `<tr><td>${r.n}</td>${cell(r.rep,best)}${cell(r.pr,best)}${cell(r.ours,best)}${dtxt(r.d)}${bar(r.d)}</tr>`;
+    });
+    const a = { rep:BEIR_AVG[1+o], pr:BEIR_AVG[3+o], ours:BEIR_AVG[5+o] };
+    const ab = Math.max(a.rep, a.pr, a.ours), ad = +(a.ours - a.pr).toFixed(2);
+    h += `<tr class="avg"><td>Average (reported)</td>${cell(a.rep,ab)}${cell(a.pr,ab)}${cell(a.ours,ab)}${dtxt(ad)}${bar(ad)}</tr></tbody>`;
+    $('#res-table').innerHTML = h;
+    $('#res-note').textContent = NOTE_BEIR[o] + ' Bars span ±2.5 nDCG@10.';
+    $('#res-kind').textContent = 'Standard retrieval · out of domain, zero-shot nDCG@10';
+  }
+
+  function renderRes(){
+    const isB = st.tab === 'beir';
+    $('#res-filters').hidden = isB || st.tab === 'msmarco';
+    $('#beir-ctl').hidden = !isB;
+    $('#dl-wrap').hidden = isB;
+    isB ? renderBeir() : renderStd();
+  }
+  const press = (sel, attr, val) => $$(sel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === val)));
+  $$('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    st.tab = b.dataset.tab;
+    $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    renderRes();
+  }));
+  $$('[data-f]').forEach(b => b.addEventListener('click', () => { st.f = b.dataset.f; press('[data-f]','f',st.f); renderRes(); }));
+  $$('[data-b]').forEach(b => b.addEventListener('click', () => { st.b = +b.dataset.b; press('[data-b]','b',b.dataset.b); renderRes(); }));
+  $$('[data-o]').forEach(b => b.addEventListener('click', () => { st.o = b.dataset.o; press('[data-o]','o',st.o); renderRes(); }));
+  $('#show-dl').addEventListener('change', e => { st.dl = e.target.checked; renderRes(); });
+  renderRes();
+
+  /* ---------- backbone chart ---------- */
+  const BB = ['Qwen2.5 0.5B','Llama 3.2 1B','Llama 3.2 3B'];
+  const SC = {
+    ndcg:{ l:'InstructIR nDCG', lo:75, hi:95, step:5, v:[[79.3,83.7],[90.8,91.5],[90.5,91.3]] },
+    rob:{ l:'InstructIR Robustness@10', lo:20, hi:70, step:10, v:[[30.3,39.4],[60.1,62.6],[57.5,60.5]] },
+    msm:{ l:'MS MARCO average', lo:30, hi:65, step:5, v:[[33.8,36.5],[60.1,60.5],[61.1,61.3]] }
+  };
+  const RR = 58, T = 16, RH = 42, H = T + RH*3 + 28;
+  let cur = 'rob';
+  function drawSC(k){
+    cur = k;
+    const m = SC[k];
+    const W = Math.max(300, Math.round($('#sc-wrap').clientWidth - 32));
+    const L = W < 520 ? 98 : 124;
+    const x = v => L + (v - m.lo) / (m.hi - m.lo) * (W - L - RR);
+    let s = '';
+    for (let t = m.lo; t <= m.hi + 1e-9; t += m.step) {
+      s += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${T + RH*3}" class="ch-grid"/><text x="${x(t)}" y="${T + RH*3 + 18}" text-anchor="middle" class="ch-tick">${t}</text>`;
+    }
+    m.v.forEach(([a,b],i) => {
+      const y = T + RH*i + RH/2;
+      s += `<rect class="ch-hit" x="0" y="${T + RH*i}" width="${W}" height="${RH}" data-i="${i}"/>`;
+      s += `<text x="${L - 14}" y="${y + 4}" text-anchor="end" class="ch-row">${BB[i]}</text>`;
+      s += `<line x1="${x(a)}" x2="${x(b)}" y1="${y}" y2="${y}" class="ch-conn"/>`;
+      s += `<circle cx="${x(a)}" cy="${y}" r="5" class="ch-base"/><circle cx="${x(b)}" cy="${y}" r="6.5" class="ch-ours"/>`;
+      s += `<text x="${W - 6}" y="${y + 4}" text-anchor="end" class="ch-dl">+${(b - a).toFixed(1)}</text>`;
+    });
+    const svg = $('#sc-svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = s;
+    svg.setAttribute('aria-label', `${m.l} by backbone: ` + m.v.map(([a,b],i) => `${BB[i]} ${a} to ${b}`).join('; '));
+    const tip = $('#sc-tip');
+    $$('.ch-hit', svg).forEach(r => {
+      r.addEventListener('mouseenter', () => {
+        const i = +r.dataset.i, [a,b] = m.v[i];
+        const sc = svg.getBoundingClientRect().width / W;
+        tip.innerHTML = `<b>${BB[i]}</b> · ${m.l}<br>Promptriever ${a.toFixed(1)} → QPR ${b.toFixed(1)}`;
+        tip.style.left = (16 + x(b) * sc) + 'px';
+        tip.style.top = (8 + (T + RH*i + 4) * sc) + 'px';
+        tip.hidden = false;
+      });
+      r.addEventListener('mouseleave', () => { tip.hidden = true; });
+    });
+    $('#sc-table').innerHTML = `<thead><tr><th>Backbone</th><th>Promptriever</th><th>+ KL (QPR)</th><th>Gain</th></tr></thead><tbody>` +
+      m.v.map(([a,b],i) => `<tr><td>${BB[i]}</td><td class="num">${a.toFixed(1)}</td><td class="num">${b.toFixed(1)}</td><td class="num" style="color:var(--ours-ink)">+${(b-a).toFixed(1)}</td></tr>`).join('') + '</tbody>';
+    press('[data-m]','m',k);
+  }
+  $$('[data-m]').forEach(b => b.addEventListener('click', () => drawSC(b.dataset.m)));
+  drawSC('rob');
+  let raf = 0;
+  try { new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => drawSC(cur)); }).observe($('#sc-wrap')); } catch (_) {}
+
+  /* ---------- active section in navigation ---------- */
+  const navLinks = $$('.toc a:not(.home)');
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  function updateNav(){
+    let current = -1;
+    sections.forEach((sec,i) => { if(sec.getBoundingClientRect().top < innerHeight * .35) current = i; });
+    navLinks.forEach((a,i) => { a.classList.toggle('on', i === current); if(i === current) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll',updateNav,{passive:true});
+  addEventListener('resize',updateNav,{passive:true});
+  updateNav();
+
+  /* ---------- copy bibtex ---------- */
+  $('#copy-bib').addEventListener('click', e => {
+    const btn = e.currentTarget, txt = $('#bib-text').textContent;
+    const done = m => { btn.textContent = m; setTimeout(() => btn.textContent = 'Copy BibTeX', 1600); };
+    const select = () => { const r = document.createRange(); r.selectNodeContents($('#bib-text')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected, press Ctrl+C'); };
+    try { navigator.clipboard.writeText(txt).then(() => done('Copied'), select); } catch (_) { select(); }
+  });
+})();
+</script>
+</body>
+</html>

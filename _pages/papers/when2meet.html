@@ -1,0 +1,1138 @@
+---
+# Standalone project page: rendered without the site layout.
+# The Publications/About panels read the fields below, and this page reuses them,
+# so edit title, badge, authors and links here only.
+layout: null
+title: "CANINE 모델을 활용한 온라인 대화에서 시간일정 추출"
+subtitle: "Extracting Time and Date Scheduling from Online Dialogue"
+short_title: 온라인 대화 시간일정 추출
+permalink: /publications/when2meet/
+publication_group: Domestic
+publication_order: 4
+badge: KCC 2022
+venue: 2022년 한국컴퓨터종합학술대회 논문집 (KCC 2022)
+authors: "김혜원, 송현제"
+affiliation: 전북대학교 전자정보공학부
+year: 2022
+pdf: /assets/pdf/when2meet.pdf
+code: https://github.com/deu05232/when2meet_model
+preview: /assets/img/publication_preview/when2meet.png
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="‘{{ page.title | escape }}’({{ page.badge | escape }}) 프로젝트 페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#16202C; --ink-2:#465263; --ink-3:#6F7A8B;
+  --rule:#DCE1E8; --rule-2:#ECEFF3; --bar:#C6CDD7;
+  --accent:#2A47C2; --accent-ink:#FFFFFF; --accent-soft:#E6EAFA;
+  --p1:#2A47C2; --p2:#C2741A; --p3:#138468; --p4:#8B48B3;
+  --hl-date:#CDE4FF; --hl-time:#FCEB97; --hl-ref:#E2D6FA; --hl-noise:#F9CCDD;
+  --good:#167A4A; --bad:#B23A3A; --warn-soft:#FFEFD2;
+  --serif:"Newsreader","Noto Serif KR","Iowan Old Style",Georgia,serif;
+  --sans:"IBM Plex Sans","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --measure:40rem; --wide:66rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11151B; --surface:#181D25; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+    --rule:#2B323D; --rule-2:#212731; --bar:#3B4451;
+    --accent:#8FA3FF; --accent-ink:#0E1220; --accent-soft:rgba(143,163,255,.15);
+    --p1:#8FA3FF; --p2:#E9A24E; --p3:#45C9A2; --p4:#C690EA;
+    --hl-date:rgba(90,160,255,.32); --hl-time:rgba(240,210,60,.30); --hl-ref:rgba(160,120,255,.34); --hl-noise:rgba(240,90,150,.32);
+    --good:#5CCB8F; --bad:#F08A8A; --warn-soft:rgba(233,162,78,.18);
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.8 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button,input{font:inherit;color:inherit}
+sub,sup{line-height:0}
+[hidden]{display:none!important}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Back link to the site */
+.back{display:inline-block;font:500 .875rem/1 var(--sans);color:var(--ink-2);text-decoration:none;margin:0 0 1.5rem}
+.back:hover{color:var(--ink)}
+
+/* Section navigation: sticky bar below the hero on narrow screens, side rail on wide ones */
+.layout{border-top:1px solid var(--rule)}
+.content > .sec:first-child{border-top:0}
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.toc-inner{display:flex;gap:1.4rem;align-items:center;height:3.1rem;overflow-x:auto;scrollbar-width:none;max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{font:500 .875rem/1 var(--sans);color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:1rem 0 .9rem;border-bottom:2px solid transparent}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.toc .home{font-weight:600;color:var(--ink);margin-right:auto}
+@media (min-width:1024px){
+  html{scroll-padding-top:0}
+  .layout{display:grid;grid-template-columns:minmax(12.5rem,1fr) minmax(0,var(--wide)) minmax(0,1fr)}
+  .toc{grid-column:1;display:flex;justify-content:flex-end;position:static;z-index:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+  .toc-inner{position:sticky;top:0;align-self:flex-start;flex-direction:column;align-items:stretch;gap:0;width:11rem;height:auto;max-height:100vh;overflow-y:auto;margin:0;padding:4.75rem 0 2rem}
+  .toc a{white-space:normal;line-height:1.35;padding:.5rem 0 .5rem .9rem;border-bottom:0;border-left:2px solid var(--rule)}
+  .toc a.on{border-left-color:var(--accent)}
+  .toc .home{margin:0 0 .9rem;padding-left:0;border-left:0}
+  .content{grid-column:2;min-width:0}
+}
+
+/* Hero */
+.hero{padding:4.5rem 0 3.5rem}
+.venue{font:500 .9375rem/1.3 var(--sans);color:var(--ink-2);margin:0 0 1.25rem}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.22;letter-spacing:-.02em;margin:0;font-variation-settings:"opsz" 72;max-width:32ch;text-wrap:balance}
+.subtitle{font:400 clamp(1.15rem,2.2vw,1.5rem)/1.35 var(--serif);color:var(--ink-2);margin:.9rem 0 0;max-width:36ch;word-break:normal}
+.authors{font:400 1.0625rem/1.5 var(--sans);margin:1.6rem 0}
+.authors .affil{display:block;color:var(--ink-3);font-size:.9375rem}
+.links{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:500 .9375rem/1 var(--sans);padding:.72rem 1.05rem;border-radius:9px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--ink-3);opacity:1}
+.btn svg{width:1em;height:1em;flex:none}
+
+.problem{font:400 clamp(1.08rem,1.7vw,1.22rem)/1.8 var(--serif);max-width:42rem;margin:2.6rem 0 0;color:var(--ink)}
+.probe{margin-top:3.5rem}
+.probe-title{font:600 1.45rem/1.2 var(--serif);margin:0 0 1.2rem}
+.probe-grid{display:grid;grid-template-columns:17.5rem minmax(0,1fr);gap:2rem;align-items:start}
+.probe-nav{display:flex;flex-direction:column;gap:1rem}
+.nav-group{display:flex;flex-direction:column;gap:.15rem}
+.nav-q{font:400 .8438rem/1.3 var(--sans);color:var(--ink-3);margin:0 0 .3rem .85rem}
+.nav-btn{position:relative;display:flex;justify-content:space-between;align-items:center;gap:.75rem;width:100%;text-align:left;border:0;background:transparent;border-radius:9px;padding:.62rem .85rem;font:500 .9375rem/1.3 var(--sans);color:var(--ink-2);cursor:pointer}
+.nav-btn:hover{background:var(--rule-2);color:var(--ink)}
+.nav-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.nav-btn[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:.5rem;bottom:.5rem;width:3px;border-radius:2px;background:var(--accent)}
+.nav-btn .tag{font:500 .75rem/1 var(--sans);color:var(--ink-3);flex:none}
+.probe-q{font:600 1.45rem/1.4 var(--serif);margin:.1rem 0 .4rem}
+.probe-change{font:400 .9688rem/1.65 var(--sans);color:var(--ink-2);margin:0 0 1rem;max-width:44rem}
+
+/* Segmented controls */
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;background:var(--rule-2);border-radius:11px}
+.seg button{font:500 .875rem/1.15 var(--sans);color:var(--ink-2);background:transparent;border:0;padding:.5rem .8rem;border-radius:8px;cursor:pointer;text-align:left}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(0,0,0,.06)}
+.seg .sub{display:block;font-size:.75rem;font-weight:400;color:var(--ink-3);margin-top:.15rem}
+.seg.small button{font-size:.8125rem;padding:.4rem .65rem}
+
+/* Request card + chat lines */
+.request-card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:1.2rem 1.3rem 1.05rem}
+.request-meta{display:flex;justify-content:space-between;gap:1rem;font:500 .8125rem/1.2 var(--sans);color:var(--ink-3);margin-bottom:.7rem}
+.request{font:400 1.03rem/2.1 var(--mono);margin:0;overflow-wrap:anywhere}
+.chat{display:grid;gap:.2rem;margin:0}
+.msg{display:grid;grid-template-columns:2.3rem 2.3rem minmax(0,1fr) auto;align-items:center;gap:.55rem;padding:.4rem .5rem;border-radius:9px;font:400 1rem/1.7 var(--sans)}
+.msg .num{font:500 .75rem/1 var(--mono);color:var(--ink-3)}
+.who{font:600 .75rem/1 var(--sans);color:var(--pc);background:color-mix(in srgb,var(--pc) 13%,transparent);padding:.32rem 0;border-radius:6px;text-align:center}
+.msg .txt{overflow-wrap:anywhere;word-break:normal}
+.hl{--hlc:transparent;background-image:linear-gradient(var(--hlc),var(--hlc));background-repeat:no-repeat;background-size:100% 82%;background-position:0 55%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;border-radius:.2em}
+.hl-date{--hlc:var(--hl-date)} .hl-time{--hlc:var(--hl-time)} .hl-ref{--hlc:var(--hl-ref)} .hl-noise{--hlc:var(--hl-noise)}
+.hl.sweep{animation:sweep .75s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--i,0) * 140ms + 200ms)}
+@keyframes sweep{from{background-size:0% 82%}}
+.answer{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--rule);font:400 .875rem/1.4 var(--sans);color:var(--ink-2)}
+.answer code{font:500 .9375rem/1.4 var(--mono);color:var(--accent);background:var(--accent-soft);padding:.3rem .55rem;border-radius:7px}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--rule-2);font:400 .8125rem/1.3 var(--sans);color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;flex:none}
+.legend i.dash{background:transparent!important;border:1px dashed var(--bar)}
+.finding{font:400 1.125rem/1.75 var(--serif);max-width:var(--measure);margin:1.15rem 0 0;color:var(--ink)}
+.finding a{font:500 .9375rem/1 var(--sans);white-space:nowrap}
+
+/* Sections */
+.sec{padding:4.75rem 0;border-top:1px solid var(--rule)}
+h2{font:700 2rem/1.25 var(--serif);letter-spacing:-.012em;margin:0 0 1rem}
+h3{font:600 1.4rem/1.35 var(--serif);margin:3.5rem 0 .8rem}
+h4{font:600 1.1rem/1.4 var(--serif);margin:0 0 .4rem}
+.rq{display:inline-block;font:600 .8125rem/1 var(--sans);color:var(--accent);background:var(--accent-soft);padding:.36em .55em;border-radius:6px;vertical-align:.28em;margin-right:.55em}
+.lede{font-size:1.15rem;line-height:1.75;color:var(--ink-2)}
+.takeaway{max-width:var(--measure);margin:1.5rem 0 0;padding:.15rem 0 .15rem 1.1rem;border-left:3px solid var(--accent);font-size:1.0625rem}
+.takeaway p{margin:0 0 .6em}
+.takeaway p:last-child{margin:0}
+.eq{font:400 .95rem/1.75 var(--mono);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;margin:1.25rem 0;overflow-x:auto;max-width:var(--measure)}
+.eq .cm{color:var(--ink-3)}
+dl.bench{display:grid;grid-template-columns:max-content 1fr;gap:.6rem 1.25rem;font:400 .9375rem/1.6 var(--sans);margin:1.25rem 0;max-width:var(--measure)}
+dl.bench dt{font-weight:600}
+dl.bench dd{margin:0;color:var(--ink-2)}
+details{max-width:var(--measure);border-top:1px solid var(--rule);padding:.15rem 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font:500 .9375rem/1.3 var(--sans);padding:.8rem 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.2rem;color:var(--ink-3);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{font:400 .9375rem/1.7 var(--sans);color:var(--ink-2);padding:0 0 1rem}
+details .body p{margin:0 0 .7em}
+
+/* Figures */
+.fig{margin:1.75rem 0 1.5rem;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:1.25rem 1.35rem 1.1rem;min-width:0}
+.fig-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.9rem}
+.fig-title{font:600 .9375rem/1.3 var(--sans);margin:0}
+.caption{font:400 .8438rem/1.6 var(--sans);color:var(--ink-3);margin:.8rem 0 0;max-width:72ch}
+.grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin:1.75rem 0 1.5rem}
+.grid-2 .fig{margin:0}
+.badge{font:600 .75rem/1.15 var(--sans);padding:.34rem .5rem;border-radius:6px;white-space:nowrap;text-align:center}
+.b-up{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+.b-down{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.b-none{color:var(--ink-3);background:var(--rule-2)}
+.rep{display:inline-block;font:500 .72rem/1.3 var(--sans);color:var(--accent);background:var(--accent-soft);padding:.15rem .42rem;border-radius:5px;vertical-align:.08em;margin-left:.3rem;white-space:nowrap}
+.readout{font:400 .9375rem/1.6 var(--sans);color:var(--ink-2);margin:0;max-width:62ch}
+.readout b{color:var(--ink);font-variant-numeric:tabular-nums}
+.btn-sm{font:500 .875rem/1 var(--sans);padding:.6rem .85rem;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn-sm:hover{border-color:var(--ink-3)}
+.btn-sm.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slider-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1.1rem}
+.slider-row label{font:500 .875rem/1 var(--sans)}
+input[type=range]{accent-color:var(--accent);flex:1;min-width:10rem;max-width:26rem}
+.stepper{display:inline-flex;align-items:center;gap:.4rem}
+.stepper button{width:2rem;height:2rem;border-radius:8px;border:1px solid var(--rule);background:var(--surface);cursor:pointer;font:500 1rem/1 var(--sans)}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepper .pos{font:500 .875rem/1 var(--mono);color:var(--ink-2);min-width:3.4rem;text-align:center}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:0 -.2rem;padding:0 .2rem}
+table.data{border-collapse:collapse;width:100%;font:400 .875rem/1.45 var(--sans);font-variant-numeric:tabular-nums}
+.data th,.data td{padding:.55rem .6rem;text-align:left;border-bottom:1px solid var(--rule-2);vertical-align:top}
+.data th{font-weight:600;color:var(--ink-2)}
+.data thead th{border-bottom:1px solid var(--rule)}
+.data td:first-child{white-space:nowrap;font-weight:500}
+
+/* Walkthrough: dialogue + availability grid */
+.walk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:1.6rem;align-items:start}
+.walk-chat{max-height:33rem;overflow-y:auto;padding:.2rem;margin:-.2rem;scrollbar-width:thin}
+.walk-chat .msg{cursor:pointer;transition:opacity .2s}
+.walk-chat .msg:hover{background:var(--rule-2)}
+.msg.dim{opacity:.35}
+.msg.dim .badge{visibility:hidden}
+.msg.cur{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.walk-chat .msg.cur:hover{background:var(--bg)}
+.avail{display:grid;grid-template-columns:2.4rem repeat(7,minmax(0,1fr));gap:.3rem;align-items:center}
+.ah{text-align:center;font:600 .8125rem/1.25 var(--sans);color:var(--ink-2)}
+.ah small{display:block;font-weight:400;font-size:.6875rem;color:var(--ink-3)}
+.arow{font:600 .8125rem/1 var(--sans);color:var(--pc,var(--ink))}
+.acell{height:2.2rem;border-radius:7px;display:grid;place-items:center;font:600 .78rem/1 var(--sans);background:var(--rule-2);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.acell.open{background:transparent;border:1px dashed var(--bar)}
+.acell.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.acell.no{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.acell.hit{background:var(--accent);color:var(--accent-ink)}
+.acell.chg{animation:pop .55s ease-out}
+@keyframes pop{0%{transform:scale(.82);box-shadow:0 0 0 3px var(--accent)}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+.avail .sep{grid-column:1/-1;height:1px;background:var(--rule);margin:.25rem 0}
+.walk-side .legend{margin-top:.7rem}
+.walk-side .readout{margin-top:.9rem;min-height:3.2em}
+.note-card{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule-2)}
+.note-card .msg{padding-left:0;padding-right:0}
+dl.kv{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.45rem .8rem;margin:.6rem 0 .7rem;font:400 .875rem/1.6 var(--sans)}
+dl.kv dt{color:var(--ink-3)}
+dl.kv dd{margin:0;color:var(--ink)}
+dl.kv dd.mono{font:400 .8125rem/1.75 var(--mono)}
+.note{font:400 .9375rem/1.65 var(--sans);color:var(--ink-2);margin:0}
+
+/* Pipeline */
+.pipe{display:grid;grid-template-columns:minmax(0,.8fr) 1.7rem minmax(0,1.45fr) 1.7rem minmax(0,1.15fr) 1.7rem minmax(0,1.2fr);gap:.4rem;align-items:center}
+.pipe-models{display:grid;gap:.65rem}
+.pipe-models .stage{width:100%}
+.pipe-label{font:500 .8125rem/1.45 var(--sans);text-align:center;color:var(--ink-2);padding:.8rem .35rem;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.pipe-label small{display:block;font-size:.72rem;color:var(--ink-3);margin-top:.3rem}
+.pipe-arrow{display:block;width:100%;height:7rem;color:var(--ink-3);overflow:visible}
+.pipe-mobile-arrow{display:none}
+.model-compare{margin:1.25rem 0;max-width:var(--measure)}
+.stage{position:relative;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:.8rem .9rem .85rem;cursor:pointer;font:600 .9375rem/1.35 var(--sans);color:var(--ink-2)}
+.stage .n{display:block;font:600 .75rem/1 var(--mono);color:var(--ink-3);margin-bottom:.45rem}
+.stage small{display:block;font-weight:400;color:var(--ink-3);font-size:.78rem;line-height:1.45;margin-top:.3rem}
+.stage:hover{border-color:var(--ink-3)}
+.stage[aria-pressed="true"]{background:var(--surface);border-color:var(--accent);color:var(--ink);box-shadow:0 0 0 1px var(--accent)}
+.stage[aria-pressed="true"] .n{color:var(--accent)}
+
+.stage-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.9rem;margin-top:1.1rem}
+.stage-desc{grid-column:1/-1;font:400 .9375rem/1.7 var(--sans);color:var(--ink-2);margin:0}
+.io{border:1px solid var(--rule-2);border-radius:10px;padding:.75rem .9rem;min-width:0}
+.io-h{font:500 .75rem/1 var(--sans);color:var(--ink-3);margin:0 0 .55rem}
+.io .msg{padding:0}
+.mono-lines{font:400 .8125rem/1.8 var(--mono);color:var(--ink)}
+.out-chip{display:inline-block;font:500 .8125rem/1 var(--mono);padding:.42rem .55rem;border-radius:7px;background:var(--accent-soft);color:var(--accent);margin:0 .3rem .3rem 0}
+.io .sub{font:400 .8125rem/1.5 var(--sans);color:var(--ink-3);margin:.35rem 0 0}
+
+/* Code point explorer */
+.text-in{width:100%;font:400 1.0625rem/1.4 var(--sans);padding:.7rem .85rem;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);margin:0 0 1rem}
+.text-in:focus{outline:2px solid var(--accent);outline-offset:1px}
+.cps{display:flex;flex-wrap:wrap;gap:.35rem;min-height:3.7rem;margin-bottom:.9rem}
+.cp{display:grid;justify-items:center;gap:.3rem;min-width:3.5rem;padding:.5rem .35rem .45rem;border-radius:8px;background:var(--rule-2)}
+.cp b{font:500 1.25rem/1.1 var(--sans);color:var(--ink)}
+.cp code{font:400 .6875rem/1 var(--mono);color:var(--ink-2)}
+.cp.syl{background:var(--accent-soft)}
+.cp.jamo{background:var(--hl-noise)}
+.cp.sp{background:transparent;border:1px dashed var(--bar)}
+.cp.sp b{color:var(--ink-3)}
+.tag{display:inline-block;font:500 .8125rem/1 var(--mono);padding:.42rem .55rem;border-radius:6px;margin:0 .3rem .35rem 0}
+.tag.on{background:var(--accent-soft);color:var(--accent)}
+.tag.off{background:var(--rule-2);color:var(--ink-3);text-decoration:line-through}
+
+/* Intent classes */
+.classes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.5rem 0}
+.cls-card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1rem 1.05rem .9rem;min-width:0}
+.cls-card .badge{display:inline-block;margin-bottom:.6rem}
+.cls-card p{font:400 .875rem/1.6 var(--sans);color:var(--ink-2);margin:0 0 .7rem}
+.cls-card .msg{padding:.5rem 0 0;border-top:1px solid var(--rule-2);border-radius:0;font-size:.9375rem}
+
+/* Normalization */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:0 0 1rem;font:500 .8125rem/1 var(--sans)}
+.chain .lk{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .7rem;border-radius:8px;background:var(--rule-2);color:var(--ink-3)}
+.chain .lk b{font:600 .6875rem/1 var(--mono)}
+.chain .lk.on{background:color-mix(in srgb,var(--sc) 14%,transparent);color:var(--sc)}
+.chain .arr{color:var(--ink-3)}
+.src-cur{--sc:var(--accent)} .src-rule{--sc:var(--p4)} .src-prev{--sc:var(--p2)} .src-time0{--sc:var(--p3)}
+.srcb{display:inline-block;font:600 .75rem/1 var(--sans);padding:.32rem .45rem;border-radius:5px;color:var(--sc);background:color-mix(in srgb,var(--sc) 13%,transparent);white-space:nowrap}
+.norm-out{margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--rule-2);display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:flex-start}
+.norm-out .mono-lines{flex:1;min-width:15rem}
+
+/* Stats + metric */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:1.5rem 0}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:1rem 1.1rem}
+.stat b{display:block;font:600 2rem/1.1 var(--serif);font-variant-numeric:tabular-nums;margin-bottom:.35rem}
+.stat span{font:400 .875rem/1.4 var(--sans);color:var(--ink-2)}
+/* Results */
+.big-res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6rem;align-items:center}
+.bignum{font:600 clamp(3.2rem,8vw,4.6rem)/1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+.big-res p{margin:0;font:400 .9375rem/1.65 var(--sans);color:var(--ink-2)}
+.big-res p b{color:var(--ink)}
+.case .msg{padding:.2rem 0}
+.case-out{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.75rem;font:400 .875rem/1.4 var(--sans);color:var(--ink-2)}
+.case-out .arr{color:var(--ink-3)}
+.err-panel{margin-top:1rem}
+.err-panel .request{margin:.2rem 0 .9rem}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;margin:.9rem 0 .2rem}
+.days .acell{height:3.1rem;grid-template-rows:auto auto;align-content:center;gap:.3rem}
+.days .acell small{font:400 .6875rem/1 var(--sans);color:var(--ink-3)}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.4rem 0 .9rem;font:400 .875rem/1.4 var(--sans)}
+.steps .s{padding:.45rem .65rem;border-radius:8px;background:var(--rule-2);color:var(--ink-2)}
+.steps .s.key{background:var(--hl-ref);color:var(--ink)}
+.steps .arr{color:var(--ink-3)}
+
+/* Takeaways + cite */
+.points{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:1.1rem;max-width:var(--measure)}
+.points li{padding-left:1.2rem;position:relative}
+.points li::before{content:"";position:absolute;left:0;top:.75em;width:.45rem;height:.45rem;border-radius:2px;background:var(--accent)}
+.points strong{font-weight:600}
+pre.bib{font:400 .8125rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;overflow-x:auto;margin:1rem 0;color:var(--ink-2);word-break:normal}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--rule);font:400 .8125rem/1.5 var(--sans);color:var(--ink-3)}
+
+@media (max-width:820px){
+  .grid-2,.probe-grid,.walk{grid-template-columns:minmax(0,1fr)}
+  .probe-grid{gap:1.25rem}
+  .probe-nav{flex-direction:row;gap:.25rem;overflow-x:auto;scrollbar-width:none;padding:.25rem;margin:0 -.25rem;background:var(--rule-2);border-radius:11px}
+  .probe-nav::-webkit-scrollbar{display:none}
+  .nav-group{display:contents}
+  .nav-q{display:none}
+  .nav-btn{flex:none;width:auto;flex-direction:column;align-items:flex-start;gap:.2rem;font-size:.875rem;padding:.5rem .75rem}
+  .nav-btn[aria-pressed="true"]::before{display:none}
+  .walk-chat{max-height:19rem}
+  .classes{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pipe{grid-template-columns:minmax(0,1fr);gap:.55rem;max-width:34rem;margin:auto}
+  .pipe-models{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pipe-arrow{display:none}
+  .pipe-mobile-arrow{display:block;text-align:center;color:var(--ink-3);font:500 .8rem/1.4 var(--sans)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 1rem}
+  body{font-size:1rem}
+  .hero{padding:3rem 0 2.5rem}
+  .probe{margin-top:2.75rem}
+  .request-card{padding:1rem .9rem .9rem}
+  .fig{padding:1rem .9rem .95rem}
+  .sec{padding:3.5rem 0}
+  h2{font-size:1.65rem}
+  .msg{grid-template-columns:1.9rem 2.1rem minmax(0,1fr);gap:.45rem;font-size:.9375rem}
+  .msg .badge{grid-column:3;justify-self:start}
+  .avail{grid-template-columns:2rem repeat(7,minmax(0,1fr));gap:.2rem}
+  .acell{font-size:.6875rem;height:2rem}
+  .stage-detail{grid-template-columns:minmax(0,1fr)}
+
+
+
+  .big-res{grid-template-columns:minmax(0,1fr);gap:.8rem}
+  dl.bench{grid-template-columns:minmax(0,1fr);gap:.2rem}
+  dl.bench dd{margin-bottom:.6rem}
+  .toc-inner{padding:0 1rem}
+  .toc .home{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="wrap">
+<a class="back" href="{{ '/publications/' | relative_url }}">← Publications</a>
+<p class="venue">{{ page.badge | escape }}{% if page.location %}, {{ page.location | escape }}{% endif %}</p>
+<h1>{{ page.title | escape }}</h1>
+{% if page.subtitle %}<p class="subtitle">{{ page.subtitle | escape }}</p>{% endif %}
+<p class="authors">{{ page.authors | escape }}{% if page.affiliation %}<span class="affil">{{ page.affiliation | escape }}</span>{% endif %}</p>
+<div class="links">
+      {% if page.pdf %}<a class="btn" href="{{ page.pdf | escape }}"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 1.75h5.5L13 5.25v9H4z"></path><path d="M9.25 1.75v3.75H13"></path></svg>Paper</a>{% endif %}
+      {% if page.code %}<a class="btn ghost" href="{{ page.code | escape }}"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 16 16"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2z"></path></svg>Code</a>{% endif %}
+      <a class="btn ghost" href="#cite">BibTeX</a>
+</div>
+</div>
+<div class="wrap">
+<p class="problem">온라인 대화에서 약속 시간을 정할 때는 각 참여자가 가능한 시간과 불가능한 시간을 종합해야 한다. 이를 자동화하기 위해서는 대화로부터 시간 표현과 화자의 의도를 정확히 파악해야 한다.<br/><br/>그러나 온라인 대화에는 오타, 줄임말, 신조어뿐만 아니라 생략과 지시 표현이 빈번하게 나타나 시간 정보를 추출하기 어렵다. <strong>온라인 대화만으로 모든 참여자가 만날 수 있는 시간을 자동으로 찾을 수 있을까?</strong></p>
+</div>
+<div class="wrap probe">
+<h2 class="probe-title">시간일정 추출의 주요 과제</h2>
+<div class="probe-grid">
+<div aria-label="과제" class="probe-nav" id="probe-nav"></div>
+<div aria-live="polite" class="probe-panel">
+<p class="probe-q" id="probe-q"></p>
+<p class="probe-change" id="probe-change"></p>
+<div class="request-card">
+<div class="request-meta"><span>그림 1 대화 발췌</span><span id="hero-count"></span></div>
+<div class="chat" id="hero-chat"></div>
+<div class="answer" id="hero-answer" hidden><span>모두 가능한 시간</span><code>(2022-05-11 18:00, 2022-05-11 21:00)</code><span>다음 주 수요일 저녁</span></div>
+<div class="legend" id="hero-legend"></div>
+</div>
+<p class="finding" id="hero-finding"></p>
+<p class="caption">발화는 논문 그림 1에서 가져왔다. 강조와 의도 표시는 설명을 위한 것이다.</p>
+</div>
+</div>
+</div>
+</header>
+<main class="layout">
+<nav aria-label="Sections" class="toc">
+<div class="toc-inner">
+<a class="home" href="#top">{{ page.short_title | default: page.title | escape }}</a>
+<a href="#task">문제 정의</a>
+<a href="#method">제안 방법</a>
+<a href="#setup">실험 설정</a>
+<a href="#results">결과 및 분석</a>
+<a href="#takeaways">결론</a>
+<a href="#cite">인용</a>
+</div>
+</nav>
+<div class="content">
+<section class="sec" id="task">
+<div class="wrap">
+<div class="prose">
+<h2>문제 정의</h2>
+<p class="lede">대화가 화자–발화 쌍의 순서열로 주어졌을 때, 각 참여자의 가능한 시간 구간을 추출하고 이들의 교집합을 구하는 문제로 정의한다.</p>
+<p>최종 결과는 (시작 시간, 종료 시간) 쌍의 집합으로 표현하며, 공통으로 가능한 시간이 없다면 공집합을 반환한다. 예를 들어 2022년 5월 3일의 대화에서 ‘다음 주 수·목 저녁’이 공통 일정이라면 다음 두 시간 구간이 정답이다: 5월 11일 18:00–21:00, 5월 12일 18:00–21:00.</p>
+</div>
+<div aria-label="시간일정 추출 문제의 입력과 출력" class="eq" role="math">
+<span class="cm">// 입력: 화자–발화 쌍의 순서열과 대화 시점 t₀</span><br/>
+      D = [(s₁, u₁), (s₂, u₂), …, (s<sub>n</sub>, u<sub>n</sub>)]<br/><br/>
+<span class="cm">// 화자 p가 가능한 시간: (시작 시간, 끝 시간) 쌍의 집합</span><br/>
+      A(p) = {(b₁, e₁), (b₂, e₂), …}<br/><br/>
+<span class="cm">// 각 참여자의 시간 구간을 실제 시간의 집합으로 해석<br/></span>
+      T(p) = ⋃<sub>(b,e) ∈ A(p)</sub> [b, e)<br/><br/>
+<span class="cm">// 출력: 공통 시간 구간의 시작·종료 시각 쌍 (없으면 ∅)</span><br/>
+      Y = intervals(⋂<sub>p ∈ P</sub> T(p))
+    </div>
+
+<h3 id="walk">대화 따라가기</h3>
+<div class="prose">
+<p>대화가 진행됨에 따라 각 참여자의 시간 제약이 누적되고, 공통으로 가능한 일정이 결정된다. 논문 그림 1의 대화(2022-05-03 18:00)를 따라가며 시간 표현 추출, 의도 분류, 시간 정규화가 일정에 어떻게 반영되는지 살펴보자. 발화를 직접 선택하거나 처음부터 재생할 수 있다.</p>
+</div>
+<figure class="fig" id="walk-fig">
+<div class="slider-row">
+<label for="wk">발화</label>
+<input id="wk" max="18" min="1" step="1" type="range" value="18"/>
+<span class="stepper"><button aria-label="이전 발화" data-w="-1" type="button">−</button><span class="pos" id="wk-pos"></span><button aria-label="다음 발화" data-w="1" type="button">+</button></span>
+<button class="btn-sm primary" id="walk-play" type="button">처음부터 재생</button>
+</div>
+<div class="walk">
+<div class="chat walk-chat" id="walk-chat"></div>
+<div class="walk-side">
+<div aria-label="화자별 다음 주 저녁 가능 여부" class="avail" id="avail" role="img"></div>
+<div class="legend">
+<span><i style="background:color-mix(in srgb,var(--good) 25%,transparent)"></i>가능</span>
+<span><i style="background:color-mix(in srgb,var(--bad) 25%,transparent)"></i>불가능</span>
+<span><i style="background:var(--rule-2)"></i>언급 없음</span>
+<span><i class="dash"></i>아직 제약 없음</span>
+<span><i style="background:var(--accent)"></i>공통 후보</span>
+</div>
+<p aria-live="polite" class="readout" id="walk-out"></p>
+<div aria-live="polite" class="note-card" id="walk-note"></div>
+</div>
+</div>
+<p class="caption">논문 그림 1을 기반으로 재구성한 설명용 시뮬레이션이다. 가능 시간을 밝힌 화자는 해당 시간에만 가능한 것으로, 아직 밝히지 않은 화자는 명시한 불가능 시간 외에는 제약이 없는 것으로 가정한다. [14]의 날짜 인식과 [16]의 의도 분류만 논문에 보고된 개별 모델 출력이며, 나머지 중간 결과는 예시 해석이다.</p>
+</figure>
+</div>
+</section>
+
+<section class="sec" id="method">
+<div class="wrap">
+<div class="prose">
+<h2>제안 방법</h2>
+<p class="lede">각 발화에서 시간 표현과 시간 의도를 각각 추출한다. 두 결과를 이용해 시간을 정규화하고, 화자별 시간 구간의 교집합을 구한다.</p>
+<p>온라인 대화의 비정형 표현에 대응하기 위해 시간 표현 추출과 의도 분류에 각각 CANINE 기반 모델을 사용한다. 각 모듈을 선택하면 그림 1의 발화를 이용한 처리 예시를 확인할 수 있다.</p>
+</div>
+<figure class="fig">
+<div class="fig-head"><p class="fig-title">전체 과정</p></div>
+<div aria-label="처리 단계" class="pipe" id="pipe" role="group"></div>
+<div aria-live="polite" class="stage-detail" id="stage-detail"></div>
+<p class="caption">각 모듈의 입출력은 제안 방법의 이해를 돕기 위한 예시이다. 실제 모델에서 보고된 성공 사례는 실험 결과에서 확인할 수 있다.</p>
+</figure>
+
+<h3 id="ner">CANINE을 활용한 시간 표현 추출</h3>
+<div class="prose">
+<p>서브워드 기반 언어모델은 사전에 정의된 어휘를 기반으로 입력을 분할한다. 이 과정에서 오타, 줄임말, 신조어와 같은 비정형 표현이 불규칙하게 분할되어 시간 표현의 인식이 어려워질 수 있다.</p>
+<p>CANINE은 별도의 서브워드 토큰화 없이 텍스트를 유니코드 문자 단위로 처리한다. 본 연구에서는 이러한 입력 표현을 활용해 온라인 대화에서 나타나는 다양한 비정형 표현에 대응하고자 하였다.</p>
+</div>
+<div class="tbl-wrap model-compare"><table class="data"><thead><tr><th>구분</th><th>서브워드 기반 모델</th><th>CANINE</th></tr></thead><tbody>
+<tr><td>입력 단위</td><td>서브워드</td><td>유니코드 코드 포인트</td></tr>
+<tr><td>입력 처리</td><td>사전 정의된 어휘 기반 분할</td><td>문자 단위 표현</td></tr>
+<tr><td>비정형 표현</td><td>불규칙하게 분할될 수 있음</td><td>문자 단위로 표현 가능</td></tr>
+</tbody></table></div>
+<figure class="fig" id="canine">
+<div class="fig-head">
+<p class="fig-title">CANINE의 문자 단위 입력 표현</p>
+<div aria-label="예시 발화" class="seg small" id="cp-presets"></div>
+</div>
+<label class="vh" for="cp-in">입력 문장</label>
+<input class="text-in" id="cp-in" maxlength="40" type="text" value="그묘일도될것가타"/>
+<div aria-live="polite" class="cps" id="cps"></div>
+<p class="readout" id="cp-out"></p>
+<div class="legend">
+<span><i style="background:var(--accent-soft)"></i>완성형 음절</span>
+<span><i style="background:var(--hl-noise)"></i>낱자 자모</span>
+<span><i style="background:var(--rule-2)"></i>기타 문자</span>
+<span><i class="dash"></i>공백</span>
+</div>
+<p class="caption">입력 문장의 유니코드 코드 포인트를 시각화한 예시로, CANINE의 전체 인코딩 과정을 재현하는 것은 아니다. ‘ㄱㅊ’이나 ‘ㅌㅗ’처럼 낱자로 쓴 자모도 각 문자마다 별도의 코드 포인트를 가진다. 문장을 직접 입력해 볼 수 있다.</p>
+</figure>
+<div class="prose">
+<p>국립국어원 개체명 분석 말뭉치 2020(버전 1.0)에서 시간일정 추출에 필요한 태그셋과 관련 문장을 선별해 학습 데이터를 구축하고, CANINE을 미세조정하였다.</p>
+</div>
+<dl class="bench">
+<dt>사용한 대분류</dt><dd><span class="tag on">DATE</span><span class="tag on">TIME</span><span class="tag on">QUANTITY</span></dd>
+<dt>제외한 소분류</dt><dd><span class="tag off">DATE-GEOAGE</span><span class="tag off">DATE-DYNASTY</span><span class="tag off">TIME-SECOND</span></dd>
+</dl>
+
+<h3 id="intent">CANINE을 활용한 의도 분류</h3>
+<div class="prose">
+<p>일정 조율 과정에서도 안부 인사나 일상적인 대화가 함께 나타난다. 따라서 발화가 일정과 관련되어 있는지, 그리고 화자가 해당 시간에 가능한지를 판단해야 한다. 이를 세 가지 의도 클래스로 정의한다.</p>
+</div>
+<div class="classes" id="classes"></div>
+<div class="prose">
+<p>온라인 대화에서 1,221개 발화를 수집하고 세 가지 의도 클래스로 레이블링하여 CANINE을 미세조정하였다.</p>
+</div>
+
+<h3 id="norm">시간 정규화</h3>
+<div class="prose">
+<p>‘다음 주’, ‘수요일’, ‘저녁’과 같은 시간 표현만으로는 정확한 날짜와 시간 구간을 결정하기 어렵다. 대화 시점과 이전 발화의 시간 정보를 활용해 이를 ISO-8601 기반의 절대 시간 표현으로 정규화한다. 예를 들어 ‘저녁’은 데이터셋 구축 시 정의한 기준에 따라 18:00–21:00으로 변환한다.</p>
+<p>현재 발화에서 부족한 시간 정보는 지시 표현에 대한 규칙과 이전 발화의 정보를 활용해 보완한다. 이전 발화에도 정보가 없다면 대화 시점을 사용한다. 발화를 선택해 각 시간 정보의 출처를 확인할 수 있다.</p>
+</div>
+<figure class="fig">
+<div class="fig-head">
+<p class="fig-title">시간 표현의 해석과 정규화</p>
+<div aria-label="예시 발화" class="seg small" id="norm-btns"></div>
+</div>
+<div class="chain" id="norm-chain"></div>
+<div class="chat" id="norm-msg"></div>
+<div class="tbl-wrap" style="margin-top:.6rem"><table class="data" id="norm-table"></table></div>
+<div class="norm-out" id="norm-out"></div>
+<p class="caption">각 항목의 해석과 출처는 그림 1을 바탕으로 한 설명용 예시이다. 대화 시점은 2022-05-03(화) 18:00이다.</p>
+</figure>
+<div class="takeaway">
+<p>정규화된 시간 구간과 의도를 화자별로 통합한 뒤, 모든 참여자가 공통으로 가능한 시간 구간을 추출한다.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="setup">
+<div class="wrap">
+<div class="prose">
+<h2>실험 설정</h2>
+<p class="lede">연구 당시 시간일정 추출을 위한 평가 데이터셋이 마련되어 있지 않아, 실제 온라인 대화 30건을 수집하고 정답 시간 구간을 구축하였다.</p>
+</div>
+<div class="stats">
+<div class="stat"><b>30</b><span>수집한 대화</span></div>
+<div class="stat"><b>485</b><span>전체 발화 수</span></div>
+<div class="stat"><b>11.3</b><span>평균 화자 전환 수</span></div>
+<div class="stat"><b>4.8</b><span>평균 참여자 수</span></div>
+</div>
+<p class="caption" style="margin-top:-.6rem">표 1. 시간일정 추출 문제를 위해 구축한 데이터 통계</p>
+<dl class="bench" style="margin-top:2rem">
+<dt>모델</dt><dd>문자 기반 자기회귀 손실(autoregressive character loss)로 사전학습된 CANINE</dd>
+<dt>시간 표현 추출</dt><dd>국립국어원 개체명 분석 말뭉치 2020(버전 1.0) 중 선정한 태그셋이 포함된 문장으로 미세조정</dd>
+<dt>의도 분류</dt><dd>온라인 대화에서 수집하여 레이블링한 1,221개 발화로 미세조정</dd>
+<dt>평가 지표</dt><dd>Exact Match 기반 F1-score. 예측 시간 구간의 시작 시각과 종료 시각이 모두 정답과 일치할 때만 올바른 예측으로 간주한다.</dd>
+</dl>
+
+</div>
+</section>
+
+<section class="sec" id="results">
+<div class="wrap">
+<div class="prose">
+<h2>실험 결과 및 분석</h2>
+<p class="lede">CANINE 기반 모델은 오타와 줄임말이 포함된 발화에서도 시간 표현을 추출하고 의도를 분류할 수 있음을 사례 분석을 통해 확인하였다. 그러나 대화 맥락에 의존하는 시간 표현과 복수 의도가 포함된 발화에서는 한계가 나타났다.</p>
+</div>
+<figure class="fig">
+<div class="big-res">
+<div class="bignum">0.45</div>
+<p><b>Exact Match F1-score</b><br/>실제 온라인 대화 30건을 대상으로 한 최종 시간일정 추출 성능이다.</p>
+</div>
+</figure>
+<div class="prose">
+<p>다음은 논문에서 보고한 시간 표현 추출과 의도 분류의 성공 사례이다. 별도의 비교 실험을 통한 강건성 향상 수치가 아니라 개별 발화의 분석 결과이다.</p>
+</div>
+<div class="grid-2">
+<figure class="fig case">
+<div class="fig-head"><p class="fig-title">시간 표현 추출</p></div>
+<div class="chat" id="case-ner"></div>
+<div class="case-out"><span class="hl hl-noise">그묘일</span><span class="arr">→</span><span class="out-chip">DT_DAY</span></div>
+<p class="caption">오타가 섞인 ‘그묘일’(금요일)을 날짜 표현으로 추출하였고, 이 대화의 시간일정을 정확히 추출하였다.</p>
+</figure>
+<figure class="fig case">
+<div class="fig-head"><p class="fig-title">의도 분류</p></div>
+<div class="chat" id="case-intent"></div>
+<div class="case-out"><span>분류 결과</span><span class="arr">→</span><span class="badge b-down">관련 있음 · 불가능</span></div>
+<p class="caption">줄임말 ‘ㄱㅊ’과 지시 표현 ‘그 때’가 섞인 발화를 ‘시간일정과 관련이 있지만 불가능한 의도를 가진 발화’로 정확히 분류하였다.</p>
+</figure>
+</div>
+<h3 id="errors">오류 분석</h3>
+<div class="prose">
+<p>정확한 시간일정 추출을 어렵게 만든 주요 오류 유형은 대화 맥락에 의존하는 시간 표현과 단일 발화 내 복수 의도였다.</p>
+</div>
+<figure class="fig">
+<div class="fig-head">
+<p class="fig-title" id="err-title"></p>
+<div aria-label="오류 유형" class="seg small" id="err-tabs"></div>
+</div>
+<div aria-live="polite" class="err-panel" id="err-panel"></div>
+</figure>
+
+</div>
+</section>
+
+<section class="sec" id="takeaways">
+<div class="wrap">
+<h2>결론</h2>
+<div class="prose">
+<p>본 연구에서는 온라인 대화로부터 모든 참여자가 가능한 시간을 자동으로 추출하는 방법을 제안하였다. CANINE 기반 시간 표현 추출 및 의도 분류 모델과 규칙 기반 시간 정규화를 결합하여 온라인 대화의 비정형 언어 표현을 처리하고자 하였다.</p>
+<p>사례 분석을 통해 오타와 줄임말이 포함된 발화에서 시간 정보와 의도를 추출할 수 있음을 확인하였다. 향후에는 대화 맥락을 고려한 생략 및 지시 표현의 해석과 단일 발화 내 복수 의도 처리를 통해 시간일정 추출 성능을 개선하고자 한다.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="cite">
+<div class="wrap">
+<div class="fig-head" style="max-width:var(--measure)">
+<h2 style="margin:0">인용</h2>
+<button class="btn-sm" id="bib-copy" type="button">BibTeX 복사</button>
+</div>
+<pre class="bib" id="bib">@inproceedings{kim2022when2meet,
+  title     = {CANINE 모델을 활용한 온라인 대화에서 시간일정 추출},
+  author    = {김혜원 and 송현제},
+  booktitle = {한국컴퓨터종합학술대회 논문집 (KCC 2022)},
+  year      = {2022}
+}</pre>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">© {{ page.year }} {{ page.authors | escape }}.</div>
+</footer>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- 그림 1 대화 ---------- */
+// k: date 날짜 표현, time 시간 표현, ref 지시·생략 표현, noise 오타·줄임말·신조어
+// i: 의도(ok 가능, no 불가능, off 관련 없음). [14]·[16] 외에는 설명용 해석이다.
+const U = [null,
+  {p:1, i:'off', s:[{t:'우리 언제 만나냐'}]},
+  {p:1, i:'ok',  s:[{t:'담주', k:['date','noise']}, {t:'에 '}, {t:'저녁', k:['time']}, {t:' 먹을래?'}]},
+  {p:2, i:'off', s:[{t:'오오 만나자'}]},
+  {p:2, i:'off', s:[{t:'ㅠㅠㅠ 만나줘 제발'}]},
+  {p:1, i:'off', s:[{t:'ㅋㅋㅋㅋㅋㅋ다들 바쁜것 같아서ㅜ'}]},
+  {p:3, i:'off', s:[{t:'노노 하나도 안바빠'}]},
+  {p:3, i:'off', s:[{t:'마침 요즘 할일 없어서 심심했음'}]},
+  {p:4, i:'off', s:[{t:'다들 잘지냈냐'}]},
+  {p:3, i:'off', s:[{t:'오 오랜만이여'}]},
+  {p:4, i:'off', s:[{t:'ㅋㅋㅋㅋㅋ'}, {t:'ㅎㅇㅎㅇ', k:['noise']}]},
+  {p:4, i:'ok',  s:[{t:'나 '}, {t:'담주', k:['date','noise']}, {t:' '}, {t:'화수목', k:['date']}, {t:'에 되는디'}]},
+  {p:4, i:'ok',  s:[{t:'주말', k:['date']}, {t:'엔 '}, {t:'7시 이후', k:['time']}, {t:'에 될 듯?'}]},
+  {p:2, i:'ok',  s:[{t:'난 '}, {t:'수욜', k:['date','noise']}, {t:' '}, {t:'ㅌㅗ욜', k:['date','noise']}, {t:' 가능해여~'}]},
+  {p:2, i:'ok',  s:[{t:'그묘일', k:['date','noise']}, {t:'도될것'}, {t:'가타', k:['noise']}]},
+  {p:1, i:'no',  s:[{t:'난 '}, {t:'주말', k:['date']}, {t:'은 안될듯ㅜㅜ'}]},
+  {p:3, i:'no',  s:[{t:'ㄱㅊ', k:['noise']}, {t:'나도 '}, {t:'그 때', k:['ref']}, {t:' 안됨'}]},
+  {p:1, i:'off', s:[{t:'ㅋㅋㅋ다행쓰'}]},
+  {p:1, i:'ok',  s:[{t:'나머지', k:['ref']}, {t:'는 다 돼'}]}
+];
+const N = U.length - 1;
+const TYPES = {date:'날짜 표현', time:'시간 표현', ref:'지시·생략 표현', noise:'오타·줄임말·신조어'};
+const INTENT = {ok:['b-up','가능'], no:['b-down','불가능'], off:['b-none','관련 없음']};
+const REPORTED = new Set([14, 16]);
+
+function msgHTML(n, o = {}){
+  const u = U[n], show = o.show || [];
+  let hi = 0;
+  const txt = u.s.map(seg => {
+    const k = seg.k && seg.k.find(x => show.includes(x));
+    if (!k) return esc(seg.t);
+    return `<span class="hl hl-${k}${o.sweep ? ' sweep' : ''}" style="--i:${hi++}" title="${TYPES[k]}">${esc(seg.t)}</span>`;
+  }).join('');
+  const badge = o.intent ? `<span class="badge ${INTENT[u.i][0]}">${INTENT[u.i][1]}</span>` : '';
+  return `<div class="msg${o.cls ? ' ' + o.cls : ''}" data-n="${n}"><span class="num">[${n}]</span><span class="who" style="--pc:var(--p${u.p})">P${u.p}</span><span class="txt">${txt}</span>${badge}</div>`;
+}
+
+function segmented(el, items, initial, onChange){
+  el.innerHTML = '';
+  el.setAttribute('role', 'group');
+  const btns = items.map((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = typeof it === 'string' ? esc(it) : it.html;
+    b.setAttribute('aria-pressed', i === initial);
+    b.addEventListener('click', () => select(i));
+    el.appendChild(b);
+    return b;
+  });
+  function select(i, silent){
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    if (!silent) onChange(i);
+  }
+  return {select, btns};
+}
+
+/* ---------- Hero: 핵심 과제 ---------- */
+const PROBES = [
+  {name:'문제 정의', tag:'',
+   q:'대화 참여자 모두가 만날 수 있는 시간은 언제인가?',
+   change:'대화로부터 각 참여자가 가능한 시간을 추출하고, 모든 참여자가 공통으로 가능한 시간 구간을 찾는다.',
+   lines:[2, 11, 12, 13, 14, 15, 16, 18], show:['date','time','ref'], intent:false, answer:true,
+   finding:'대화 시점(2022-05-03 18:00)을 기준으로 하면, 모두 가능한 ‘다음 주 수요일 저녁’은 (2022-05-11 18:00, 2022-05-11 21:00)으로 정규화된다.',
+   link:['#walk', '대화 따라가기']},
+  {name:'일정 관련성 판단', tag:'',
+   q:'이 발화는 시간일정과 관련이 있는가?',
+   change:'일정을 정하는 대화라도 모든 발화가 일정과 관련된 것은 아니므로, 관련 없는 발화를 미리 걸러내야 한다.',
+   lines:[8, 11], show:[], intent:true,
+   finding:'[8]은 안부 인사로 일정과 무관하고, [11]은 가능한 요일을 밝힌다. 제안 방법은 ‘관련 없음’을 의도 분류의 한 클래스로 두어 이를 걸러낸다.',
+   link:['#intent', '의도 분류 보기']},
+  {name:'시간 표현 추출', tag:'',
+   q:'발화의 어느 부분이 시간을 나타내는가?',
+   change:'발화에서 날짜와 시간을 나타내는 표현을 찾아야 한다.',
+   lines:[11, 12], show:['date','time'], intent:false,
+   finding:'[11]의 ‘담주’, ‘화수목’과 [12]의 ‘주말’, ‘7시 이후’가 시간 표현이다. 제안 방법은 CANINE 기반 개체명 인식기로 이를 추출한다.',
+   link:['#ner', '시간 표현 추출 보기']},
+  {name:'시간 의도 분류', tag:'',
+   q:'화자는 그 시간에 가능한가, 불가능한가?',
+   change:'같은 시간 표현이라도 화자가 가능하다고 했는지 불가능하다고 했는지 구분해야 한다.',
+   lines:[12, 15], show:['date'], intent:true,
+   finding:'두 발화 모두 ‘주말’을 언급하지만 [12]는 가능, [15]는 불가능을 뜻한다. 의도 분류 모델이 이를 구분한다.',
+   link:['#intent', '의도 분류 보기']},
+  {name:'대화 맥락 이해', tag:'',
+   q:'‘그 때’는 언제를 가리키는가?',
+   change:'대화에서는 앞서 말한 시간을 생략하거나 지시 표현으로 가리키는 경우가 많다.',
+   lines:[15, 16], show:['date','ref'], intent:true,
+   finding:'[16]의 ‘그 때’는 [15]의 ‘주말’을 가리킨다. 제안 방법은 간단한 규칙과 이전 발화의 시간 정보로 이를 보완하며, 이 규칙의 오류는 주요 오류 원인으로 분석되었다.',
+   link:['#norm', '시간 정규화 보기']},
+  {name:'비정형 언어 표현', tag:'',
+   q:'잘못 쓰거나 줄여 쓴 표현도 인식할 수 있는가?',
+   change:'온라인 대화의 오타, 줄임말, 신조어는 서브워드 기반 모델에서 불규칙하게 분할될 수 있다.',
+   lines:[13, 14, 16], show:['noise'], intent:false,
+   finding:'CANINE 기반 개체명 인식기는 오타가 섞인 ‘그묘일’을 DT_DAY로 인식하였다. 이는 논문에 보고된 성공 사례이다.',
+   link:['#canine', 'CANINE 입력 보기']}
+];
+const GROUPS = [
+  {q:'문제 정의', items:[0]},
+  {q:'발화 분석', items:[1, 2, 3]},
+  {q:'온라인 대화의 특성', items:[4, 5]}
+];
+const hero = {probe:0};
+function drawHero(){
+  const pr = PROBES[hero.probe];
+  $('#probe-q').textContent = pr.q;
+  $('#probe-change').textContent = pr.change;
+  $('#hero-chat').innerHTML = pr.lines.map(n => msgHTML(n, {show:pr.show, intent:pr.intent, sweep:true})).join('');
+  $('#hero-count').textContent = `발화 ${pr.lines.length}개`;
+  $('#hero-answer').hidden = !pr.answer;
+  const types = new Set(), intents = new Set();
+  pr.lines.forEach(n => {
+    U[n].s.forEach(s => { const k = s.k && s.k.find(x => pr.show.includes(x)); if (k) types.add(k); });
+    intents.add(U[n].i);
+  });
+  let lg = [...types].map(k => `<span><i style="background:var(--hl-${k})"></i>${TYPES[k]}</span>`).join('');
+  if (pr.intent) {
+    if (intents.has('ok')) lg += '<span><i style="background:color-mix(in srgb,var(--good) 25%,transparent)"></i>가능</span>';
+    if (intents.has('no')) lg += '<span><i style="background:color-mix(in srgb,var(--bad) 25%,transparent)"></i>불가능</span>';
+    if (intents.has('off')) lg += '<span><i style="background:var(--rule-2)"></i>관련 없음</span>';
+  }
+  $('#hero-legend').innerHTML = lg;
+  $('#hero-legend').hidden = !lg;
+  $('#hero-finding').innerHTML = esc(pr.finding) + ` <a href="${pr.link[0]}">${pr.link[1]}</a>`;
+}
+$('#probe-nav').innerHTML = GROUPS.map(g => `<div class="nav-group" role="group" aria-label="${esc(g.q)}"><p class="nav-q">${esc(g.q)}</p>${
+  g.items.map(i => `<button type="button" class="nav-btn" data-i="${i}" aria-pressed="${i === 0}"><span>${esc(PROBES[i].name)}</span>${PROBES[i].tag ? `<span class="tag">${PROBES[i].tag}</span>` : ''}</button>`).join('')
+}</div>`).join('');
+$('#probe-nav').addEventListener('click', e => {
+  const b = e.target.closest('.nav-btn'); if (!b) return;
+  hero.probe = +b.dataset.i;
+  document.querySelectorAll('#probe-nav .nav-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
+  drawHero();
+});
+drawHero();
+
+/* ---------- 대화 따라가기 ---------- */
+const DAYS = ['월','화','수','목','금','토','일'];
+const DATES = ['05-09','05-10','05-11','05-12','05-13','05-14','05-15'];
+const md = s => (+s.slice(0, 2)) + '/' + (+s.slice(3));
+// 발화별 가능(pos)·불가능(neg) 요일, s: 시작 시각(기본 18시, 끝은 21시)
+const EFF = {
+  2:{pos:[0,1,2,3,4,5,6]}, 11:{pos:[1,2,3]}, 12:{pos:[5,6], s:19}, 13:{pos:[2,5]},
+  14:{pos:[4]}, 15:{neg:[5,6]}, 16:{neg:[5,6]}, 18:{pos:[0,1,2,3,4]}
+};
+const iv = (d, s = 18, e = 21) => `(2022-${DATES[d]} ${s}:00, 2022-${DATES[d]} ${e}:00)`;
+const NORM = {
+  2:[`2022-05-09 ~ 2022-05-15, 매일 18:00–21:00`],
+  11:[iv(1), iv(2), iv(3)],
+  12:[iv(5, 19), iv(6, 19)],
+  13:[iv(2), iv(5)],
+  14:[iv(4)],
+  15:[iv(5) + ' 불가능', iv(6) + ' 불가능'],
+  16:[iv(5) + ' 불가능', iv(6) + ' 불가능'],
+  18:['2022-05-09 ~ 2022-05-13, 매일 18:00–21:00']
+};
+const NOTES = {
+  1:'일정을 묻는 발화지만 가능한 시간에 대한 정보는 없다.',
+  2:'‘담주’와 ‘저녁’이 시간 표현이다. 이후 발화에서 빠진 주·시간대 정보는 이 발화에서 가져온다. P1은 다음 주 저녁에 가능하다.',
+  3:'만나자는 호응이지만 구체적인 시간이 없어 해석에 반영하지 않는다.',
+  4:'시간 정보가 없다.',
+  5:'시간 정보가 없다.',
+  6:'바쁘지 않다는 뜻이지만 구체적인 시간이 없다. P3은 아직 제약이 없는 상태로 둔다.',
+  7:'시간 정보가 없다.',
+  8:'안부 인사로, 시간일정과 관련이 없다.',
+  9:'시간 정보가 없다.',
+  10:'‘ㅎㅇㅎㅇ’는 인사를 뜻하는 줄임말이다. 시간 정보는 없다.',
+  11:'‘담주’, ‘화수목’이 시간 표현이다. 시간대는 [2]의 ‘저녁’에서 가져온다. 공통 후보가 화·수·목으로 좁혀진다.',
+  12:'주말에는 7시 이후에 가능하다는 뜻이다. 주 정보는 이전 발화에서, 끝 시각은 [2]의 ‘저녁’에서 가져온다.',
+  13:'‘ㅌㅗ욜’은 ‘토욜(토요일)’을 잘못 쓴 것이다. P2가 가능한 요일을 밝혔으므로, 이제 밝힌 요일에만 가능한 것으로 본다.',
+  14:'오타가 섞인 ‘그묘일’(금요일)을 DT_DAY로 추출하였다. P2의 가능한 요일에 금요일이 더해진다.',
+  15:'같은 ‘주말’이지만 [12]와 달리 불가능을 뜻한다. 공통 후보에서 토요일이 빠진다.',
+  16:'‘그 때’는 [15]의 ‘주말’을 가리킨다. 이 발화를 불가능 의도로 정확히 분류하였다.',
+  17:'시간 정보가 없다.',
+  18:'‘나머지’는 주말을 뺀 다음 주를 가리킨다. 최종적으로 다음 주 수요일 저녁만 남는다.'
+};
+
+function stateAt(k){
+  const S = {};
+  [1,2,3,4].forEach(p => { S[p] = {pos:{}, neg:new Set()}; });
+  for (let n = 1; n <= k; n++) {
+    const e = EFF[n]; if (!e) continue;
+    const sp = S[U[n].p];
+    (e.pos || []).forEach(d => { sp.pos[d] = Math.min(sp.pos[d] ?? 24, e.s || 18); });
+    (e.neg || []).forEach(d => sp.neg.add(d));
+  }
+  const cell = (p, d) => {
+    const sp = S[p];
+    if (sp.neg.has(d)) return 'no';
+    if (d in sp.pos) return sp.pos[d];
+    return Object.keys(sp.pos).length ? 'none' : 'open';
+  };
+  const grid = {};
+  [1,2,3,4].forEach(p => { grid[p] = DAYS.map((_, d) => cell(p, d)); });
+  const anyPos = [1,2,3,4].some(p => Object.keys(S[p].pos).length > 0);
+  const common = DAYS.map((_, d) => {
+    if (!anyPos) return null;
+    let s = 18;
+    for (const p of [1,2,3,4]) {
+      const c = grid[p][d];
+      if (c === 'no' || c === 'none') return null;
+      if (typeof c === 'number') s = Math.max(s, c);
+    }
+    return s < 21 ? s : null;
+  });
+  return {grid, common, anyPos};
+}
+function cellView(c){
+  if (c === 'no') return ['no', '✗', '불가능'];
+  if (c === 'none') return ['none', '–', '언급 없음'];
+  if (c === 'open') return ['open', '', '아직 제약 없음'];
+  return c === 18 ? ['ok', '✓', '18:00–21:00 가능'] : ['ok', c + '–', c + ':00 이후 가능'];
+}
+
+let wk = N, prevK = N, prevSig = null, walkTimer = null;
+$('#walk-chat').innerHTML = U.slice(1).map((_, i) => msgHTML(i + 1, {show:['date','time','ref','noise'], intent:true})).join('');
+function drawWalk(){
+  const st = stateAt(wk), sig = {}, flash = prevSig && wk === prevK + 1;
+  let h = '<span></span>' + DAYS.map((d, i) => `<span class="ah">${d}<small>${md(DATES[i])}</small></span>`).join('');
+  [1,2,3,4].forEach(p => {
+    h += `<span class="arow" style="--pc:var(--p${p})">P${p}</span>`;
+    st.grid[p].forEach((c, d) => {
+      const key = p + '-' + d, val = String(c);
+      sig[key] = val;
+      const [cls, txt, label] = cellView(c);
+      const chg = flash && prevSig[key] !== val;
+      h += `<span class="acell ${cls}${chg ? ' chg' : ''}" title="P${p} ${DAYS[d]}요일: ${label}">${txt}</span>`;
+    });
+  });
+  h += '<span class="sep"></span><span class="arow">공통</span>';
+  st.common.forEach((s, d) => {
+    const key = 'c-' + d, val = String(s);
+    sig[key] = val;
+    const chg = flash && prevSig[key] !== val;
+    h += s == null
+      ? `<span class="acell none${chg ? ' chg' : ''}" title="${DAYS[d]}요일: 공통 후보 아님">–</span>`
+      : `<span class="acell hit${chg ? ' chg' : ''}" title="${DAYS[d]}요일: ${s}:00–21:00 공통 후보">${s}–21</span>`;
+  });
+  $('#avail').innerHTML = h;
+  prevSig = sig;
+
+  const hits = st.common.map((s, d) => s == null ? null : `2022-${DATES[d]}(${DAYS[d]}) ${s}:00–21:00`).filter(Boolean);
+  let out;
+  if (!st.anyPos) out = '아직 가능한 시간을 밝힌 화자가 없다.';
+  else if (!hits.length) out = '공통 후보가 없다(공집합).';
+  else out = `${wk === N ? '최종 결과' : '현재 공통 후보'} <b>${hits.length}개</b>: ${hits.map(esc).join(', ')}`;
+  $('#walk-out').innerHTML = out;
+
+  const u = U[wk];
+  const ex = u.s.filter(s => s.k && s.k.some(k => k === 'date' || k === 'time' || k === 'ref'));
+  const exHTML = ex.length ? ex.map(s => { const k = s.k.find(x => x === 'date' || x === 'time' || x === 'ref'); return `<span class="hl hl-${k}">${esc(s.t)}</span>`; }).join(' ') : '<span class="muted">없음</span>';
+  const norm = NORM[wk] ? NORM[wk].map(x => `<div>${esc(x)}</div>`).join('') : '<span class="muted">없음</span>';
+  $('#walk-note').innerHTML = msgHTML(wk, {show:['date','time','ref','noise'], intent:true}) +
+    `<dl class="kv"><dt>시간 표현</dt><dd>${exHTML}</dd><dt>정규화</dt><dd class="mono">${norm}</dd></dl>` +
+    `<p class="note">${esc(NOTES[wk])}${REPORTED.has(wk) ? '<span class="rep">논문 보고</span>' : ''}</p>`;
+
+  const box = $('#walk-chat');
+  [...box.children].forEach((el, i) => { el.classList.toggle('dim', i + 1 > wk); el.classList.toggle('cur', i + 1 === wk); });
+  const cur = box.children[wk - 1];
+  if (cur && box.scrollHeight > box.clientHeight) {
+    const r = cur.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (r.top < br.top || r.bottom > br.bottom) box.scrollTop += (r.top - br.top) - (br.height - r.height) / 2;
+  }
+  $('#wk').value = wk;
+  $('#wk-pos').textContent = `[${wk}] / ${N}`;
+  document.querySelector('[data-w="-1"]').disabled = wk === 1;
+  document.querySelector('[data-w="1"]').disabled = wk === N;
+}
+function setWalk(n){ prevK = wk; wk = Math.max(1, Math.min(N, n)); drawWalk(); }
+function stopWalk(){
+  if (walkTimer !== null) clearTimeout(walkTimer);
+  walkTimer = null;
+  $('#walk-play').textContent = wk === N ? '처음부터 재생' : '재생';
+}
+function playWalk(){
+  stopWalk();
+  if (wk === N) setWalk(1);
+  $('#walk-play').textContent = '일시정지';
+  const tick = () => {
+    setWalk(wk + 1);
+    if (wk < N) walkTimer = setTimeout(tick, 1100);
+    else { walkTimer = null; stopWalk(); }
+  };
+  walkTimer = setTimeout(tick, 900);
+}
+$('#walk-play').addEventListener('click', () => walkTimer !== null ? stopWalk() : playWalk());
+$('#wk').addEventListener('input', e => { setWalk(+e.target.value); stopWalk(); });
+document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => { setWalk(wk + Number(b.dataset.w)); stopWalk(); }));
+$('#walk-chat').addEventListener('click', e => { const m = e.target.closest('.msg'); if (m) { setWalk(+m.dataset.n); stopWalk(); } });
+drawWalk();
+
+/* ---------- 전체 과정 ---------- */
+const STAGES = [
+  {name:'시간 표현 추출', sub:'CANINE 개체명 인식',
+   desc:'발화별로 개체명 인식기를 적용해 날짜·시간 표현을 추출한다. 국립국어원 개체명 말뭉치에서 시간일정에 필요한 태그만 골라 CANINE을 미세조정하였다.',
+   inp:() => msgHTML(11, {}),
+   out:() => '<span class="out-chip">담주 · 날짜</span><span class="out-chip">화수목 · 날짜</span>'},
+  {name:'시간 의도 분류', sub:'세 클래스 분류',
+   desc:'발화가 시간일정과 관련이 있는지, 관련이 있다면 화자가 그 시간에 가능한지 불가능한지를 분류한다. 이 모델도 CANINE으로 구축하였다.',
+   inp:() => msgHTML(11, {}),
+   out:() => '<span class="badge b-up">관련 있음 · 가능</span><p class="sub">[11]에 대한 설명용 분류 예시</p>'},
+  {name:'시간 정규화', sub:'ISO-8601 형식',
+   desc:'추출한 시간 표현과 의도로 시간을 정규화한다. 발화에 없는 정보는 지시 표현 규칙, 이전 발화, 대화 시점 순으로 보완한다.',
+   inp:() => msgHTML(11, {show:['date'], intent:true}) + '<p class="sub">대화 시점 2022-05-03(화) 18:00 · 시간대는 [2]의 ‘저녁’</p>',
+   out:() => `<div class="mono-lines">${[iv(1), iv(2), iv(3)].map(esc).join('<br>')}</div>`},
+  {name:'화자별 통합과 교집합', sub:'모두 가능한 시간',
+   desc:'정규화된 시간 구간과 가능·불가능 의도를 화자별로 통합한 후, 모든 참여자의 가능한 시간 구간이 실제로 겹치는 부분을 구한다. 공통 시간이 없으면 공집합을 출력한다.',
+   inp:() => '<div class="mono-lines">P1: 월·화·수·목·금 저녁<br>P2: 수·금·토 저녁<br>P3: 주말 제외 (설명용 가정)<br>P4: 화·수·목 저녁, 주말 19시 이후</div>',
+   out:() => `<div class="mono-lines">{${esc(iv(2))}}</div><p class="sub">다음 주 수요일 저녁</p>`}
+];
+let stageSel = 0;
+function stageButton(i){
+  const s = STAGES[i], labels = ['01a','01b','02','03'];
+  return `<button type="button" class="stage" data-i="${i}" aria-pressed="${i === 0}"><span class="n">${labels[i]}</span>${esc(s.name)}<small>${esc(s.sub)}</small></button>`;
+}
+const arrow = (kind) => {
+  const paths = {split:'M1 56 H11 V21 H27 M11 56 V91 H27 M23 17 L27 21 L23 25 M23 87 L27 91 L23 95', merge:'M1 21 H12 V56 H27 M1 91 H12 V56 M23 52 L27 56 L23 60', next:'M1 56 H27 M23 52 L27 56 L23 60'};
+  return `<svg class="pipe-arrow" viewBox="0 0 28 112" preserveAspectRatio="none" aria-hidden="true"><path d="${paths[kind]}" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+};
+$('#pipe').innerHTML = `<div class="pipe-label">온라인 대화<small>화자별 발화</small></div>${arrow('split')}<span class="pipe-mobile-arrow" aria-hidden="true">↓ 각각 분석 ↓</span><div class="pipe-models">${stageButton(0)}${stageButton(1)}</div>${arrow('merge')}<span class="pipe-mobile-arrow" aria-hidden="true">↓ 두 결과 통합 ↓</span>${stageButton(2)}${arrow('next')}<span class="pipe-mobile-arrow" aria-hidden="true">↓</span>${stageButton(3)}`;
+function drawStage(){
+  const s = STAGES[stageSel];
+  document.querySelectorAll('#pipe .stage').forEach((b, i) => b.setAttribute('aria-pressed', i === stageSel));
+  $('#stage-detail').innerHTML = `<p class="stage-desc">${esc(s.desc)}</p>
+    <div class="io"><p class="io-h">입력</p><div class="chat">${s.inp()}</div></div>
+    <div class="io"><p class="io-h">출력</p>${s.out()}</div>`;
+}
+$('#pipe').addEventListener('click', e => { const b = e.target.closest('.stage'); if (b) { stageSel = +b.dataset.i; drawStage(); } });
+drawStage();
+
+/* ---------- CANINE 입력 ---------- */
+const CP_PRESETS = [14, 11, 16, 13];
+const cpSeg = segmented($('#cp-presets'), CP_PRESETS.map(n => `[${n}]`), 0, i => {
+  $('#cp-in').value = U[CP_PRESETS[i]].s.map(s => s.t).join('');
+  drawCP();
+});
+function cpKind(c){
+  if (/\s/.test(c)) return 'sp';
+  const v = c.codePointAt(0);
+  if (v >= 0xAC00 && v <= 0xD7A3) return 'syl';
+  if ((v >= 0x3131 && v <= 0x318E) || (v >= 0x1100 && v <= 0x11FF)) return 'jamo';
+  return '';
+}
+function drawCP(){
+  const chars = Array.from($('#cp-in').value);
+  if (!chars.length) {
+    $('#cps').innerHTML = '';
+    $('#cp-out').textContent = '문장을 입력하면 코드 포인트가 표시된다.';
+    return;
+  }
+  $('#cps').innerHTML = chars.map(c => {
+    const k = cpKind(c);
+    const hex = 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+    return `<span class="cp ${k}"><b>${k === 'sp' ? '␣' : esc(c)}</b><code>${hex}</code></span>`;
+  }).join('');
+  const jamo = chars.filter(c => cpKind(c) === 'jamo').length;
+  $('#cp-out').innerHTML = `입력은 유니코드 코드 포인트 <b>${chars.length}</b>개로 표현된다${jamo ? `. 이 중 낱자 자모는 <b>${jamo}</b>개다` : ''}. 서브워드 어휘에 맞춰 분할하지 않고 문자 단위로 표현할 수 있다.`;
+}
+$('#cp-in').addEventListener('input', () => { cpSeg.select(-1, true); drawCP(); });
+drawCP();
+
+/* ---------- 의도 클래스 ---------- */
+const CLASSES = [
+  {b:'b-none', name:'관련 없음', d:'시간일정과 관련이 없는 발화', n:8},
+  {b:'b-up', name:'관련 있음 · 가능', d:'시간일정과 관련이 있고, 해당 시간에 가능한 의도를 가진 발화', n:12},
+  {b:'b-down', name:'관련 있음 · 불가능', d:'시간일정과 관련이 있지만, 해당 시간에 불가능한 의도를 가진 발화', n:15}
+];
+$('#classes').innerHTML = CLASSES.map(c => `<div class="cls-card"><span class="badge ${c.b}">${c.name}</span><p>${esc(c.d)}</p>${msgHTML(c.n, {show:['date','time']})}</div>`).join('');
+
+/* ---------- 시간 정규화 ---------- */
+const SRC = [['cur','현재 발화'], ['rule','지시 표현 규칙'], ['prev','이전 발화'], ['time0','대화 시점']];
+const SRC_NAME = Object.fromEntries(SRC);
+const NORM_EX = [
+  {n:11, slots:[
+    ['주', '‘담주’ → 다음 주', 'cur'],
+    ['요일', '‘화수목’ → 화·수·목', 'cur'],
+    ['시간대', '‘저녁’ → 18:00–21:00 ([2])', 'prev'],
+    ['기준 날짜', '2022-05-03(화) → 다음 주는 05-09 ~ 05-15', 'time0']],
+   out:[iv(1), iv(2), iv(3)]},
+  {n:12, slots:[
+    ['요일', '‘주말’ → 토·일', 'cur'],
+    ['시작 시각', '‘7시 이후’ → 19:00', 'cur'],
+    ['주', '다음 주 ([11])', 'prev'],
+    ['끝 시각', '‘저녁’의 끝 → 21:00 ([2])', 'prev'],
+    ['기준 날짜', '2022-05-03(화) → 다음 주는 05-09 ~ 05-15', 'time0']],
+   out:[iv(5, 19), iv(6, 19)]},
+  {n:14, slots:[
+    ['요일', '‘그묘일’ → 금요일 (DT_DAY)', 'cur'],
+    ['주', '다음 주 ([11])', 'prev'],
+    ['시간대', '‘저녁’ → 18:00–21:00 ([2])', 'prev'],
+    ['기준 날짜', '2022-05-03(화) → 다음 주는 05-09 ~ 05-15', 'time0']],
+   out:[iv(4)]},
+  {n:16, slots:[
+    ['요일', '‘그 때’ → [15]의 ‘주말’ → 토·일', 'rule'],
+    ['주', '다음 주 ([11])', 'prev'],
+    ['시간대', '‘저녁’ → 18:00–21:00 ([2])', 'prev'],
+    ['기준 날짜', '2022-05-03(화) → 다음 주는 05-09 ~ 05-15', 'time0']],
+   out:[iv(5), iv(6)]}
+];
+let normSel = 0;
+segmented($('#norm-btns'), NORM_EX.map(x => `[${x.n}]`), 0, i => { normSel = i; drawNorm(); });
+function drawNorm(){
+  const ex = NORM_EX[normSel], used = new Set(ex.slots.map(s => s[2]));
+  $('#norm-chain').innerHTML = SRC.map(([k, name], i) => `<span class="lk src-${k}${used.has(k) ? ' on' : ''}"><b>${i + 1}</b>${name}</span>`).join('<span class="arr" aria-hidden="true">→</span>');
+  $('#norm-msg').innerHTML = msgHTML(ex.n, {show:['date','time','ref','noise']});
+  $('#norm-table').innerHTML = '<thead><tr><th>항목</th><th>해석</th><th>출처</th></tr></thead><tbody>' +
+    ex.slots.map(s => `<tr><td>${s[0]}</td><td>${esc(s[1])}</td><td><span class="srcb src-${s[2]}">${SRC_NAME[s[2]]}</span></td></tr>`).join('') + '</tbody>';
+  const it = INTENT[U[ex.n].i];
+  $('#norm-out').innerHTML = `<span class="badge ${it[0]}">${it[1]}</span><div class="mono-lines">${ex.out.map(esc).join('<br>')}</div>`;
+}
+drawNorm();
+
+/* ---------- 결과 사례 ---------- */
+$('#case-ner').innerHTML = msgHTML(14, {show:['noise']});
+$('#case-intent').innerHTML = msgHTML(16, {show:['ref','noise']});
+
+/* ---------- 오류 분석 ---------- */
+const MULTI = [
+  {name:'단일 의도: 가능', cells:{15:'ok', 16:'ok', 17:'ok'}, rest:'none',
+   note:'발화 전체를 ‘가능’으로 분류하면, 추출된 15·16·17일이 오히려 가능한 날로 정규화된다.'},
+  {name:'단일 의도: 불가능', cells:{15:'no', 16:'no', 17:'no'}, rest:'none',
+   note:'‘불가능’으로 분류하면 불가능한 날은 맞지만, ‘나머지는 된다’는 정보가 사라진다.'},
+  {name:'필요한 해석', cells:{15:'no', 16:'no', 17:'no'}, rest:'ok',
+   note:'한 발화 안에서 ‘불가능’과 ‘가능’ 두 의도를 함께 파악해야 정확한 시간을 얻을 수 있다.'}
+];
+let multiSel = 0;
+function multiHTML(){
+  const m = MULTI[multiSel];
+  const cells = [13, 14, 15, 16, 17, 18, 19].map(d => {
+    const c = m.cells[d] || m.rest;
+    const [cls, txt] = c === 'ok' ? ['ok', '✓'] : c === 'no' ? ['no', '✗'] : ['none', '–'];
+    return `<span class="acell ${cls}"><small>${d}일</small>${txt}</span>`;
+  }).join('');
+  return `<div class="days" aria-label="날짜별 해석">${cells}</div><p class="readout">${esc(m.note)}</p>`;
+}
+const ERRS = [
+  {name:'대화 맥락에 의존하는 시간 표현', title:'생략과 지시 표현',
+   html:() => `<div class="chat">${msgHTML(15, {show:['date']})}${msgHTML(16, {show:['ref']})}</div>
+     <div class="steps"><span class="s key">‘그 때’</span><span class="arr">→</span><span class="s">간단한 규칙으로 앞선 시간 표현을 찾음</span><span class="arr">→</span><span class="s">[15]의 ‘주말’</span></div>
+     <p class="readout">온라인 대화에는 생략과 지시 발화가 많다. [16]의 ‘그 때’처럼 지시 표현을 처리해야 정확한 시간을 추출할 수 있는데, 현재 방법은 간단한 규칙으로 이를 처리한다. 규칙이 잘못된 정보를 추론하면 최종 시간일정도 정확히 추출하지 못하였다.</p>`},
+  {name:'단일 발화 내 복수 의도', title:'단일 발화 내 복수 의도',
+   html:() => `<p class="request"><span class="hl hl-date">15일</span> <span class="hl hl-date">16일</span> <span class="hl hl-date">17일</span> 빼고 됩니다</p>
+     <div class="seg small" id="multi-seg"></div><div id="multi-out">${multiHTML()}</div>
+     <p class="caption">수집한 데이터셋의 발화 사례이다. 의도 분류는 발화마다 하나의 의도만 다루므로 이 발화의 시간을 정확히 추출하지 못하였다. 날짜 칸은 설명을 위한 것이다.</p>`}
+];
+let errSel = 0;
+function drawErr(){
+  const e = ERRS[errSel];
+  $('#err-title').textContent = e.title;
+  $('#err-panel').innerHTML = e.html();
+  const ms = $('#multi-seg');
+  if (ms) segmented(ms, MULTI.map(m => m.name), multiSel, i => { multiSel = i; $('#multi-out').innerHTML = multiHTML(); });
+}
+segmented($('#err-tabs'), ERRS.map(e => e.name), 0, i => { errSel = i; drawErr(); });
+drawErr();
+
+/* ---------- BibTeX copy ---------- */
+$('#bib-copy').addEventListener('click', async () => {
+  const txt = $('#bib').textContent, b = $('#bib-copy');
+  try { await navigator.clipboard.writeText(txt); b.textContent = '복사됨'; }
+  catch { const r = document.createRange(); r.selectNodeContents($('#bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Ctrl+C로 복사'; }
+  setTimeout(() => { b.textContent = 'BibTeX 복사'; }, 1800);
+});
+
+/* ---------- Active section in nav ---------- */
+const navLinks = [...document.querySelectorAll('.toc a:not(.home)')];
+const secs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+function markNav(){
+  let cur = -1;
+  secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .35) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+}
+addEventListener('scroll', markNav, {passive:true});
+markNav();
+})();
+</script>
+</body>
+</html>

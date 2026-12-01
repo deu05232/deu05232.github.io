@@ -1,0 +1,869 @@
+---
+# Standalone project page: rendered without the site layout.
+# The Publications/About panels read the fields below, and this page reuses them,
+# so edit title, badge, authors and links here only.
+layout: null
+title: "다중 위치 학습을 통한 지시 인식 검색기에서의 위치 편향 완화"
+title_en: "Mitigating Positional Bias in Instruction-aware Retrievers through Multi-Position Training"
+short_title: 다중 위치 학습
+permalink: /publications/multi-position-training/
+publication_group: Domestic
+publication_order: 1
+badge: KCC 2026
+venue: 2026년 한국컴퓨터종합학술대회 논문집 (KCC 2026)
+authors: 김혜원, 송현제
+affiliation: 전북대학교 전자정보대학원
+pdf: /assets/pdf/multi-position-training.pdf
+preview: /assets/img/publication_preview/multi-position-training.png
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="'{{ page.title | escape }}' ({{ page.badge | escape }}) 프로젝트 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#16202C; --ink-2:#465263; --ink-3:#6F7A8B;
+  --rule:#DCE1E8; --rule-2:#ECEFF3; --bar:#C6CDD7;
+  --accent:#2A47C2; --accent-ink:#FFFFFF; --accent-soft:#E6EAFA;
+  --m-prompt:#2A47C2; --m-rep:#C2741A; --m-bm25:#8B95A3; --m-multi:#138468;
+  --good:#167A4A; --bad:#B23A3A; --warn-soft:#FFEFD2;
+  --serif:"Newsreader","Noto Serif KR","Iowan Old Style",Georgia,serif;
+  --sans:"IBM Plex Sans","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --measure:40rem; --wide:66rem;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11151B; --surface:#181D25; --ink:#E6E9EE; --ink-2:#B1B9C5; --ink-3:#8C97A7;
+    --rule:#2B323D; --rule-2:#212731; --bar:#3B4451;
+    --accent:#8FA3FF; --accent-ink:#0E1220; --accent-soft:rgba(143,163,255,.15);
+    --m-prompt:#8FA3FF; --m-rep:#E9A24E; --m-bm25:#8C97A6; --m-multi:#45C9A2;
+    --good:#5CCB8F; --bad:#F08A8A; --warn-soft:rgba(233,162,78,.18);
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--serif);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit}
+sub,sup{line-height:0}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1em}
+.muted{color:var(--ink-2)}
+
+/* Back link to the site */
+.back{display:inline-block;font:500 .875rem/1 var(--sans);color:var(--ink-2);text-decoration:none;margin:0 0 1.5rem}
+.back:hover{color:var(--ink)}
+
+/* Section navigation: sticky bar below the hero on narrow screens, side rail on wide ones (see min-width:1024px) */
+.layout{border-top:1px solid var(--rule)}
+.content > .sec:first-child{border-top:0}
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.toc-inner{display:flex;gap:1.4rem;align-items:center;height:3.1rem;overflow-x:auto;scrollbar-width:none;max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{font:500 .875rem/1 var(--sans);color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:1rem 0 .9rem;border-bottom:2px solid transparent}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.toc .home{font-weight:600;color:var(--ink);margin-right:auto}
+@media (min-width:1024px){
+  html{scroll-padding-top:0}
+  .layout{display:grid;grid-template-columns:minmax(12.5rem,1fr) minmax(0,var(--wide)) minmax(0,1fr)}
+  .toc{grid-column:1;display:flex;justify-content:flex-end;position:static;z-index:auto;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+  .toc-inner{position:sticky;top:0;align-self:flex-start;flex-direction:column;align-items:stretch;gap:0;width:11rem;height:auto;max-height:100vh;overflow-y:auto;margin:0;padding:4.75rem 0 2rem}
+  .toc a{white-space:normal;line-height:1.3;padding:.5rem 0 .5rem .9rem;border-bottom:0;border-left:2px solid var(--rule)}
+  .toc a.on{border-left-color:var(--accent)}
+  .toc .home{margin:0 0 .9rem;padding-left:0;border-left:0}
+  .content{grid-column:2;min-width:0}
+}
+
+/* Hero */
+.hero{padding:4.5rem 0 3.5rem}
+.venue{font:500 .9375rem/1.3 var(--sans);color:var(--ink-2);margin:0 0 1.25rem}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.75rem,7vw,5rem);line-height:1;letter-spacing:-.022em;margin:0;font-variation-settings:"opsz" 72}
+.subtitle{font:400 clamp(1.25rem,2.5vw,1.8rem)/1.28 var(--serif);color:var(--ink-2);margin:.7rem 0 1.9rem;max-width:30ch}
+.authors{font:400 1.0625rem/1.5 var(--sans);margin:0 0 1.6rem}
+.authors .affil{display:block;color:var(--ink-3);font-size:.9375rem}
+.links{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:500 .9375rem/1 var(--sans);padding:.72rem 1.05rem;border-radius:9px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn:hover{text-decoration:none;opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--ink-3);opacity:1}
+.btn svg{width:1em;height:1em;flex:none}
+
+.problem{font:400 clamp(1.15rem,1.9vw,1.35rem)/1.55 var(--serif);max-width:42rem;margin:2.6rem 0 0;color:var(--ink)}
+.probe{margin-top:3.5rem}
+.probe-title{font:600 1.45rem/1.2 var(--serif);margin:0 0 1.2rem}
+.probe-grid{display:grid;grid-template-columns:19.5rem minmax(0,1fr);gap:2rem;align-items:start}
+.probe-nav{display:flex;flex-direction:column;gap:1rem}
+.nav-group{display:flex;flex-direction:column;gap:.15rem}
+.nav-q{font:400 .8438rem/1.3 var(--sans);color:var(--ink-3);margin:0 0 .3rem .85rem}
+.nav-btn{position:relative;display:flex;justify-content:space-between;align-items:center;gap:.75rem;width:100%;text-align:left;border:0;background:transparent;border-radius:9px;padding:.62rem .85rem;font:500 .9375rem/1.25 var(--sans);color:var(--ink-2);cursor:pointer}
+.nav-btn:hover{background:var(--rule-2);color:var(--ink)}
+.nav-btn[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.nav-btn[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:.5rem;bottom:.5rem;width:3px;border-radius:2px;background:var(--accent)}
+.nav-btn .tag{font:500 .75rem/1 var(--sans);color:var(--ink-3);flex:none}
+.probe-q{font:600 1.55rem/1.25 var(--serif);margin:.1rem 0 .4rem}
+.probe-change{font:400 .9688rem/1.5 var(--sans);color:var(--ink-2);margin:0 0 1rem;max-width:44rem}
+
+/* Segmented controls */
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;background:var(--rule-2);border-radius:11px}
+.seg button{font:500 .875rem/1.15 var(--sans);color:var(--ink-2);background:transparent;border:0;padding:.5rem .8rem;border-radius:8px;cursor:pointer;text-align:left}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(0,0,0,.06)}
+.seg.small button{font-size:.8125rem;padding:.4rem .65rem}
+
+/* Request card */
+.request-card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:1.3rem 1.5rem 1.05rem}
+.request-meta{display:flex;justify-content:space-between;gap:1rem;font:500 .8125rem/1.2 var(--sans);color:var(--ink-3);margin-bottom:.85rem}
+.request{font:400 1.03rem/2.1 var(--mono);margin:0;min-height:4.2em;overflow-wrap:anywhere}
+.request.compact{min-height:4.2em}
+.hl{--hlc:transparent;background-image:linear-gradient(var(--hlc),var(--hlc));background-repeat:no-repeat;background-size:100% 82%;background-position:0 55%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em;border-radius:.2em}
+.hl-inst{--hlc:var(--accent-soft);box-shadow:inset 0 -1px var(--accent)}
+.request.repro-example{display:grid;gap:.75rem}
+.repro-line{display:block}
+.repro-label{display:block;font:500 .8125rem/1.3 var(--sans);color:var(--ink-3);margin-bottom:.25rem}
+.q-chip{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:0 .45em;border-radius:.35em;line-height:1.75;font-weight:500}
+.request-extra{margin-top:.6rem;font:400 .875rem/1.45 var(--sans);color:var(--ink-2);min-height:2.2rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.request-extra[hidden]{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--rule-2);font:400 .8125rem/1.3 var(--sans);color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;flex:none}
+.legend i.line{height:3px;width:1.2rem;border-radius:2px}
+.legend i.ring{background:var(--surface)!important;border:2px solid var(--ink-2);border-radius:50%}
+.finding{font:400 1.1875rem/1.55 var(--serif);max-width:var(--measure);margin:1.15rem 0 0;color:var(--ink)}
+.finding a{font:500 .9375rem/1 var(--sans);white-space:nowrap}
+
+/* Sections */
+.sec{padding:4.75rem 0;border-top:1px solid var(--rule)}
+h2{font:600 2.05rem/1.15 var(--serif);letter-spacing:-.012em;margin:0 0 1rem}
+h3{font:600 1.45rem/1.25 var(--serif);margin:3.5rem 0 .8rem}
+.lede{font-size:1.2rem;line-height:1.55;color:var(--ink-2)}
+.takeaway{max-width:var(--measure);margin:1.5rem 0 0;padding:.15rem 0 .15rem 1.1rem;border-left:3px solid var(--accent);font-size:1.125rem}
+.takeaway p{margin:0 0 .6em}
+.takeaway p:last-child{margin:0}
+.eq{font:400 .95rem/1.7 var(--mono);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;margin:1.25rem 0;overflow-x:auto;max-width:var(--measure)}
+.eq .cm{color:var(--ink-3)}
+dl.bench{display:grid;grid-template-columns:max-content 1fr;gap:.55rem 1.25rem;font:400 .9375rem/1.45 var(--sans);margin:1.25rem 0;max-width:var(--measure)}
+dl.bench dt{font-weight:600}
+dl.bench dd{margin:0;color:var(--ink-2)}
+details{max-width:var(--measure);border-top:1px solid var(--rule);padding:.15rem 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font:500 .9375rem/1.3 var(--sans);padding:.8rem 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.2rem;color:var(--ink-3);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{font:400 .9375rem/1.55 var(--sans);color:var(--ink-2);padding:0 0 1rem}
+details .body p{margin:0 0 .7em}
+details .body code{font-family:var(--mono);font-size:.875rem}
+
+/* Figures */
+.fig{margin:1.75rem 0 1.5rem;background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:1.25rem 1.35rem 1.1rem;min-width:0}
+.fig-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.9rem}
+.fig-title{font:600 .9375rem/1.3 var(--sans);margin:0}
+.fig-sub{font:600 .875rem/1.3 var(--sans);color:var(--ink-2);margin:1.5rem 0 .5rem;padding-top:1.1rem;border-top:1px solid var(--rule-2)}
+.caption{font:400 .8438rem/1.5 var(--sans);color:var(--ink-3);margin:.8rem 0 0;max-width:72ch}
+.chart{width:100%;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chart svg{display:block;overflow:visible}
+.grid{stroke:var(--rule-2)}
+.tick{fill:var(--ink-3);font:400 12px var(--sans)}
+.tick-on{fill:var(--ink);font-weight:600}
+.axis-label{fill:var(--ink-3);font:400 12px var(--sans)}
+.series{fill:none;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+.dot{stroke:var(--surface);stroke-width:1.5}
+.dot-hollow{fill:var(--surface);stroke-width:2}
+.zero{stroke:var(--ink-3);stroke-width:1}
+.guide{stroke:var(--ink-3);stroke-dasharray:3 3}
+.col-hl{fill:var(--accent-soft)}
+.row-label{fill:var(--ink);font:500 13px var(--sans)}
+.delta-label{font:600 13px var(--sans)}
+.range{stroke-width:9;stroke-linecap:round;opacity:.28}
+.range-end{stroke-width:2}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:0 -.2rem;padding:0 .2rem}
+table.data{border-collapse:collapse;width:100%;font:400 .875rem/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.data th,.data td{padding:.5rem .6rem;text-align:right;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+.data th{font-weight:600;color:var(--ink-2);vertical-align:bottom}
+.data thead th{border-bottom:1px solid var(--rule)}
+.data .l{text-align:left}
+.data .swatch{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.45rem;vertical-align:.02em}
+.data tr.em td{font-weight:600}
+
+/* Position demo + sampler */
+.demo-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem}
+.sampler{display:grid;gap:1.1rem}
+.sampler-ctrl{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn-sm{font:500 .875rem/1 var(--sans);padding:.6rem .85rem;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn-sm:hover{border-color:var(--ink-3)}
+.btn-sm.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;font:500 .9375rem/1 var(--mono);min-height:2.3rem;align-items:center}
+.chip{padding:.5rem .7rem;border-radius:7px;background:var(--rule-2);color:var(--ink-2)}
+.chip.q{background:var(--accent);color:var(--accent-ink)}
+.chips .hint{font:400 .875rem/1.4 var(--sans);color:var(--ink-3)}
+.tally{display:grid;gap:.6rem}
+.tally-row{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 7.2rem;gap:.8rem;align-items:center;font:400 .875rem/1.2 var(--sans);color:var(--ink-2)}
+.tally-row b{color:var(--ink);font-weight:500}
+.tally-track{position:relative;height:.65rem;background:var(--rule-2);border-radius:99px}
+.tally-fill{height:100%;width:0;background:var(--m-multi);border-radius:99px;transition:width .3s}
+.tally-target{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
+.tally-num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Takeaways + cite */
+.points{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:1.1rem;max-width:var(--measure)}
+.points li{padding-left:1.2rem;position:relative}
+.points li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:.45rem;border-radius:2px;background:var(--accent)}
+.points strong{font-weight:600}
+pre.bib{font:400 .8125rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1rem 1.2rem;overflow-x:auto;margin:1rem 0;color:var(--ink-2)}
+.ack{font:400 .875rem/1.55 var(--sans);color:var(--ink-3);max-width:var(--measure);margin-top:2rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--rule);font:400 .8125rem/1.5 var(--sans);color:var(--ink-3)}
+
+/* Tooltip */
+.tip{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--ink);color:var(--bg);font:400 .8125rem/1.45 var(--sans);padding:.55rem .7rem;border-radius:8px;min-width:9rem;max-width:17rem;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.tip-h{font-weight:600;margin-bottom:.25rem}
+.tip-row{display:flex;align-items:center;gap:.45rem}
+.tip-row b{margin-left:auto;padding-left:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+.tip-row i{width:.6rem;height:.6rem;border-radius:2px;flex:none}
+
+/* Korean typography: Hangul needs looser leading and word-level line breaks */
+body{line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.22;letter-spacing:-.015em}
+h2{line-height:1.3;letter-spacing:-.008em}
+.probe-q,.probe-title{line-height:1.35}
+.subtitle{max-width:40ch}
+.problem,.finding,.lede{line-height:1.7}
+
+@media (max-width:820px){
+  .probe-grid{grid-template-columns:minmax(0,1fr)}
+  .probe-grid{gap:1.25rem}
+  .probe-nav{flex-direction:row;gap:.25rem;overflow-x:auto;scrollbar-width:none;padding:.25rem;margin:0 -.25rem;background:var(--rule-2);border-radius:11px}
+  .probe-nav::-webkit-scrollbar{display:none}
+  .nav-group{display:contents}
+  .nav-q{display:none}
+  .nav-btn{flex:none;width:auto;flex-direction:column;align-items:flex-start;gap:.2rem;font-size:.875rem;padding:.5rem .75rem}
+  .nav-btn[aria-pressed="true"]::before{display:none}
+}
+@media (max-width:600px){
+  .wrap{padding:0 1rem}
+  body{font-size:1.0625rem}
+  .hero{padding:3rem 0 2.5rem}
+  .probe{margin-top:2.75rem}
+  .request-card{padding:1.1rem 1.05rem .95rem}
+  .request{font-size:.95rem}
+  .fig{padding:1rem .9rem .95rem}
+  .sec{padding:3.5rem 0}
+  h2{font-size:1.75rem}
+  .tally-row{grid-template-columns:4.8rem minmax(0,1fr) 6.4rem;gap:.6rem}
+  .toc-inner{padding:0 1rem}
+  .toc .home{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* Compact input-format diagram and conventional mathematical notation */
+.position-formats{display:grid;gap:.85rem}
+.format-row{display:grid;grid-template-columns:4.5rem minmax(0,1fr);align-items:center;gap:.8rem}
+.format-name{font:500 .9rem/1.3 var(--sans);color:var(--ink-2)}
+.position-formats .chips{font-size:.875rem}
+.math-display{font-family:var(--serif);font-size:1.15rem;text-align:center;white-space:nowrap}
+@media(max-width:600px){.format-row{grid-template-columns:1fr;gap:.3rem}.position-formats .chips{font-size:.75rem}.position-formats .chip{padding:.4rem .5rem}.math-display{font-size:1rem}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="wrap">
+<a class="back" href="{{ '/publications/' | relative_url }}">← Publications</a>
+<p class="venue">{{ page.badge | escape }}{% if page.location %}, {{ page.location | escape }}{% endif %}</p>
+<h1>{{ page.title | escape }}</h1>
+{% if page.title_en %}<p class="subtitle">{{ page.title_en | escape }}</p>{% endif %}
+<p class="authors">{{ page.authors | escape }}{% if page.affiliation %}<span class="affil">{{ page.affiliation | escape }}</span>{% endif %}</p>
+<div class="links">
+      {% if page.pdf %}<a class="btn" href="{{ page.pdf | escape }}"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 16 16"><path d="M4 1.75h5.5L13 5.25v9H4z"></path><path d="M9.25 1.75v3.75H13"></path></svg>논문</a>{% endif %}
+      {% if page.code %}<a class="btn ghost" href="{{ page.code | escape }}"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 16 16"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2z"></path></svg>코드</a>{% endif %}
+      <a class="btn ghost" href="#cite">BibTeX</a>
+</div>
+</div>
+<div class="wrap">
+<p class="problem">지시 인식 검색(Instruction-aware Retrieval)은 사용자가 자연어로 표현한 세부 검색 의도와 조건을 반영하여 관련 문서를 검색하는 방식이다.<br/><br/>기존 지시 인식 검색기는 질의 뒤에 지시를 배치하는 고정된 입력 형식으로 학습된다. 그러나 실제 사용자는 질의와 지시를 명확히 구분하지 않고 작성할 수 있으며, 입력 내 질의의 위치도 다양하게 나타날 수 있다.<br/><br/><strong>동일한 정보 요구라도 질의와 지시의 위치에 따라 검색 성능이 달라질까?</strong></p>
+</div>
+<div class="wrap probe">
+<h2 class="probe-title">연구 배경 및 연구 질문</h2>
+<div class="probe-grid">
+<div aria-label="연구 배경 및 연구 질문" class="probe-nav" id="probe-nav"></div>
+<div aria-live="polite" class="probe-panel">
+<p class="probe-q" id="probe-q"></p>
+<p class="probe-change" id="probe-change"></p>
+<div class="request-card">
+<div class="request-meta"><span>예시 요청 (설명용)</span><span id="hero-count"></span></div>
+<p class="request" id="hero-req"></p>
+<div class="request-extra" id="hero-extra"></div>
+<div class="legend" id="hero-legend"><span><i style="background:var(--accent)"></i>질의</span><span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>지시</span></div>
+</div>
+<p class="finding" id="hero-finding"></p>
+<p class="caption">요청은 설명을 위한 예시이며, 검색 성능 수치는 벤치마크 전체에 대한 실험 결과이다.</p>
+</div>
+</div>
+</div>
+</header>
+<main class="layout">
+<nav aria-label="섹션" class="toc">
+<div class="toc-inner">
+<a class="home" href="#top">{{ page.short_title | default: page.title | escape }}</a>
+<a href="#setup">평가 설정</a>
+<a href="#bias">위치 편향 분석</a>
+<a href="#method">다중 위치 학습</a>
+<a href="#results">실험 결과</a>
+<a href="#takeaways">주요 연구 결과</a>
+<a href="#cite">인용</a>
+</div>
+</nav>
+<div class="content">
+<section class="sec" id="abstract">
+<div class="wrap"><div class="prose">
+<details><summary>요약</summary><div class="body">
+<p>본 연구는 질의와 지시의 위치 구성이 지시 인식 검색기의 성능에 미치는 영향을 분석한다. 고정된 입력 형식으로 학습된 검색기는 질의의 위치가 달라지는 환경에서 성능이 저하될 수 있다.</p>
+<p>InstructIR과 FollowIR의 입력을 세 가지 위치 유형으로 재구성하여 평가한 결과, Promptriever의 기존 학습 형식에 대한 편향이 관찰되었다. 이를 완화하기 위해 학습 단계에서 질의를 지시문 내 다양한 위치에 삽입하는 다중 위치 학습을 제안한다. 제안 방법은 모델 구조 변경 없이 두 벤치마크의 검색 성능을 높이고 위치 간 성능 편차를 줄였다. 다만 FollowIR의 p-MRR에서는 평균 성능이 소폭 감소하고 위치 간 편차가 증가하였다.</p></div></details>
+</div></div>
+</section>
+<section class="sec" id="setup">
+<div class="wrap">
+<div class="prose">
+<h2>평가 설정</h2>
+<p>질의와 지시의 위치가 검색 성능에 미치는 영향을 분석하기 위해 InstructIR과 FollowIR의 동일한 질의-지시 쌍을 세 가지 위치 유형으로 재구성하였다.</p>
+</div>
+<div class="fig position-formats" aria-label="세 가지 평가 입력 형식">
+<p class="fig-title">질의의 위치에 따른 세 가지 입력 형식</p>
+<div class="format-row"><span class="format-name">Head</span><div class="chips"><span class="chip q">Query</span><span class="chip">Instruction A</span><span class="chip">Instruction B</span></div></div>
+<div class="format-row"><span class="format-name">Middle</span><div class="chips"><span class="chip">Instruction A</span><span class="chip q">Query</span><span class="chip">Instruction B</span></div></div>
+<div class="format-row"><span class="format-name">Tail</span><div class="chips"><span class="chip">Instruction A</span><span class="chip">Instruction B</span><span class="chip q">Query</span></div></div>
+<p class="caption">Instruction A와 B는 지시문의 앞부분과 뒷부분을 나타낸다. 모든 입력에는 동일한 query: 접두사가 사용되며, Head는 Promptriever의 기존 학습 형식이다.</p>
+</div>
+<div class="prose">
+<p>위치 변화 이외의 요인을 최소화하기 위해 세 가지 입력 형식에서 의미와 문맥의 자연스러움이 유지되는 사례만을 평가에 사용하였다.</p>
+<p>각 위치에서의 검색 성능과 함께, 위치별 성능의 최댓값과 최솟값의 차이(Δ)를 측정하여 위치 강건성을 평가하였다.</p>
+<div class="eq math-display" role="math" aria-label="델타는 세 위치의 최대 성능에서 최소 성능을 뺀 값">Δ = max(<i>s</i><sub>H</sub>, <i>s</i><sub>M</sub>, <i>s</i><sub>T</sub>) − min(<i>s</i><sub>H</sub>, <i>s</i><sub>M</sub>, <i>s</i><sub>T</sub>)</div>
+<p>Δ가 작을수록 질의 위치 변화에 따른 성능 편차가 작음을 의미한다. 이는 지시 내용의 변화에 대한 강건성을 측정하는 InstructIR의 Robustness@10과 구분된다.</p>
+</div>
+<dl class="bench">
+<dt>InstructIR</dt><dd>MS MARCO 기반. 같은 질의에 여러 지시를 결합해 지시 변화에 대한 강건성을 평가한다 (nDCG@10, Robustness@10).</dd>
+<dt>FollowIR</dt><dd>TREC 기반 reranking 데이터셋. 지시에 추가 조건을 부여했을 때 모델이 얼마나 민감하게 반응하는지 평가한다 (Score, p-MRR).</dd>
+</dl>
+<details>
+<summary>비교 모델</summary>
+<div class="body">
+<p><b>BM25.</b> 희소 검색 모델. 단어 순서를 보지 않으므로 세 위치에서 같은 점수를 낸다.</p>
+<p><b>RepLLaMA.</b> 질의만으로 학습한 decoder-only 검색기. 입력 형식은 <code>query: {query}</code>이다.</p>
+<p><b>Promptriever.</b> RepLLaMA를 확장해 지시까지 함께 학습한 지시 인식 검색기. 입력 형식은 <code>query: {query} {instruction}</code>이다. 두 모델은 같은 LLaMA 백본을 공유하므로, 지시 인식 학습이 위치 강건성에 주는 영향을 비교하기에 적합하다.</p>
+</div>
+</details>
+<details>
+<summary>평가 지표</summary>
+<div class="body">
+<p><b>nDCG@10.</b> InstructIR의 검색 성능 지표.</p>
+<p><b>Robustness@10.</b> 기준 질의마다 지시 변형들 중 가장 낮은 nDCG@10을 구한 뒤 질의 전체에 대해 평균한다. 높을수록 지시가 바뀌어도 안정적이다.</p>
+<p><b>Score.</b> FollowIR의 검색 성능 지표로, MAP와 nDCG로 측정한다.</p>
+<p><b>p-MRR.</b> 지시가 추가되거나 바뀔 때 관련 문서의 순위가 어떻게 움직이는지 측정한다. 양수이면 순위가 지시가 요구하는 방향으로 움직였다는 뜻이다.</p>
+</div>
+</details>
+<details>
+<summary>평가 데이터 통계 (표 2)</summary>
+<div class="body">
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th class="l">데이터셋</th><th>지시 수</th><th>질의 수</th><th>문서 수</th><th>평균 지시 길이</th><th>평균 질의 길이</th><th>평균 문서 길이</th><th class="l">주석 방식</th></tr></thead>
+<tbody>
+<tr><td class="l">InstructIR</td><td>8.9K (9.9K)</td><td>1.1K (1.2K)</td><td>16.1K</td><td>49.85</td><td>5.58</td><td>91.23</td><td class="l">GPT-4</td></tr>
+<tr><td class="l">FollowIR</td><td>70 (104)</td><td>70 (104)</td><td>98.3K</td><td>54.73</td><td>13.06</td><td>122.69</td><td class="l">수작업</td></tr>
+</tbody>
+</table></div>
+<p style="margin-top:.7em">괄호 안은 필터링 전 수치다.</p>
+</div>
+</details>
+</div>
+</section>
+<section class="sec" id="bias">
+<div class="wrap">
+<div class="prose">
+<h2>위치 편향 분석</h2>
+<p class="lede">동일한 정보 요구라도 질의와 지시의 위치에 따라 검색 성능이 달라진다.</p>
+<p>InstructIR과 FollowIR에서 기존 검색기의 위치별 성능과 성능 편차를 비교하였다.</p>
+</div>
+<figure class="fig">
+<div class="fig-head">
+<p class="fig-title">위치별 검색 성능 (표 1)</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap">
+<div aria-label="데이터셋" class="seg small" id="bias-ds"></div>
+<div aria-label="지표" class="seg small" id="bias-metric"></div>
+</div>
+</div>
+<div class="legend" style="border:0;margin:0 0 .4rem;padding:0"><span><i class="line" style="background:var(--m-rep)"></i>RepLLaMA</span><span><i class="line" style="background:var(--m-prompt)"></i>Promptriever</span></div>
+<div aria-label="Head, Middle, Tail 위치별 점수" class="chart" id="bias-chart" role="img"></div>
+<p class="fig-sub">위치 간 편차</p>
+<div class="legend" style="border:0;margin:0 0 .5rem;padding:0"><span><i style="background:var(--ink-3);opacity:.35;height:.55rem;width:1.4rem;border-radius:99px"></i>최솟값에서 최댓값</span><span><i style="background:var(--ink-2);border-radius:50%"></i>세 위치 평균</span><span><i class="ring"></i>Head 성능</span></div>
+<div aria-label="모델별 세 위치 점수의 범위" class="chart" id="bias-range" role="img"></div>
+<div class="tbl-wrap" style="margin-top:1rem"><table class="data" id="bias-table"></table></div>
+<p class="caption">Δ는 세 위치 중 최고와 최저 성능의 차이이며, 논문에 보고된 값을 사용하였다. BM25는 단어 순서에 영향을 받지 않으므로 Head의 성능만 표시한다. Avg는 표에 제시된 위치별 점수의 산술평균으로 계산하였다.</p>
+</figure>
+<div class="takeaway">
+<p><strong>RepLLaMA.</strong> 질의만으로 학습된 RepLLaMA는 InstructIR에서 질의 위치에 따른 큰 성능 편차를 보였다(nDCG@10 Δ = 7.03). 특히 질의가 입력의 뒤에 위치할수록 높은 검색 성능을 기록하였다.</p>
+<p><strong>Promptriever.</strong> InstructIR에서 RepLLaMA보다 높은 위치 강건성을 보였으나, InstructIR의 두 지표와 FollowIR의 Score는 기존 학습 형식인 Head에서 가장 높았으며 질의가 뒤로 이동할수록 감소하였다. 반면 FollowIR의 p-MRR은 Middle에서 가장 높았다.</p>
+<p>이러한 결과는 지시 인식 검색기의 학습 과정에서 질의와 지시의 다양한 위치 구성을 고려할 필요가 있음을 시사한다.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="method">
+<div class="wrap">
+<div class="prose">
+<h2>다중 위치 학습</h2>
+<p class="lede">특정 입력 형식에 대한 위치 편향을 완화하기 위해, 학습 과정에서 질의와 지시의 위치 조합을 다양화하는 다중 위치 학습(Multi-Position Training)을 제안한다.</p>
+<p>지시문을 문장 단위로 전반부, 중반부, 후반부의 세 구간으로 나눈 뒤, 각 구간을 0.6, 0.2, 0.2의 확률로 선택하여 해당 구간 내 문장 사이에 질의를 삽입한다. 질의가 앞부분에 위치하는 경우가 자연스럽고 빈번하다는 가정에 따라 전반부에 더 높은 확률을 부여하였다.</p>
+</div>
+<div aria-label="다중 위치 학습의 입력 구성" class="eq" role="math">
+<span class="cm">// 구간 선택</span><br/>
+      r ~ Categorical(전반부 0.6, 중반부 0.2, 후반부 0.2)<br/><br/>
+<span class="cm">// 선택한 구간의 문장 사이에 질의 삽입</span><br/>
+      q<sub>inst</sub> := "query: " insert(q, inst, r)<br/><br/>
+<span class="cm">// 모델 구조, 손실 함수, 나머지 학습 절차는 Promptriever와 동일</span>
+    </div>
+<div class="fig">
+<div class="demo-row">
+<p class="fig-title">학습 입력 샘플링 예시 (지시 문장 A, B, C)</p>
+<div class="sampler-ctrl">
+<button class="btn-sm primary" id="draw1" type="button">한 번 샘플링</button>
+<button class="btn-sm" id="draw100" type="button">100번 샘플링</button>
+<button class="btn-sm" id="draw-reset" type="button">초기화</button>
+</div>
+</div>
+<div class="sampler">
+<div aria-live="polite" class="chips" id="draw-out"><span class="hint">샘플마다 질의를 세 구간 중 한 곳에 넣는다.</span></div>
+<div class="tally" id="tally"></div>
+<p class="caption">Q는 질의, A·B·C는 지시문을 구성하는 문장이다. 이 예시는 각 구간의 대표 삽입 위치를 보여주며, 실제 학습에서는 선택된 구간 내 문장 사이에 질의를 삽입한다.</p>
+</div>
+</div>
+<div class="takeaway">
+<p>제안 방법은 기존 Promptriever의 모델 구조와 학습 목적 함수를 그대로 유지한다. 학습 입력의 위치 구성만 다양화하여 특정 입력 형식에 대한 의존도를 줄이고, 위치 변화에 강건한 표현을 학습하도록 유도한다.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="results">
+<div class="wrap">
+<div class="prose">
+<h2>실험 결과</h2>
+<p class="lede">다중 위치 학습은 기존 학습 형식에서의 검색 성능을 유지하거나 높이면서, 다른 위치에서도 검색 성능을 향상시켰다.</p>
+<p>다중 위치 학습을 적용한 모델을 같은 조건에서 Promptriever와 비교했다.</p>
+</div>
+<figure class="fig">
+<div class="fig-head">
+<p class="fig-title">Promptriever와 다중 위치 학습 비교 (표 3)</p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap">
+<div aria-label="데이터셋" class="seg small" id="res-ds"></div>
+<div aria-label="지표" class="seg small" id="res-metric"></div>
+</div>
+</div>
+<div class="legend" style="border:0;margin:0 0 .4rem;padding:0"><span><i class="line" style="background:var(--m-prompt)"></i>Promptriever</span><span><i class="line" style="background:var(--m-multi)"></i>다중 위치 학습</span></div>
+<div aria-label="Head, Middle, Tail 위치별 점수" class="chart" id="res-chart" role="img"></div>
+<p class="fig-sub">위치 간 편차</p>
+<div class="legend" style="border:0;margin:0 0 .5rem;padding:0"><span><i style="background:var(--ink-3);opacity:.35;height:.55rem;width:1.4rem;border-radius:99px"></i>최솟값에서 최댓값</span><span><i style="background:var(--ink-2);border-radius:50%"></i>세 위치 평균</span><span><i class="ring"></i>Head 성능</span></div>
+<div aria-label="모델별 세 위치 점수의 범위" class="chart" id="res-range" role="img"></div>
+<div class="tbl-wrap" style="margin-top:1rem"><table class="data" id="res-table"></table></div>
+<p class="caption">Δ는 논문에 보고된 값을 사용하였다. Avg는 논문에 제시된 세 위치별 점수의 산술평균으로, InstructIR의 일부 논문 표기 평균과 차이가 있다(제안 방법 nDCG@10: 93.72 → 94.05; Promptriever 및 제안 방법 Robustness@10: 67.90 → 67.93, 70.90 → 70.93).</p>
+</figure>
+<div class="takeaway">
+<p><strong>InstructIR.</strong> 제안 방법은 세 위치 모두에서 nDCG@10과 Robustness@10을 향상시켰으며, 위치 간 성능 편차는 각각 1.85에서 0.49(73.5% 감소), 5.29에서 1.78(66.4% 감소)로 줄었다. 이는 검색 성능 향상과 위치 편향 완화에 모두 기여할 수 있음을 보여준다.</p>
+<p><strong>FollowIR.</strong> 제안 방법은 모든 위치에서 Score를 향상시켰으며, 위치 간 성능 편차도 0.38에서 0.36으로 소폭 감소시켰다. 반면 p-MRR의 평균은 8.53에서 8.48로 감소하고 위치 간 편차는 0.78에서 0.92로 증가하였다. 이는 위치 강건성의 향상이 지시 변화에 대한 민감도 향상으로 반드시 이어지는 것은 아님을 보여준다.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="takeaways">
+<div class="wrap">
+<h2>주요 연구 결과</h2>
+<p class="lede prose"><strong>학습 단계에서 질의와 지시의 배치를 다양화하는 것만으로 위치 편향을 줄일 수 있다.</strong></p>
+<ul class="points">
+<li><strong>지시 인식 검색기의 위치 편향.</strong> 동일한 정보 요구라도 질의와 지시의 위치 구성에 따라 검색 성능이 달라지며, Promptriever에서도 기존 학습 형식에 대한 편향이 관찰된다.</li>
+<li><strong>다중 위치 학습을 통한 편향 완화.</strong> 모델 구조나 손실 함수의 변경 없이 학습 입력의 위치 조합을 다양화하여 두 벤치마크의 검색 성능과 위치 강건성을 개선하였다.</li>
+<li><strong>위치 강건성과 지시 민감도의 관계.</strong> FollowIR의 p-MRR 결과는 위치 강건성의 향상이 지시 변화에 대한 민감도 향상을 반드시 보장하지는 않음을 보여준다.</li>
+</ul>
+<div class="prose" style="margin-top:1.75rem">
+<p class="muted">다중 위치 학습을 포함한 위치 강건성 분석은 <a href="{{ '/publications/revisiting-promptriever/' | relative_url }}">Revisiting Promptriever (SIGIR-AP 2026)</a>에서 확장된 실험으로 다룬다.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="cite">
+<div class="wrap">
+<div class="fig-head" style="max-width:var(--measure)">
+<h2 style="margin:0">인용</h2>
+<button class="btn-sm" id="bib-copy" type="button">BibTeX 복사</button>
+</div>
+<pre class="bib" id="bib">@inproceedings{kim2026multiposition,
+  title     = {다중 위치 학습을 통한 지시 인식 검색기에서의 위치 편향 완화},
+  author    = {김혜원 and 송현제},
+  booktitle = {한국컴퓨터종합학술대회 논문집 (KCC 2026)},
+  year      = {2026}
+}</pre>
+<p class="ack">이 성과는 정부(과학기술정보통신부)의 재원으로 한국연구재단과 첨단 GPU 활용 지원 사업의 지원을 받아 수행된 연구이다(No. RS-2025-02263810, 05-26-04-0068). 원 Promptriever: <a href="https://github.com/orionw/promptriever">orionw/promptriever</a>.</p>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<div class="wrap">© 2026 {{ page.authors | escape }}.</div>
+</footer>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f2 = v => v == null ? '–' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+const sd = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(2);
+
+/* ---------- Results (Tables 1 and 3) ---------- */
+// v[metric][position]; BM25 ignores word order, so only Head is reported.
+// Avg is the arithmetic mean of displayed scores; delta follows the paper.
+const DATA = {
+  instructir:{label:'InstructIR', metrics:['nDCG@10', 'Robustness@10'], rows:{
+    bm25:{name:'BM25', c:'var(--m-bm25)', v:[[76.43,null,null],[28.16,null,null]], avg:[76.43,28.16], d:[null,null]},
+    repllama:{name:'RepLLaMA', c:'var(--m-rep)', v:[[80.76,87.58,87.79],[43.02,52.99,53.54]], avg:[85.38,49.85], d:[7.03,10.52]},
+    promptriever:{name:'Promptriever', c:'var(--m-prompt)', v:[[94.04,93.49,92.19],[70.12,68.85,64.83]], avg:[93.24,67.93], d:[1.85,5.29]},
+    multi:{name:'다중 위치 학습', c:'var(--m-multi)', v:[[94.23,94.17,93.74],[71.62,71.33,69.85]], avg:[94.05,70.93], d:[0.49,1.78], em:true}
+  }},
+  followir:{label:'FollowIR', metrics:['Score', 'p-MRR'], rows:{
+    bm25:{name:'BM25', c:'var(--m-bm25)', v:[[12.40,null,null],[-1.40,null,null]], avg:[12.40,-1.40], d:[null,null]},
+    repllama:{name:'RepLLaMA', c:'var(--m-rep)', v:[[21.60,21.00,21.10],[-3.45,-4.01,-3.89]], avg:[21.23,-3.78], d:[0.60,0.55]},
+    promptriever:{name:'Promptriever', c:'var(--m-prompt)', v:[[24.65,24.43,24.27],[8.32,9.02,8.24]], avg:[24.45,8.53], d:[0.38,0.78]},
+    multi:{name:'다중 위치 학습', c:'var(--m-multi)', v:[[25.57,25.26,25.21],[8.31,9.02,8.10]], avg:[25.35,8.48], d:[0.36,0.92], em:true}
+  }}
+};
+
+/* ---------- Example request (illustrative) ---------- */
+const Q = 'what causes ocean tides';
+const INST = ["I'm a middle school science teacher.", 'Explanations should be simple but accurate.', "Focus on how the moon's gravity affects the oceans.", 'Short articles with diagrams are best.'];
+const POSITIONS = ['head', 'middle', 'tail'];
+const POS_NAMES = ['Head', 'Middle', 'Tail'];
+
+function compose(pos){
+  const n = INST.length;
+  const qi = pos === 'head' ? 0 : pos === 'tail' ? n : Math.floor(n / 2);
+  const out = [], before = INST.slice(0, qi).join(' '), after = INST.slice(qi).join(' ');
+  if (before) out.push({inst:true, text:before});
+  out.push({q:true, text:Q});
+  if (after) out.push({inst:true, text:after});
+  return out;
+}
+
+function renderRequest(el, parts, split){
+  const prev = el.querySelector('.q-chip');
+  const prevRect = prev ? prev.getBoundingClientRect() : null;
+  el.innerHTML = '';
+  el.classList.toggle('repro-example', !!split);
+  if (split) {
+    for (const [label, text, cls] of [['질의', Q, 'q-chip'], ['지시', INST.join(' '), 'hl hl-inst']]) {
+      const line = document.createElement('span');
+      line.className = 'repro-line';
+      const heading = document.createElement('span');
+      heading.className = 'repro-label'; heading.textContent = label;
+      const value = document.createElement('span');
+      value.className = cls; value.textContent = text;
+      line.append(heading, value); el.appendChild(line);
+    }
+    return;
+  }
+  parts.forEach((p, i) => {
+    if (i) el.appendChild(document.createTextNode(' '));
+    const span = document.createElement('span');
+    span.className = p.q ? 'q-chip' : 'hl hl-inst';
+    span.title = p.q ? '질의' : '지시';
+    span.textContent = p.text;
+    el.appendChild(span);
+  });
+  const now = el.querySelector('.q-chip');
+  if (prevRect && now && !REDUCE && now.animate) {
+    const r = now.getBoundingClientRect();
+    const dx = prevRect.left - r.left, dy = prevRect.top - r.top;
+    if (Math.abs(dx) + Math.abs(dy) > 1) now.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}], {duration:450, easing:'cubic-bezier(.2,.7,.2,1)'});
+  }
+}
+
+function segmented(el, items, initial, onChange, opts = {}){
+  el.innerHTML = '';
+  if (opts.tabs) el.setAttribute('role', 'tablist'); else el.setAttribute('role', 'group');
+  const btns = items.map((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = typeof it === 'string' ? esc(it) : it.html;
+    if (opts.tabs) { b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === initial); b.tabIndex = i === initial ? 0 : -1; }
+    else b.setAttribute('aria-pressed', i === initial);
+    b.addEventListener('click', () => select(i));
+    el.appendChild(b);
+    return b;
+  });
+  function select(i, silent){
+    btns.forEach((b, j) => {
+      if (opts.tabs) { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; }
+      else b.setAttribute('aria-pressed', i === j);
+    });
+    if (!silent) onChange(i);
+  }
+  return {select, btns};
+}
+
+/* ---------- Hero: research questions ---------- */
+const REGIONS = [{name:'전반부', p:.6, pos:'head'}, {name:'중반부', p:.2, pos:'middle'}, {name:'후반부', p:.2, pos:'tail'}];
+function sample(){ const u = Math.random(); return u < .6 ? 0 : u < .8 ? 1 : 2; }
+const hero = {probe:0, pos:0, region:null};
+const ndcgAt = (id, p) => DATA.instructir.rows[id].v[0][p];
+const PROBES = [
+  {name:'기존 검색기의 입력 형식', tag:'',
+   q:'기존 지시 인식 검색기는 어떤 입력 형식으로 학습되는가?',
+   change:'Promptriever는 질의 뒤에 자연어 지시를 결합하는 고정된 입력 형식으로 학습된다.',
+   build: () => null, split:true,
+   meta: () => '질의 + 지시',
+   extra: () => '',
+   finding:'실제 사용자 입력에서 질의와 지시의 위치는 고정되어 있지 않다. 특정 형식으로 학습된 검색기는 이러한 위치 변화에 취약할 수 있다.',
+   link:['#setup', '평가 설정 보기']},
+  {name:'질의 위치에 따른 성능 변화', tag:'RQ 1',
+   q:'질의의 위치가 검색 성능에 영향을 미치는가?',
+   change:'동일한 질의와 지시를 유지하면서 질의의 위치만 변경하여 기존 검색기의 위치 편향과 위치 강건성을 분석한다.',
+   build: () => compose(POSITIONS[hero.pos]),
+   meta: () => {
+     const v = ndcgAt('promptriever', hero.pos), d = v - ndcgAt('promptriever', 0);
+     return `Promptriever, InstructIR nDCG@10 ${f2(v)}` + (hero.pos ? ` (Head 대비 ${sd(d)})` : ' (학습 형식)');
+   },
+   extra: () => '<span class="seg small" id="hero-pos"></span>',
+   finding:'InstructIR에서 Promptriever의 nDCG@10은 기존 학습 형식인 Head에서 94.04로 가장 높았으며, Tail에서는 92.19로 감소하였다.',
+   link:['#bias', '분석 결과 보기']},
+  {name:'다중 위치 학습을 통한 편향 완화', tag:'RQ 2',
+   q:'학습 단계에서 질의의 위치를 다양화하면 위치 편향을 완화할 수 있는가?',
+   change:'고정된 입력 형식 대신 다양한 질의-지시 위치 조합으로 학습하여 위치 변화에 대한 강건성을 높이고자 한다.',
+   build: () => compose(hero.region == null ? 'head' : REGIONS[hero.region].pos),
+   meta: () => hero.region == null ? '학습 입력 예시' : `${REGIONS[hero.region].name} 대표 예시 (선택 확률 ${REGIONS[hero.region].p * 100}%)`,
+   extra: () => '<button type="button" class="btn-sm" id="hero-draw">학습 입력 샘플링</button><span>60% / 20% / 20% 확률로 구간을 선택하고 대표 삽입 위치를 보여준다.</span>',
+   finding:'모델 구조나 손실 함수의 변경 없이 InstructIR nDCG@10의 위치 간 편차를 1.85에서 0.49로 줄였으며, 세 위치 모두에서 검색 성능이 향상되었다.',
+   link:['#results', '결과 보기']}
+];
+const GROUPS = [
+  {q:'배경', items:[0]},
+  {q:'위치 편향 분석', items:[1]},
+  {q:'제안 방법', items:[2]}
+];
+
+function drawHero(){
+  const pr = PROBES[hero.probe];
+  $('#probe-q').textContent = pr.q;
+  $('#probe-change').textContent = pr.change;
+  renderRequest($('#hero-req'), pr.build(), pr.split);
+  $('#hero-count').textContent = pr.meta();
+  $('#hero-extra').hidden = !pr.extra();
+  $('#hero-finding').innerHTML = esc(pr.finding) + ` <a href="${pr.link[0]}">${pr.link[1]}</a>`;
+}
+function drawHeroExtra(){
+  const ex = $('#hero-extra');
+  ex.innerHTML = PROBES[hero.probe].extra();
+  const posEl = ex.querySelector('#hero-pos');
+  if (posEl) segmented(posEl, POS_NAMES, hero.pos, i => { hero.pos = i; drawHero(); });
+  const draw = ex.querySelector('#hero-draw');
+  if (draw) draw.addEventListener('click', () => { hero.region = sample(); drawHero(); });
+}
+$('#probe-nav').innerHTML = GROUPS.map(g => `<div class="nav-group" role="group" aria-label="${esc(g.q)}"><p class="nav-q">${esc(g.q)}</p>${
+  g.items.map(i => `<button type="button" class="nav-btn" data-i="${i}" aria-pressed="${i === 0}"><span>${esc(PROBES[i].name)}</span>${PROBES[i].tag ? `<span class="tag">${PROBES[i].tag}</span>` : ''}</button>`).join('')
+}</div>`).join('');
+$('#probe-nav').addEventListener('click', e => {
+  const b = e.target.closest('.nav-btn'); if (!b) return;
+  hero.probe = +b.dataset.i;
+  if (hero.probe === 1) hero.pos = 0;
+  if (hero.probe === 2) hero.region = null;
+  document.querySelectorAll('#probe-nav .nav-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
+  drawHeroExtra(); drawHero();
+});
+drawHeroExtra(); drawHero();
+
+/* ---------- SVG helpers ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, a = {}, p){
+  const e = document.createElementNS(NS, tag);
+  for (const k in a) { if (k === 'text') e.textContent = a[k]; else e.setAttribute(k, a[k]); }
+  if (p) p.appendChild(e);
+  return e;
+}
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+function niceStep(range, n){ const raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
+function ticks(min, max, n = 5){ const st = niceStep(max - min, n), out = []; for (let v = Math.ceil(min / st) * st; v <= max + 1e-9; v += st) out.push(+v.toFixed(6)); return out; }
+function pad(min, max, f = .1){ const r = (max - min) || 1; return [min - r * f, max + r * f]; }
+const tickFmt = v => (Math.abs(v) < 1e-9 ? '0' : (v < 0 ? '−' : '') + Math.abs(v));
+function setup(el, h, m){
+  el.innerHTML = '';
+  const W = Math.max(260, el.clientWidth);
+  const svg = S('svg', {width:W, height:h, viewBox:`0 0 ${W} ${h}`}, el);
+  const g = S('g', {transform:`translate(${m.l},${m.t})`}, svg);
+  return {svg, g, W, iw:W - m.l - m.r, ih:h - m.t - m.b};
+}
+function gridY(g, y, tk, iw, fmt){
+  tk.forEach(t => {
+    const yy = y(t);
+    S('line', {x1:0, x2:iw, y1:yy, y2:yy, class:'grid'}, g);
+    S('text', {x:-8, y:yy, dy:'0.32em', 'text-anchor':'end', class:'tick', text:fmt ? fmt(t) : t}, g);
+  });
+}
+const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip);
+function showTip(html, x, y){
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  let left = x + 14, top = y + 14;
+  if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+  if (top + r.height > innerHeight - 8) top = y - r.height - 14;
+  tip.style.transform = `translate(${Math.max(8, left)}px,${Math.max(8, top)}px)`;
+}
+function hideTip(){ tip.style.opacity = 0; }
+function chart(el, render){
+  let lastW = 0, raf = 0;
+  const draw = () => { lastW = el.clientWidth; render(); };
+  new ResizeObserver(() => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; if (el.clientWidth && el.clientWidth !== lastW) draw(); });
+  }).observe(el);
+  draw();
+  return draw;
+}
+function tipRows(rows){ return rows.map(r => `<span class="tip-row"><i style="background:${r.c}"></i>${esc(r.n)}<b>${r.v}</b></span>`).join(''); }
+
+/* Categorical line chart */
+function catLines(el, o){
+  const m = {l:o.ml || 46, r:18, t:14, b:o.xLabel ? 46 : 30};
+  const {svg, g, iw, ih} = setup(el, o.h || 280, m);
+  const all = o.series.flatMap(s => s.values.filter(v => v != null));
+  const [y0, y1] = o.yDomain || pad(Math.min(...all), Math.max(...all), .14);
+  const y = lin(y0, y1, ih, 0);
+  const n = o.cats.length;
+  const inset = o.inset != null ? o.inset : (n <= 3 ? iw * .12 : 12);
+  const x = i => inset + i * (iw - 2 * inset) / (n - 1);
+  gridY(g, y, ticks(y0, y1, o.yTicks || 5), iw, o.yFmt);
+  o.cats.forEach((c, i) => S('text', {x:x(i), y:ih + 18, 'text-anchor':'middle', class:'tick', text:c}, g));
+  if (o.zero && y0 < 0 && y1 > 0) S('line', {x1:0, x2:iw, y1:y(0), y2:y(0), class:'zero'}, g);
+  o.series.forEach(s => {
+    let d = '';
+    s.values.forEach((v, i) => { if (v != null) d += (d ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1); });
+    S('path', {d, class:'series', style:`stroke:${s.color}`}, g);
+    s.values.forEach((v, i) => { if (v != null) S('circle', {cx:x(i), cy:y(v), r:3.75, class:'dot', style:`fill:${s.color}`}, g); });
+  });
+  const guide = S('line', {y1:0, y2:ih, class:'guide', style:'opacity:0'}, g);
+  const ov = S('rect', {x:-10, y:-10, width:iw + 20, height:ih + 20, fill:'transparent'}, g);
+  const pick = e => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left - m.l; let bi = 0, bd = 1e9; for (let i = 0; i < n; i++) { const d = Math.abs(x(i) - px); if (d < bd) { bd = d; bi = i; } } return bi; };
+  const fmt = o.tipFmt || o.yFmt || (v => v);
+  ov.addEventListener('pointermove', e => {
+    const i = pick(e);
+    guide.setAttribute('x1', x(i)); guide.setAttribute('x2', x(i)); guide.style.opacity = 1;
+    const rows = o.series.filter(s => s.values[i] != null).map(s => ({c:s.color, n:s.name, v:fmt(s.values[i])}));
+    showTip(`<div class="tip-h">${esc(o.tipTitle ? o.tipTitle(i) : o.cats[i])}</div>${tipRows(rows)}`, e.clientX, e.clientY);
+  });
+  ov.addEventListener('pointerleave', () => { guide.style.opacity = 0; hideTip(); });
+}
+
+/* Range chart: spread of the three positions per model */
+function rangeChart(el, rows, mi, label){
+  const narrow = el.clientWidth < 480;
+  const m = {l:narrow ? 104 : 120, r:narrow ? 60 : 72, t:8, b:34}, rowH = 50;
+  const {g, iw, ih} = setup(el, rows.length * rowH + m.t + m.b, m);
+  const vals = rows.flatMap(r => r.v[mi]);
+  const [x0, x1] = pad(Math.min(...vals), Math.max(...vals), .12);
+  const x = lin(x0, x1, 0, iw);
+  ticks(x0, x1, narrow ? 4 : 6).forEach(t => {
+    S('line', {x1:x(t), x2:x(t), y1:0, y2:ih, class:'grid'}, g);
+    S('text', {x:x(t), y:ih + 18, 'text-anchor':'middle', class:'tick', text:tickFmt(t)}, g);
+  });
+  rows.forEach((r, i) => {
+    const vs = r.v[mi], lo = Math.min(...vs), hi = Math.max(...vs), cy = i * rowH + rowH / 2;
+    S('text', {x:-14, y:cy, dy:'.32em', 'text-anchor':'end', class:'row-label', text:r.name}, g);
+    S('line', {x1:x(lo), x2:x(hi), y1:cy, y2:cy, class:'range', style:`stroke:${r.c}`}, g);
+    [lo, hi].forEach(v => S('line', {x1:x(v), x2:x(v), y1:cy - 8, y2:cy + 8, class:'range-end', style:`stroke:${r.c}`}, g));
+    S('circle', {cx:x(r.avg[mi]), cy, r:5.5, class:'dot', style:`fill:${r.c}`}, g);
+    S('circle', {cx:x(vs[0]), cy, r:5, class:'dot-hollow', style:`stroke:${r.c}`}, g);
+    S('text', {x:iw + 12, y:cy, dy:'.32em', class:'delta-label', style:`fill:${r.c}`, text:'Δ ' + r.d[mi].toFixed(2)}, g);
+    const hit = S('rect', {x:-m.l, y:cy - rowH / 2, width:iw + m.l + m.r, height:rowH, fill:'transparent'}, g);
+    hit.addEventListener('pointermove', e => showTip(`<div class="tip-h">${esc(r.name)}, ${esc(label)}</div>${tipRows([
+      ...POS_NAMES.map((p, pi) => ({c:r.c, n:p, v:f2(vs[pi])})), {c:r.c, n:'세 위치 평균', v:f2(r.avg[mi])}, {c:r.c, n:'Δ (max − min)', v:f2(r.d[mi])}])}`, e.clientX, e.clientY));
+    hit.addEventListener('pointerleave', hideTip);
+  });
+}
+
+/* ---------- Position results: chart, range and table ---------- */
+function positionFigure(prefix, ids){
+  const st = {ds:'instructir', m:0};
+  const rowsOf = () => ids.map(id => DATA[st.ds].rows[id]);
+  function drawTable(){
+    const D = DATA[st.ds], mi = st.m;
+    let h = `<thead><tr><th class="l">모델</th><th>Head</th><th>Middle</th><th>Tail</th><th>Avg (↑)</th><th>Δ (↓)</th></tr></thead><tbody>`;
+    rowsOf().forEach(r => {
+      h += `<tr class="${r.em ? 'em' : ''}"><td class="l"><span class="swatch" style="background:${r.c}"></span>${esc(r.name)}</td>${r.v[mi].map(v => `<td>${f2(v)}</td>`).join('')}<td>${f2(r.avg[mi])}</td><td>${f2(r.d[mi])}</td></tr>`;
+    });
+    $(`#${prefix}-table`).innerHTML = h + '</tbody>';
+  }
+  const plotted = () => rowsOf().filter(r => r.d[st.m] != null);
+  const lineEl = $(`#${prefix}-chart`), rangeEl = $(`#${prefix}-range`);
+  const drawLine = chart(lineEl, () => {
+    const D = DATA[st.ds], mi = st.m;
+    catLines(lineEl, {
+      cats:POS_NAMES, h:270, yTicks:5, zero:true,
+      series:plotted().map(r => ({name:r.name, color:r.c, values:r.v[mi]})),
+      yFmt:tickFmt, tipFmt:f2, tipTitle:i => `${D.label}, ${POS_NAMES[i]}: ${D.metrics[mi]}`
+    });
+  });
+  const drawRange = chart(rangeEl, () => rangeChart(rangeEl, plotted(), st.m, `${DATA[st.ds].label} ${DATA[st.ds].metrics[st.m]}`));
+  const draw = () => { drawTable(); drawLine(); drawRange(); };
+  const metricSeg = () => segmented($(`#${prefix}-metric`), DATA[st.ds].metrics, st.m, j => { st.m = j; draw(); });
+  segmented($(`#${prefix}-ds`), ['InstructIR', 'FollowIR'], 0, i => { st.ds = i ? 'followir' : 'instructir'; metricSeg(); draw(); });
+  metricSeg();
+  drawTable();
+}
+positionFigure('bias', ['bm25', 'repllama', 'promptriever']);
+positionFigure('res', ['promptriever', 'multi']);
+
+/* ---------- Multi-position sampler ---------- */
+const ARR = [['q','A','B','C'], ['A','q','B','C'], ['A','B','C','q']];
+let tally = [0, 0, 0];
+function drawTally(){
+  const tot = tally.reduce((a, b) => a + b, 0);
+  $('#tally').innerHTML = REGIONS.map((r, i) => {
+    const share = tot ? tally[i] / tot : 0;
+    return `<div class="tally-row"><b>${r.name}</b><div class="tally-track"><div class="tally-fill" style="width:${(share * 100).toFixed(1)}%"></div><div class="tally-target" style="left:calc(${r.p * 100}% - 1px)" title="목표 확률 ${r.p}"></div></div><span class="tally-num">${tot ? `${tally[i]} (${Math.round(share * 100)}%)` : '–'}</span></div>`;
+  }).join('') + `<p class="caption" style="margin:.2rem 0 0">${tot ? `지금까지 ${tot}회 샘플링했다. ` : ''}세로 눈금은 샘플링 확률 0.6, 0.2, 0.2를 나타낸다.</p>`;
+}
+function showArr(i){ $('#draw-out').innerHTML = ARR[i].map(t => `<span class="chip ${t === 'q' ? 'q' : ''}">${t === 'q' ? 'Q' : t}</span>`).join('') + `<span class="hint">${REGIONS[i].name}</span>`; }
+$('#draw1').addEventListener('click', () => { const i = sample(); tally[i]++; showArr(i); drawTally(); });
+$('#draw100').addEventListener('click', () => { let last = 0; for (let n = 0; n < 100; n++) { last = sample(); tally[last]++; } showArr(last); drawTally(); });
+$('#draw-reset').addEventListener('click', () => { tally = [0, 0, 0]; $('#draw-out').innerHTML = '<span class="hint">샘플마다 질의를 세 구간 중 한 곳에 넣는다.</span>'; drawTally(); });
+drawTally();
+
+/* ---------- BibTeX copy ---------- */
+$('#bib-copy').addEventListener('click', async () => {
+  const txt = $('#bib').textContent, b = $('#bib-copy');
+  try { await navigator.clipboard.writeText(txt); b.textContent = '복사됨'; }
+  catch { const r = document.createRange(); r.selectNodeContents($('#bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Ctrl+C로 복사'; }
+  setTimeout(() => { b.textContent = 'BibTeX 복사'; }, 1800);
+});
+
+/* ---------- Active section in nav ---------- */
+const navLinks = [...document.querySelectorAll('.toc a:not(.home)')];
+const secs = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+function markActive(){
+  let cur = -1;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+}
+const io = new IntersectionObserver(markActive, {threshold:[0, .25, .5, 1]});
+secs.forEach(s => io.observe(s));
+addEventListener('scroll', markActive, {passive:true});
+})();
+</script>
+</body>
+</html>
